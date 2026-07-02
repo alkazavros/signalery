@@ -33,3 +33,18 @@ Develop the project feature by feature, from backend to frontend, instead of des
 
 Reason:
 This helps produce working results faster and reduces the risk of overengineering.
+
+## 004. Use folders-as-layers for the initial backend
+
+Status: Accepted
+
+Decision:
+Use one ASP.NET Core Web API project with folders for Application,
+Domain, and Infrastructure responsibilities.
+
+Reason:
+The MVP is relatively small, so separate class library projects would
+add unnecessary complexity.
+
+Possible future change:
+Extract layers into separate projects if the backend grows.
