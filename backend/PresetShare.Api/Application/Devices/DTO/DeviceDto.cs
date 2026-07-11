@@ -20,16 +20,14 @@ namespace PresetShare.Api.Application.Devices.DTO
         string Name
     );
 
-    public record EnumParameterResponse(
-        string Type,
+    public sealed record EnumParameterResponse(
         string Key,
         string Name,
         IReadOnlyCollection<string> Options,
         string DefaultValue
     ) : DeviceParameterResponse (Key, Name);
 
-    public record BoolParameterResponse(
-        string Type,
+    public sealed record BoolParameterResponse(
         string Key,
         string Name,
         bool DefaultValue,
@@ -37,8 +35,7 @@ namespace PresetShare.Api.Application.Devices.DTO
         string FalseLabel
     ) : DeviceParameterResponse(Key, Name);
 
-    public record NumberParameterResponse(
-        string Type,
+    public sealed record NumberParameterResponse(
         string Key,
         string Name,
         double MinValue,

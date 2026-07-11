@@ -26,7 +26,6 @@ namespace PresetShare.Api.Application.Devices
             {
                 NumberParameter numberParameter => new NumberParameterResponse
                 (
-                    Type: "number",
                     Key: numberParameter.Key,
                     Name: numberParameter.Name,
                     MinValue: numberParameter.MinValue,
@@ -38,7 +37,6 @@ namespace PresetShare.Api.Application.Devices
 
                 EnumParameter enumParameter => new EnumParameterResponse
                 (
-                    Type: "enum",
                     Key: enumParameter.Key,
                     Name: enumParameter.Name,
                     Options: enumParameter.Options,
@@ -47,7 +45,6 @@ namespace PresetShare.Api.Application.Devices
 
                 BoolParameter boolParameter => new BoolParameterResponse
                 (
-                    Type: "boolean",
                     Key: boolParameter.Key,
                     Name: boolParameter.Name,
                     DefaultValue: boolParameter.DefaultValue,
