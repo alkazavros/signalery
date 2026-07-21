@@ -2,6 +2,8 @@
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Domain.Devices;
 using System.Reflection.Metadata;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Cryptography.Xml;
 using System.Xml.Linq;
 
 namespace PresetShare.Api.Application.Devices
@@ -53,6 +55,54 @@ namespace PresetShare.Api.Application.Devices
                 ),
 
                 _ => throw new InvalidOperationException($"Unsupported parameter type: {deviceParameter.GetType().Name}")
+            };
+        }
+
+        public static Device ToDevice(this DeviceCreateRequest deviceCreateRequest)
+        {
+            return new Device
+            {
+                Brand = deviceCreateRequest.Brand,
+                Model = deviceCreateRequest.Model,
+                Description = deviceCreateRequest.Description,
+                Type = Enum.Parse<DeviceType>(deviceCreateRequest.Type),
+                Parameters = deviceCreateRequest.Parameters.Select(ToDeviceParameter).ToList()
+            };
+        }
+
+        private static DeviceParameter ToDeviceParameter(this DeviceParameterCreateRequest deviceParameterCreateRequest)
+        {
+            return deviceParameterCreateRequest switch
+            {
+                NumberParameterCreateRequest numberParameter => new NumberParameter
+                {
+                    Key = numberParameter.Key,
+                    Name = numberParameter.Name,
+                    MaxValue = numberParameter.MaxValue,
+                    MinValue = numberParameter.MinValue,
+                    DefaultValue = numberParameter.DefaultValue,
+                    Step = numberParameter.Step,
+                    Unit = numberParameter.Unit
+                },
+
+                EnumParameterCreateRequest enumParameter => new EnumParameter
+                {
+                    Key = enumParameter.Key,
+                    Name = enumParameter.Name,
+                    Options = enumParameter.Options.ToList(),
+                    DefaultValue = enumParameter.DefaultValue
+                },
+
+                BoolParameterCreateRequest boolParameter => new BoolParameter
+                {
+                    Key = boolParameter.Key,
+                    Name = boolParameter.Name,
+                    DefaultValue = boolParameter.DefaultValue,
+                    TrueLabel = boolParameter.TrueLabel,
+                    FalseLabel = boolParameter.FalseLabel
+                },
+
+                _ => throw new InvalidOperationException($"Unsupported parameter type: {deviceParameterCreateRequest.GetType().Name}")
             };
         }
     }
