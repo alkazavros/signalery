@@ -3,14 +3,16 @@
     public enum DeviceType
     {
         Compressor,
+        Saturation,
         Overdrive,
         Distortion,
+        Fuzz,
+        Boost,
         Delay,
         Reverb,
-        Amplifier,
-        Cabinet,
         Equalizer,
         Modulation,
+        Filter,
         Utility
     }
 }

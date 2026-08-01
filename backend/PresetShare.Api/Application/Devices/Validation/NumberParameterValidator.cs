@@ -1,5 +1,6 @@
 ﻿using FluentValidation;
 using PresetShare.Api.Application.Devices.DTO;
+using PresetShare.Api.Domain.Devices;
 
 namespace PresetShare.Api.Application.Devices.Validation
 {
@@ -27,7 +28,8 @@ namespace PresetShare.Api.Application.Devices.Validation
                 .GreaterThan(0);
 
             RuleFor(parameter => parameter.Unit)
-                .MaximumLength(20);
+                .NotEmpty()
+                .IsEnumName(typeof(NumberParameterUnit), caseSensitive: false);
         }
     }
 }

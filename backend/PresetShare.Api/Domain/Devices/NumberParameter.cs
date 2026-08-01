@@ -10,6 +10,6 @@
 
         public double Step { get; set; } = 0.1;
 
-        public string? Unit { get; set; }
+        public NumberParameterUnit Unit { get; set; }
     }
 }

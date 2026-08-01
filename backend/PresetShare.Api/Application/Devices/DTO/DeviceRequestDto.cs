@@ -7,6 +7,7 @@ namespace PresetShare.Api.Application.Devices.DTO
         string Model,
         string? Description,
         string Type,
+        string FormFactor,
         IReadOnlyCollection<DeviceParameterCreateRequest> Parameters
     );
 
@@ -41,6 +42,6 @@ namespace PresetShare.Api.Application.Devices.DTO
         double MaxValue,
         double DefaultValue,
         double Step,
-        string? Unit
+        string Unit
     ) : DeviceParameterCreateRequest(Key, Name);
 }

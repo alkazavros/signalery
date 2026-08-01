@@ -21,6 +21,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Seed
                 Brand = "UAD",
                 Model = "1176LN",
                 Type = DeviceType.Compressor,
+                FormFactor = DeviceFormFactor.RackUnit,
                 Description = "FET compressor",
                 Parameters =
                     [
@@ -38,7 +39,8 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Seed
                             MinValue = 0,
                             MaxValue = 10,
                             DefaultValue = 5,
-                            Step = 0.1
+                            Step = 0.1,
+                            Unit = NumberParameterUnit.None,
                         },
                         new BoolParameter
                         {

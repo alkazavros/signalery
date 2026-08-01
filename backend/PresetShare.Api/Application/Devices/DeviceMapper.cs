@@ -18,6 +18,7 @@ namespace PresetShare.Api.Application.Devices
                 device.Model,
                 device.Description,
                 device.Type.ToString(),
+                device.FormFactor.ToString(),
                 device.Parameters.Select(ToDeviceParameterResponseDto).ToList()
             );
         }
@@ -34,7 +35,7 @@ namespace PresetShare.Api.Application.Devices
                     MaxValue: numberParameter.MaxValue,
                     DefaultValue: numberParameter.DefaultValue,
                     Step: numberParameter.Step,
-                    Unit: numberParameter.Unit
+                    Unit: numberParameter.Unit.ToString()
                 ),
 
                 EnumParameter enumParameter => new EnumParameterResponse
@@ -66,6 +67,7 @@ namespace PresetShare.Api.Application.Devices
                 Model = deviceCreateRequest.Model,
                 Description = deviceCreateRequest.Description,
                 Type = Enum.Parse<DeviceType>(deviceCreateRequest.Type),
+                FormFactor = Enum.Parse<DeviceFormFactor>(deviceCreateRequest.FormFactor),
                 Parameters = deviceCreateRequest.Parameters.Select(ToDeviceParameter).ToList()
             };
         }
@@ -82,7 +84,7 @@ namespace PresetShare.Api.Application.Devices
                     MinValue = numberParameter.MinValue,
                     DefaultValue = numberParameter.DefaultValue,
                     Step = numberParameter.Step,
-                    Unit = numberParameter.Unit
+                    Unit = Enum.Parse<NumberParameterUnit>(numberParameter.Unit) 
                 },
 
                 EnumParameterCreateRequest enumParameter => new EnumParameter

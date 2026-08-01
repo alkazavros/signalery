@@ -23,6 +23,10 @@ namespace PresetShare.Api.Application.Devices.Validation
                 .NotEmpty()
                 .IsEnumName(typeof(DeviceType), caseSensitive: false);
 
+            RuleFor(request => request.FormFactor)
+                .NotEmpty()
+                .IsEnumName(typeof(DeviceFormFactor), caseSensitive: false);
+
             RuleFor(request => request.Parameters)
                 .NotNull()
                 .WithMessage("'{PropertyName}' must not be null.")

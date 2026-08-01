@@ -18,6 +18,8 @@
 
         public DeviceType Type { get; set; }
 
+        public DeviceFormFactor FormFactor { get; set; }
+
         public List<DeviceParameter> Parameters { get; set; } = [];
     }
 }
