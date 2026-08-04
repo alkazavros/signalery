@@ -4,6 +4,7 @@ using MongoDB.Driver;
 using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Devices.Services;
 using PresetShare.Api.Application.Devices.Validation;
+using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Infrastructure.Persistence.Mongo;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Seed;
@@ -31,7 +32,11 @@ builder.Services.AddSingleton<MongoDbContext>();
 
 builder.Services.AddScoped<IDeviceRepository, DeviceRepository>();
 
+builder.Services.AddScoped<IPresetRepository, PresetRepository>();
+
 builder.Services.AddScoped<MongoDeviceSeeder>();
+
+builder.Services.AddScoped<MongoPresetSeeder>();
 
 // APPLICATION SERVICES
 builder.Services.AddScoped<IDeviceService, DeviceService>();
@@ -63,17 +68,19 @@ app.MapControllers();
 if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
-    var seeder = scope.ServiceProvider.GetRequiredService<MongoDeviceSeeder>();
+    var deviceSeeder = scope.ServiceProvider.GetRequiredService<MongoDeviceSeeder>();
+    var presetSeeder = scope.ServiceProvider.GetRequiredService<MongoPresetSeeder>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
 
     try
     {
-        await seeder.SeedAsync();
+        await deviceSeeder.SeedAsync();
+        await presetSeeder.SeedAsync();
     }
 
     catch (Exception ex)
     {
-        logger.LogError(ex, "Initial MongoDB Device seeding failed");
+        logger.LogError(ex, "Initial MongoDB seeding failed");
     }
 }
 
