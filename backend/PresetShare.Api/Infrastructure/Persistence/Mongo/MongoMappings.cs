@@ -4,6 +4,7 @@ using MongoDB.Bson.Serialization.Conventions;
 using MongoDB.Bson.Serialization.IdGenerators;
 using MongoDB.Bson.Serialization.Serializers;
 using PresetShare.Api.Domain.Devices;
+using PresetShare.Api.Domain.Presets;
 
 namespace PresetShare.Api.Infrastructure.Persistence.Mongo
 {
@@ -13,6 +14,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo
         {
             RegisterConventions();
             RegisterDeviceMappings();
+            RegisterPresetMappings();
         }
 
         // Conventions for all application classes
@@ -35,7 +37,6 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo
                 {
                     classMap.AutoMap();
 
-
                     classMap.MapIdMember(device => device.Id)
                         .SetSerializer(new StringSerializer(BsonType.ObjectId))
                         .SetIdGenerator(StringObjectIdGenerator.Instance);
@@ -52,13 +53,54 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo
                 });
             }
 
-            RegisterParameterMap<NumberParameter>("number");
-            RegisterParameterMap<BoolParameter>("boolean");
-            RegisterParameterMap<EnumParameter>("enum");
+            RegisterSubClass<NumberParameter>("number");
+            RegisterSubClass<BoolParameter>("boolean");
+            RegisterSubClass<EnumParameter>("enum");
         }
 
-        private static void RegisterParameterMap<TParameter>
-            (string discriminator) where TParameter : DeviceParameter
+        private static void RegisterPresetMappings()
+        {
+            if (!BsonClassMap.IsClassMapRegistered(typeof(Preset)))
+            {
+                BsonClassMap.RegisterClassMap<Preset>(classMap =>
+                {
+                    classMap.AutoMap();
+
+                    classMap.MapIdMember(preset => preset.Id)
+                        .SetSerializer(new StringSerializer(BsonType.ObjectId))
+                        .SetIdGenerator(StringObjectIdGenerator.Instance);
+                });
+            }
+
+            if (!BsonClassMap.IsClassMapRegistered(typeof(PresetDevice)))
+            {
+                BsonClassMap.RegisterClassMap<PresetDevice>(classMap =>
+                {
+                    classMap.AutoMap();
+                    classMap.SetIdMember(null);
+                    classMap
+                        .MapMember(d => d.Id)
+                        .SetElementName("id");
+                });
+            }
+
+            if (!BsonClassMap.IsClassMapRegistered(typeof(ParameterValue)))
+            {
+                BsonClassMap.RegisterClassMap<ParameterValue>(classMap =>
+                {
+                    classMap.AutoMap();
+                    classMap.SetIsRootClass(true);
+                    classMap.SetDiscriminator("parameter");
+                });
+            }
+
+            RegisterSubClass<NumberParameterValue>("number");
+            RegisterSubClass<BoolParameterValue>("boolean");
+            RegisterSubClass<EnumParameterValue>("enum");
+        }
+
+        private static void RegisterSubClass<TParameter>
+            (string discriminator) where TParameter : class
         {
             if (BsonClassMap.IsClassMapRegistered(typeof(TParameter)))
             {
