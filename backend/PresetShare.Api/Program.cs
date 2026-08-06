@@ -14,6 +14,11 @@ using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// LOCAL
+var defaultCulture = CultureInfo.InvariantCulture;
+CultureInfo.DefaultThreadCurrentCulture = defaultCulture;
+CultureInfo.DefaultThreadCurrentUICulture = defaultCulture;
+
 // WEBAPI
 builder.Services.AddControllers();
 
