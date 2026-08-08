@@ -31,5 +31,27 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
                 .Find(device => device.Id == id)
                 .FirstOrDefaultAsync(cancellationToken);
         }
+
+        public async Task<IReadOnlyCollection<Device>> GetByIdsAsync(
+            IReadOnlyCollection<string> ids, 
+            CancellationToken cancellationToken = default)
+        {
+            if (ids is null || ids.Count == 0)
+                return Array.Empty<Device>();
+
+            var distinctIds = ids
+                .Where(id => ObjectId.TryParse(id, out _))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList();
+
+            if (distinctIds.Count == 0)
+                return Array.Empty<Device>();
+
+            var filter = Builders<Device>.Filter.In(device => device.Id, distinctIds);
+
+            return await _devices
+                .Find(filter)
+                .ToListAsync(cancellationToken);
+        }
     }
 }

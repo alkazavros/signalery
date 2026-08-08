@@ -9,5 +9,9 @@ namespace PresetShare.Api.Application.Devices.Interfaces
         Task <Device?> GetByIdAsync (string id, CancellationToken cancellationToken = default);
 
         Task AddAsync (Device device, CancellationToken cancellationToken = default);
+
+        Task<IReadOnlyCollection<Device>> GetByIdsAsync(
+            IReadOnlyCollection<string> ids, 
+            CancellationToken cancellationToken = default); 
     }
 }
