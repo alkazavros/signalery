@@ -8,12 +8,16 @@ namespace PresetShare.Api.Application.Presets.Services
     {
         private readonly IPresetRepository _repository;
         private readonly IValidator<PresetCreateRequest> _validator;
+        private readonly IPresetConsistencyValidator _consistencyValidator;
 
-        public PresetService(IPresetRepository repository, 
-            IValidator<PresetCreateRequest> validator)
+        public PresetService(
+            IPresetRepository repository, 
+            IValidator<PresetCreateRequest> validator,
+            IPresetConsistencyValidator consistencyValidator)
         {
             _repository = repository;
             _validator = validator;
+            _consistencyValidator = consistencyValidator;
         }
 
         public async Task<IReadOnlyCollection<PresetResponse>> GetAllPresetsAsync(CancellationToken cancellationToken = default)
@@ -33,6 +37,8 @@ namespace PresetShare.Api.Application.Presets.Services
         public async Task<PresetResponse> CreatePresetAsync(PresetCreateRequest presetCreateRequest, CancellationToken cancellationToken = default)
         {
             await _validator.ValidateAndThrowAsync(presetCreateRequest, cancellationToken);
+
+            await _consistencyValidator.ValidateAsync(presetCreateRequest, cancellationToken);
 
             var preset = presetCreateRequest.ToPreset();
 

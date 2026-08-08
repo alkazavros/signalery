@@ -50,6 +50,8 @@ builder.Services.AddScoped<IDeviceService, DeviceService>();
 
 builder.Services.AddScoped<IPresetService, PresetService>();
 
+builder.Services.AddScoped<IPresetConsistencyValidator, PresetConsistencyValidator>();
+
 builder.Services.AddValidatorsFromAssemblyContaining<CreateDeviceRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreatePresetRequestValidator>();
 ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("en");
