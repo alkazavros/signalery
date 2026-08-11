@@ -7,6 +7,7 @@ using PresetShare.Api.Application.Devices.Validation;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Application.Presets.Services;
 using PresetShare.Api.Application.Presets.Validation;
+using PresetShare.Api.ErrorHandling;
 using PresetShare.Api.Infrastructure.Persistence.Mongo;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Seed;
@@ -20,6 +21,11 @@ CultureInfo.DefaultThreadCurrentCulture = defaultCulture;
 CultureInfo.DefaultThreadCurrentUICulture = defaultCulture;
 
 // WEBAPI
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<FluentValidationExceptionHandler>();
+builder.Services.AddExceptionHandler<DatabaseExceptionHandler>();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
 builder.Services.AddControllers();
 
 // PERSISTENCE
@@ -64,6 +70,8 @@ builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
 // HTTP REQUEST PIPELINE
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
