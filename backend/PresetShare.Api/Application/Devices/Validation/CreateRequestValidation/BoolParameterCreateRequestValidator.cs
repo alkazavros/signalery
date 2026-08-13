@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
 using PresetShare.Api.Application.Devices.DTO;
 
-namespace PresetShare.Api.Application.Devices.Validation
+namespace PresetShare.Api.Application.Devices.Validation.CreateRequestValidation
 {
-    public sealed class BoolParameterValidator : AbstractValidator<BoolParameterCreateRequest>
+    public sealed class BoolParameterCreateRequestValidator : AbstractValidator<BoolParameterCreateRequest>
     {
-        public BoolParameterValidator()
+        public BoolParameterCreateRequestValidator()
         {
             RuleFor(parameter => parameter.Key)
                 .NotEmpty()

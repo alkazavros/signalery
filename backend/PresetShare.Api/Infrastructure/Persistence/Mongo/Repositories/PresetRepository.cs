@@ -33,5 +33,15 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
                 .Find(preset => preset.Id == id)
                 .FirstOrDefaultAsync(cancellationToken);
         }
+
+        public async Task<bool> ExistsByDeviceIdAsync(string deviceId, CancellationToken cancellationToken = default)
+        {
+            if (!ObjectId.TryParse(deviceId, out _))
+                return false;
+
+            return await _presets
+                .Find(preset => preset.Devices.Any(device => device.DeviceId == deviceId))
+                .AnyAsync(cancellationToken);
+        }
     }
 }

@@ -1,10 +1,5 @@
-﻿using Microsoft.AspNetCore.DataProtection.KeyManagement;
-using PresetShare.Api.Application.Devices.DTO;
+﻿using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Domain.Devices;
-using System.Reflection.Metadata;
-using System.Security.Cryptography.X509Certificates;
-using System.Security.Cryptography.Xml;
-using System.Xml.Linq;
 
 namespace PresetShare.Api.Application.Devices
 {
@@ -105,6 +100,55 @@ namespace PresetShare.Api.Application.Devices
                 },
 
                 _ => throw new InvalidOperationException($"Unsupported parameter type: {deviceParameterCreateRequest.GetType().Name}")
+            };
+        }
+
+        public static Device ToDevice(this DeviceUpdateRequest deviceUpdateRequest)
+        {
+            return new Device
+            {
+                Brand = deviceUpdateRequest.Brand,
+                Model = deviceUpdateRequest.Model,
+                Description = deviceUpdateRequest.Description,
+                Type = Enum.Parse<DeviceType>(deviceUpdateRequest.Type),
+                FormFactor = Enum.Parse<DeviceFormFactor>(deviceUpdateRequest.FormFactor),
+                Parameters = deviceUpdateRequest.Parameters.Select(ToDeviceParameter).ToList()
+            };
+        }
+
+        private static DeviceParameter ToDeviceParameter(this DeviceParameterUpdateRequest deviceParameterUpdateRequest)
+        {
+            return deviceParameterUpdateRequest switch
+            {
+                NumberParameterUpdateRequest numberParameter => new NumberParameter
+                {
+                    Key = numberParameter.Key,
+                    Name = numberParameter.Name,
+                    MaxValue = numberParameter.MaxValue,
+                    MinValue = numberParameter.MinValue,
+                    DefaultValue = numberParameter.DefaultValue,
+                    Step = numberParameter.Step,
+                    Unit = Enum.Parse<NumberParameterUnit>(numberParameter.Unit)
+                },
+
+                EnumParameterUpdateRequest enumParameter => new EnumParameter
+                {
+                    Key = enumParameter.Key,
+                    Name = enumParameter.Name,
+                    Options = enumParameter.Options.ToList(),
+                    DefaultValue = enumParameter.DefaultValue
+                },
+
+                BoolParameterUpdateRequest boolParameter => new BoolParameter
+                {
+                    Key = boolParameter.Key,
+                    Name = boolParameter.Name,
+                    DefaultValue = boolParameter.DefaultValue,
+                    TrueLabel = boolParameter.TrueLabel,
+                    FalseLabel = boolParameter.FalseLabel
+                },
+
+                _ => throw new InvalidOperationException($"Unsupported parameter type: {deviceParameterUpdateRequest.GetType().Name}")
             };
         }
     }

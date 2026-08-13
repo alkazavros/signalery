@@ -2,11 +2,11 @@
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Domain.Devices;
 
-namespace PresetShare.Api.Application.Devices.Validation
+namespace PresetShare.Api.Application.Devices.Validation.CreateRequestValidation
 {
-    public sealed class CreateDeviceRequestValidator : AbstractValidator<DeviceCreateRequest>
+    public sealed class DeviceCreateRequestValidator : AbstractValidator<DeviceCreateRequest>
     {
-        public CreateDeviceRequestValidator()
+        public DeviceCreateRequestValidator()
         {
             RuleFor(request => request.Brand)
                 .NotEmpty()
@@ -50,9 +50,9 @@ namespace PresetShare.Api.Application.Devices.Validation
                 .Where(parameter => parameter is not null)
                 .SetInheritanceValidator(v =>
                 {
-                    v.Add(new NumberParameterValidator());
-                    v.Add(new BoolParameterValidator());
-                    v.Add(new EnumParameterValidator());
+                    v.Add(new NumberParameterCreateRequestValidator());
+                    v.Add(new BoolParameterCreateRequestValidator());
+                    v.Add(new EnumParameterCreateRequestValidator());
                 });
         }
 

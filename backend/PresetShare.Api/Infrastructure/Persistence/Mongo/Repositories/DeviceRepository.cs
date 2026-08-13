@@ -16,7 +16,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
         {
             await _devices.InsertOneAsync(device, null, cancellationToken);
         }
-            
+
         public async Task<IReadOnlyCollection<Device>> GetAllAsync(CancellationToken cancellationToken = default)
             => await _devices
                 .Find(FilterDefinition<Device>.Empty)
@@ -52,6 +52,40 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
             return await _devices
                 .Find(filter)
                 .ToListAsync(cancellationToken);
+        }
+
+        public async Task<bool> UpdateAsync(Device device, CancellationToken cancellationToken = default)
+        {
+            if (!ObjectId.TryParse(device.Id, out _))
+                return false;
+
+            var filter = Builders<Device>.Filter.Eq(d => d.Id, device.Id);
+            var result = await _devices
+                .ReplaceOneAsync(
+                    filter, 
+                    device,
+                    new ReplaceOptions
+                    {
+                        IsUpsert = false
+                    },
+                    cancellationToken);
+
+            return result.MatchedCount > 0;
+        }
+
+        public async Task<bool> DeleteAsync(string id, CancellationToken cancellationToken = default)
+        {
+            if (!ObjectId.TryParse(id, out _))
+                return false;
+
+            var filter = Builders<Device>.Filter.Eq(d => d.Id, id);
+            var result = await _devices
+                .DeleteOneAsync(
+                    filter,
+                    cancellationToken
+                );
+
+            return result.DeletedCount > 0;
         }
     }
 }

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Devices.Services;
-using PresetShare.Api.Application.Devices.Validation;
+using PresetShare.Api.Application.Devices.Validation.CreateRequestValidation;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Application.Presets.Services;
 using PresetShare.Api.Application.Presets.Validation;
@@ -23,6 +23,7 @@ CultureInfo.DefaultThreadCurrentUICulture = defaultCulture;
 // WEBAPI
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<FluentValidationExceptionHandler>();
+builder.Services.AddExceptionHandler<ConflictExceptionHandler>();
 builder.Services.AddExceptionHandler<DatabaseExceptionHandler>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
@@ -58,7 +59,7 @@ builder.Services.AddScoped<IPresetService, PresetService>();
 
 builder.Services.AddScoped<IPresetConsistencyValidator, PresetConsistencyValidator>();
 
-builder.Services.AddValidatorsFromAssemblyContaining<CreateDeviceRequestValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<DeviceCreateRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<CreatePresetRequestValidator>();
 ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("en");
 
