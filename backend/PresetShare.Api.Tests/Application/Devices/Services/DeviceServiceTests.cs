@@ -4,6 +4,7 @@ using Moq;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Devices.Services;
+using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Domain.Devices;
 using PresetShare.Api.Tests.TestData.Devices;
 using Xunit.Abstractions;
@@ -13,7 +14,9 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
     public class DeviceServiceTests
     {
         private readonly Mock<IDeviceRepository> _repository;
+        private readonly Mock<IPresetRepository> _presetRepository;
         private readonly Mock<IValidator<DeviceCreateRequest>> _validator;
+        private readonly Mock<IValidator<DeviceUpdateRequest>> _updateValidator;
         private readonly DeviceService _deviceService;
 
         private readonly ITestOutputHelper _outputHelper;
@@ -21,9 +24,15 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
         public DeviceServiceTests(ITestOutputHelper outputHelper)
         {
             _repository = new Mock<IDeviceRepository>();
+            _presetRepository = new Mock<IPresetRepository>();
             _validator = new Mock<IValidator<DeviceCreateRequest>>();
+            _updateValidator = new Mock<IValidator<DeviceUpdateRequest>>();
 
-            _deviceService = new DeviceService(_repository.Object, _validator.Object);
+            _deviceService = new DeviceService(
+                _repository.Object,
+                _presetRepository.Object,
+                _validator.Object,
+                _updateValidator.Object);
 
             _outputHelper = outputHelper;
         }
