@@ -1,10 +1,5 @@
-﻿using Microsoft.AspNetCore.DataProtection.KeyManagement;
-using PresetShare.Api.Application.Devices.DTO;
+﻿using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Domain.Devices;
-using System.Reflection.Metadata;
-using System.Security.Cryptography.X509Certificates;
-using System.Security.Cryptography.Xml;
-using System.Xml.Linq;
 
 namespace PresetShare.Api.Application.Devices
 {
