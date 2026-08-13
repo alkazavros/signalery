@@ -1,17 +1,17 @@
 ﻿using FluentValidation.TestHelper;
 using PresetShare.Api.Application.Devices.DTO;
-using PresetShare.Api.Application.Devices.Validation;
+using PresetShare.Api.Application.Devices.Validation.CreateRequestValidation;
 using PresetShare.Api.Tests.TestData.Devices;
 
 namespace PresetShare.Api.Tests.Application.Devices.Validation
 {
     public class CreateDeviceRequestValidatorTests
     {
-        private readonly CreateDeviceRequestValidator _validator;
+        private readonly DeviceCreateRequestValidator _validator;
 
         public CreateDeviceRequestValidatorTests()
         {
-            _validator = new CreateDeviceRequestValidator();
+            _validator = new DeviceCreateRequestValidator();
         }
 
         [Fact]

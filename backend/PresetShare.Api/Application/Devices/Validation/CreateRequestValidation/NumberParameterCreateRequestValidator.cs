@@ -2,11 +2,11 @@
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Domain.Devices;
 
-namespace PresetShare.Api.Application.Devices.Validation
+namespace PresetShare.Api.Application.Devices.Validation.CreateRequestValidation
 {
-    public sealed class NumberParameterValidator : AbstractValidator<NumberParameterCreateRequest> 
+    public sealed class NumberParameterCreateRequestValidator : AbstractValidator<NumberParameterCreateRequest> 
     {
-        public NumberParameterValidator()
+        public NumberParameterCreateRequestValidator()
         {
             RuleFor(parameter => parameter.Key)
                 .NotEmpty()

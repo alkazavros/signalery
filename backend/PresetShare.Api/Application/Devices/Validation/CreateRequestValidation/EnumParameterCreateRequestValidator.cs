@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
 using PresetShare.Api.Application.Devices.DTO;
 
-namespace PresetShare.Api.Application.Devices.Validation
+namespace PresetShare.Api.Application.Devices.Validation.CreateRequestValidation
 {
-    public sealed class EnumParameterValidator : AbstractValidator<EnumParameterCreateRequest>
+    public sealed class EnumParameterCreateRequestValidator : AbstractValidator<EnumParameterCreateRequest>
     {
-        public EnumParameterValidator()
+        public EnumParameterCreateRequestValidator()
         {
             RuleFor(parameter => parameter.Key)
                 .NotEmpty()
