@@ -43,5 +43,28 @@ namespace PresetShare.Api.Controllers
                 new { id = deviceResponse.Id },
                 deviceResponse);
         }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<DeviceResponse>> UpdateDevice(
+            [FromRoute]string id, 
+            [FromBody]DeviceUpdateRequest device, 
+            CancellationToken cancellationToken)
+        {
+            var deviceResponse = await _service.UpdateDeviceAsync(id, device, cancellationToken);
+
+            if (deviceResponse is null) return NotFound();
+
+            return Ok(deviceResponse);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeleteDevice(string id, CancellationToken cancellationToken)
+        {
+            var isDeleted = await _service.DeleteDeviceAsync(id, cancellationToken);
+
+            if (!isDeleted) return NotFound();
+
+            return NoContent();
+        }
     }
 }
