@@ -9,5 +9,7 @@ namespace PresetShare.Api.Application.Presets.Interfaces
         Task<Preset?> GetByIdAsync(string id, CancellationToken cancellationToken = default);
 
         Task AddAsync(Preset preset, CancellationToken cancellationToken = default);
+
+        Task<bool> ExistsByDeviceIdAsync(string deviceId, CancellationToken cancellationToken = default);
     }
 }
