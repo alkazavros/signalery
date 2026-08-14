@@ -42,4 +42,45 @@ namespace PresetShare.Api.Application.Presets.DTO
         string Key,
         string Value
     ) : ParameterValueCreateRequest(Key);
+
+    public sealed record PresetUpdateRequest(
+        string UserId,
+        string Name,
+        string? Description,
+        bool IsPublished,
+        IReadOnlyCollection<PresetDeviceUpdateRequest> Devices,
+        IReadOnlyCollection<string>? Tags
+    )
+    {
+        public IReadOnlyCollection<string> Tags { get; init; } = Tags ?? [];
+    }
+
+    public sealed record PresetDeviceUpdateRequest(
+        string DeviceId,
+        int Position,
+        IReadOnlyCollection<ParameterValueUpdateRequest> Values
+    );
+
+    [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
+    [JsonDerivedType(typeof(NumberParameterValueUpdateRequest), "number")]
+    [JsonDerivedType(typeof(BoolParameterValueUpdateRequest), "boolean")]
+    [JsonDerivedType(typeof(EnumParameterValueUpdateRequest), "enum")]
+    public abstract record ParameterValueUpdateRequest(
+        string Key
+    );
+
+    public sealed record NumberParameterValueUpdateRequest(
+        string Key,
+        double Value
+    ) : ParameterValueUpdateRequest(Key);
+
+    public sealed record BoolParameterValueUpdateRequest(
+        string Key,
+        bool Value
+    ) : ParameterValueUpdateRequest(Key);
+
+    public sealed record EnumParameterValueUpdateRequest(
+        string Key,
+        string Value
+    ) : ParameterValueUpdateRequest(Key);
 }

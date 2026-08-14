@@ -104,5 +104,54 @@ namespace PresetShare.Api.Application.Presets
                 _ => throw new InvalidOperationException($"Unsupported parameter type: {parameterValueCreateRequest.GetType().Name}")
             };
         }
+
+        public static Preset ToPreset(this PresetUpdateRequest presetUpdateRequest)
+        {
+            return new Preset
+            {
+                UserId = presetUpdateRequest.UserId,
+                Name = presetUpdateRequest.Name,
+                Description = presetUpdateRequest.Description,
+                IsPublished = presetUpdateRequest.IsPublished,
+                Devices = presetUpdateRequest.Devices.Select(ToPresetDevice).ToList(),
+                Tags = presetUpdateRequest.Tags.ToList()
+            };
+        }
+
+        public static PresetDevice ToPresetDevice(this PresetDeviceUpdateRequest presetDeviceUpdateRequest)
+        {
+            return new PresetDevice
+            {
+                DeviceId = presetDeviceUpdateRequest.DeviceId,
+                Position = presetDeviceUpdateRequest.Position,
+                Values = presetDeviceUpdateRequest.Values.Select(ToParameterValue).ToList()
+            };
+        }
+
+        public static ParameterValue ToParameterValue(this ParameterValueUpdateRequest parameterValueUpdateRequest)
+        {
+            return parameterValueUpdateRequest switch
+            {
+                NumberParameterValueUpdateRequest numberParameter => new NumberParameterValue
+                {
+                    Key = numberParameter.Key,
+                    Value = numberParameter.Value
+                },
+
+                EnumParameterValueUpdateRequest enumParameter => new EnumParameterValue
+                {
+                    Key = enumParameter.Key,
+                    Value = enumParameter.Value
+                },
+
+                BoolParameterValueUpdateRequest boolParameter => new BoolParameterValue
+                {
+                    Key = boolParameter.Key,
+                    Value = boolParameter.Value
+                },
+
+                _ => throw new InvalidOperationException($"Unsupported parameter type: {parameterValueUpdateRequest.GetType().Name}")
+            };
+        }
     }
 }
