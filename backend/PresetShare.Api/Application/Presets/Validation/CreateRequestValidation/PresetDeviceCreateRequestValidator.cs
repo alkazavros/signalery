@@ -2,11 +2,11 @@
 using MongoDB.Bson;
 using PresetShare.Api.Application.Presets.DTO;
 
-namespace PresetShare.Api.Application.Presets.Validation
+namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
 {
-    public class CreatePresetDeviceRequestValidator : AbstractValidator<PresetDeviceCreateRequest>
+    public class PresetDeviceCreateRequestValidator : AbstractValidator<PresetDeviceCreateRequest>
     {
-        public CreatePresetDeviceRequestValidator()
+        public PresetDeviceCreateRequestValidator()
         {
             RuleFor(device => device.DeviceId)
                 .NotEmpty()
@@ -40,9 +40,9 @@ namespace PresetShare.Api.Application.Presets.Validation
                 .Where(value => value is not null)
                 .SetInheritanceValidator(v =>
                 {
-                    v.Add(new CreateNumberParameterValueRequestValidator());
-                    v.Add(new CreateBoolParameterValueRequestValidator());
-                    v.Add(new CreateEnumParameterValueRequestValidator());
+                    v.Add(new NumberParameterValueCreateRequestValidator());
+                    v.Add(new BoolParameterValueCreateRequestValidator());
+                    v.Add(new EnumParameterValueCreateRequestValidator());
                 });
         }
 

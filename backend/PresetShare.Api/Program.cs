@@ -7,6 +7,7 @@ using PresetShare.Api.Application.Devices.Validation.CreateRequestValidation;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Application.Presets.Services;
 using PresetShare.Api.Application.Presets.Validation;
+using PresetShare.Api.Application.Presets.Validation.CreateRequestValidation;
 using PresetShare.Api.ErrorHandling;
 using PresetShare.Api.Infrastructure.Persistence.Mongo;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories;
@@ -60,7 +61,7 @@ builder.Services.AddScoped<IPresetService, PresetService>();
 builder.Services.AddScoped<IPresetConsistencyValidator, PresetConsistencyValidator>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<DeviceCreateRequestValidator>();
-builder.Services.AddValidatorsFromAssemblyContaining<CreatePresetRequestValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<PresetCreateRequestValidator>();
 ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("en");
 
 // DOCUMENTATION
