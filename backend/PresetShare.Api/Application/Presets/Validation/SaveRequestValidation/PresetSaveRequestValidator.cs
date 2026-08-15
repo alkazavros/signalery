@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
 using PresetShare.Api.Application.Presets.DTO;
 
-namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
+namespace PresetShare.Api.Application.Presets.Validation.SaveRequestValidation
 {
-    public class PresetCreateRequestValidator : AbstractValidator<PresetSaveRequest>
+    public class PresetSaveRequestValidator : AbstractValidator<PresetSaveRequest>
     {
-        public PresetCreateRequestValidator()
+        public PresetSaveRequestValidator()
         {
             RuleFor(preset => preset.UserId)
                 .NotEmpty()
@@ -59,7 +59,7 @@ namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
 
             RuleForEach(preset => preset.Devices)
                 .Where(device => device is not null)
-                .SetValidator(new PresetDeviceCreateRequestValidator());
+                .SetValidator(new PresetDeviceSaveRequestValidator());
         }
 
         private static bool PositionsHaveNoGaps(IReadOnlyCollection<PresetDeviceSaveRequest> devices)
