@@ -3,7 +3,7 @@ using PresetShare.Api.Application.Presets.DTO;
 
 namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
 {
-    public class ParameterValueCreateRequestValidator : AbstractValidator<ParameterValueCreateRequest>
+    public class ParameterValueCreateRequestValidator : AbstractValidator<ParameterValueSaveRequest>
     {
         public ParameterValueCreateRequestValidator()
         {
@@ -13,7 +13,7 @@ namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
         }
     }
 
-    public class NumberParameterValueCreateRequestValidator : AbstractValidator<NumberParameterValueCreateRequest>
+    public class NumberParameterValueCreateRequestValidator : AbstractValidator<NumberParameterValueSaveRequest>
     {
         public NumberParameterValueCreateRequestValidator()
         {
@@ -26,7 +26,7 @@ namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
         }
     }
 
-    public class BoolParameterValueCreateRequestValidator : AbstractValidator<BoolParameterValueCreateRequest>
+    public class BoolParameterValueCreateRequestValidator : AbstractValidator<BoolParameterValueSaveRequest>
     {
         public BoolParameterValueCreateRequestValidator()
         {
@@ -34,7 +34,7 @@ namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
         }
     }
 
-    public class EnumParameterValueCreateRequestValidator : AbstractValidator<EnumParameterValueCreateRequest>
+    public class EnumParameterValueCreateRequestValidator : AbstractValidator<EnumParameterValueSaveRequest>
     {
         public EnumParameterValueCreateRequestValidator()
         {

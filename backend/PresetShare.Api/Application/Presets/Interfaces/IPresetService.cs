@@ -8,6 +8,6 @@ namespace PresetShare.Api.Application.Presets.Interfaces
 
         Task<PresetResponse?> GetPresetByIdAsync(string id, CancellationToken cancellationToken = default);
 
-        Task<PresetResponse> CreatePresetAsync(PresetCreateRequest presetCreateRequest, CancellationToken cancellationToken = default);
+        Task<PresetResponse> CreatePresetAsync(PresetSaveRequest presetCreateRequest, CancellationToken cancellationToken = default);
     }
 }

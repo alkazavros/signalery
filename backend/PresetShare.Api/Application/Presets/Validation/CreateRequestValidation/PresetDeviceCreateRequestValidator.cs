@@ -4,7 +4,7 @@ using PresetShare.Api.Application.Presets.DTO;
 
 namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
 {
-    public class PresetDeviceCreateRequestValidator : AbstractValidator<PresetDeviceCreateRequest>
+    public class PresetDeviceCreateRequestValidator : AbstractValidator<PresetDeviceSaveRequest>
     {
         public PresetDeviceCreateRequestValidator()
         {
@@ -46,7 +46,7 @@ namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
                 });
         }
 
-        private static bool ContainsDistinctKeys(IReadOnlyCollection<ParameterValueCreateRequest> parameterValues)
+        private static bool ContainsDistinctKeys(IReadOnlyCollection<ParameterValueSaveRequest> parameterValues)
         {
             if (parameterValues is null) return true;
 

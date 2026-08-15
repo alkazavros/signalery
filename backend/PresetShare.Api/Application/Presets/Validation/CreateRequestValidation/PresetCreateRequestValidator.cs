@@ -3,7 +3,7 @@ using PresetShare.Api.Application.Presets.DTO;
 
 namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
 {
-    public class PresetCreateRequestValidator : AbstractValidator<PresetCreateRequest>
+    public class PresetCreateRequestValidator : AbstractValidator<PresetSaveRequest>
     {
         public PresetCreateRequestValidator()
         {
@@ -62,7 +62,7 @@ namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
                 .SetValidator(new PresetDeviceCreateRequestValidator());
         }
 
-        private static bool PositionsHaveNoGaps(IReadOnlyCollection<PresetDeviceCreateRequest> devices)
+        private static bool PositionsHaveNoGaps(IReadOnlyCollection<PresetDeviceSaveRequest> devices)
         {
             if (devices is null) return true;
 
@@ -81,7 +81,7 @@ namespace PresetShare.Api.Application.Presets.Validation.CreateRequestValidation
             return true;
         }
 
-        private static bool ContainsDistinctPositions(IReadOnlyCollection<PresetDeviceCreateRequest> devices)
+        private static bool ContainsDistinctPositions(IReadOnlyCollection<PresetDeviceSaveRequest> devices)
         {
             if (devices is null) return true;
 

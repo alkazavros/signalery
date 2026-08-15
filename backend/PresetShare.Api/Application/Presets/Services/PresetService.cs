@@ -7,12 +7,12 @@ namespace PresetShare.Api.Application.Presets.Services
     public sealed class PresetService : IPresetService
     {
         private readonly IPresetRepository _repository;
-        private readonly IValidator<PresetCreateRequest> _validator;
+        private readonly IValidator<PresetSaveRequest> _validator;
         private readonly IPresetConsistencyValidator _consistencyValidator;
 
         public PresetService(
             IPresetRepository repository, 
-            IValidator<PresetCreateRequest> validator,
+            IValidator<PresetSaveRequest> validator,
             IPresetConsistencyValidator consistencyValidator)
         {
             _repository = repository;
@@ -34,7 +34,7 @@ namespace PresetShare.Api.Application.Presets.Services
             return preset?.ToPresetResponseDto();
         }
 
-        public async Task<PresetResponse> CreatePresetAsync(PresetCreateRequest presetCreateRequest, CancellationToken cancellationToken = default)
+        public async Task<PresetResponse> CreatePresetAsync(PresetSaveRequest presetCreateRequest, CancellationToken cancellationToken = default)
         {
             await _validator.ValidateAndThrowAsync(presetCreateRequest, cancellationToken);
 

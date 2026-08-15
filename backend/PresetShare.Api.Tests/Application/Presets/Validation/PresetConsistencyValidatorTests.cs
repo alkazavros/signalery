@@ -44,7 +44,7 @@ namespace PresetShare.Api.Tests.Application.Presets.Validation
                     CreateValidPresetDeviceRequest(deviceId) with
                     {
                         Values = [
-                            new NumberParameterValueCreateRequest(
+                            new NumberParameterValueSaveRequest(
                                 Key: "gain",
                                 Value: 15.5
                             )
@@ -82,7 +82,7 @@ namespace PresetShare.Api.Tests.Application.Presets.Validation
                     CreateValidPresetDeviceRequest(deviceId) with
                     {
                         Values = [
-                            new NumberParameterValueCreateRequest(
+                            new NumberParameterValueSaveRequest(
                                 Key: "gain",
                                 Value: 5.0
                             )

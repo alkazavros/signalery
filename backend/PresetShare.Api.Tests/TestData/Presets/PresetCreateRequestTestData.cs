@@ -9,9 +9,9 @@ namespace PresetShare.Api.Tests.TestData.Presets
         public const string NonExistingDeviceId = "669f1b4c8f9a2a0012345680";
         public const string InvalidDeviceId = "invalid-device-id";
     
-        public static PresetCreateRequest CreateValidRequest()
+        public static PresetSaveRequest CreateValidRequest()
         {
-            return new PresetCreateRequest(
+            return new PresetSaveRequest(
                 UserId: "test-user-id",
                 Name: "Ambient Delay Preset",
                 Description: "Simple ambient preset with delay and modulation.",
@@ -23,9 +23,9 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 Tags: ["ambient", "delay", "test"]);
         }
     
-        public static PresetCreateRequest CreateValidRequestWithoutTags()
+        public static PresetSaveRequest CreateValidRequestWithoutTags()
         {
-            return new PresetCreateRequest(
+            return new PresetSaveRequest(
                 UserId: "test-user-id",
                 Name: "Ambient Delay Preset",
                 Description: "Preset without tags.",
@@ -37,7 +37,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 Tags: null);
         }
     
-        public static PresetCreateRequest CreateValidRequestWithEmptyTags()
+        public static PresetSaveRequest CreateValidRequestWithEmptyTags()
         {
             return CreateValidRequest() with
             {
@@ -45,9 +45,9 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetCreateRequest CreateRequestWithTwoDevices()
+        public static PresetSaveRequest CreateRequestWithTwoDevices()
         {
-            return new PresetCreateRequest(
+            return new PresetSaveRequest(
                 UserId: "test-user-id",
                 Name: "Two Device Preset",
                 Description: "Preset with two configured devices.",
@@ -60,7 +60,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 Tags: ["multi-device", "test"]);
         }
     
-        public static PresetCreateRequest CreateRequestWithNonExistingDevice()
+        public static PresetSaveRequest CreateRequestWithNonExistingDevice()
         {
             return CreateValidRequest() with
             {
@@ -71,7 +71,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetCreateRequest CreateRequestWithInvalidDeviceId()
+        public static PresetSaveRequest CreateRequestWithInvalidDeviceId()
         {
             return CreateValidRequest() with
             {
@@ -82,7 +82,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetCreateRequest CreateRequestWithDuplicatePositions()
+        public static PresetSaveRequest CreateRequestWithDuplicatePositions()
         {
             return CreateValidRequest() with
             {
@@ -94,7 +94,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetCreateRequest CreateRequestWithPositionGap()
+        public static PresetSaveRequest CreateRequestWithPositionGap()
         {
             return CreateValidRequest() with
             {
@@ -106,22 +106,22 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetCreateRequest CreateRequestWithDuplicateValueKeys()
+        public static PresetSaveRequest CreateRequestWithDuplicateValueKeys()
         {
             return CreateValidRequest() with
             {
                 Devices =
                 [
-                    new PresetDeviceCreateRequest(
+                    new PresetDeviceSaveRequest(
                         DeviceId: ExistingDeviceId,
                         Position: 0,
                         Values:
                         [
-                            new NumberParameterValueCreateRequest(
+                            new NumberParameterValueSaveRequest(
                                 Key: "time",
                                 Value: 620),
     
-                            new NumberParameterValueCreateRequest(
+                            new NumberParameterValueSaveRequest(
                                 Key: "TIME",
                                 Value: 500)
                         ])
@@ -129,18 +129,18 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetCreateRequest CreateRequestWithUnknownParameterKey()
+        public static PresetSaveRequest CreateRequestWithUnknownParameterKey()
         {
             return CreateValidRequest() with
             {
                 Devices =
                 [
-                    new PresetDeviceCreateRequest(
+                    new PresetDeviceSaveRequest(
                         DeviceId: ExistingDeviceId,
                         Position: 0,
                         Values:
                         [
-                            new NumberParameterValueCreateRequest(
+                            new NumberParameterValueSaveRequest(
                                 Key: "unknown",
                                 Value: 50)
                         ])
@@ -148,18 +148,18 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetCreateRequest CreateRequestWithInvalidNumberRange()
+        public static PresetSaveRequest CreateRequestWithInvalidNumberRange()
         {
             return CreateValidRequest() with
             {
                 Devices = 
                 [
-                    new PresetDeviceCreateRequest(
+                    new PresetDeviceSaveRequest(
                         DeviceId: ExistingDeviceId,
                         Position: 0,
                         Values:
                         [
-                            new NumberParameterValueCreateRequest(
+                            new NumberParameterValueSaveRequest(
                                 Key: "time",
                                 Value: 9999)
                         ])
@@ -167,18 +167,18 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetCreateRequest CreateRequestWithInvalidEnumValue()
+        public static PresetSaveRequest CreateRequestWithInvalidEnumValue()
         {
             return CreateValidRequest() with
             {
                 Devices =
                 [
-                    new PresetDeviceCreateRequest(
+                    new PresetDeviceSaveRequest(
                         DeviceId: ExistingDeviceId,
                         Position: 0,
                         Values:
                         [
-                            new EnumParameterValueCreateRequest(
+                            new EnumParameterValueSaveRequest(
                                 Key: "mode",
                                 Value: "InvalidMode")
                         ])
@@ -186,18 +186,18 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetCreateRequest CreateRequestWithWrongParameterValueType()
+        public static PresetSaveRequest CreateRequestWithWrongParameterValueType()
         {
             return CreateValidRequest() with
             {
                 Devices =
                 [
-                    new PresetDeviceCreateRequest(
+                    new PresetDeviceSaveRequest(
                         DeviceId: ExistingDeviceId,
                         Position: 0,
                         Values:
                         [
-                            new EnumParameterValueCreateRequest(
+                            new EnumParameterValueSaveRequest(
                                 Key: "time",
                                 Value: "Tape")
                         ])
@@ -205,68 +205,68 @@ namespace PresetShare.Api.Tests.TestData.Presets
             };
         }
     
-        public static PresetDeviceCreateRequest CreateValidPresetDeviceRequest(
+        public static PresetDeviceSaveRequest CreateValidPresetDeviceRequest(
             string deviceId = ExistingDeviceId,
             int position = 0)
         {
-            return new PresetDeviceCreateRequest(
+            return new PresetDeviceSaveRequest(
                 DeviceId: deviceId,
                 Position: position,
                 Values:
                 [
-                    new NumberParameterValueCreateRequest(
+                    new NumberParameterValueSaveRequest(
                         Key: "time",
                         Value: 620),
     
-                    new NumberParameterValueCreateRequest(
+                    new NumberParameterValueSaveRequest(
                         Key: "feedback",
                         Value: 55),
     
-                    new NumberParameterValueCreateRequest(
+                    new NumberParameterValueSaveRequest(
                         Key: "mix",
                         Value: 32),
     
-                    new EnumParameterValueCreateRequest(
+                    new EnumParameterValueSaveRequest(
                         Key: "mode",
                         Value: "Tape"),
     
-                    new BoolParameterValueCreateRequest(
+                    new BoolParameterValueSaveRequest(
                         Key: "enabled",
                         Value: true)
                 ]);
         }
     
-        public static PresetDeviceCreateRequest CreateSecondValidPresetDeviceRequest(
+        public static PresetDeviceSaveRequest CreateSecondValidPresetDeviceRequest(
             string deviceId = SecondExistingDeviceId,
             int position = 1)
         {
-            return new PresetDeviceCreateRequest(
+            return new PresetDeviceSaveRequest(
                 DeviceId: deviceId,
                 Position: position,
                 Values:
                 [
-                    new NumberParameterValueCreateRequest(
+                    new NumberParameterValueSaveRequest(
                         Key: "depth",
                         Value: 45),
     
-                    new NumberParameterValueCreateRequest(
+                    new NumberParameterValueSaveRequest(
                         Key: "rate",
                         Value: 2.5),
     
-                    new BoolParameterValueCreateRequest(
+                    new BoolParameterValueSaveRequest(
                         Key: "enabled",
                         Value: true)
                 ]);
         }
 
-        public static PresetCreateRequest CreateEmptyRequest() => new
+        public static PresetSaveRequest CreateEmptyRequest() => new
         (
             UserId: "user-1",
             Name: "Preset",
             Description: null,
             IsPublished: true,
             Tags: Array.Empty<string>(),
-            Devices: Array.Empty<PresetDeviceCreateRequest>()
+            Devices: Array.Empty<PresetDeviceSaveRequest>()
         );
     }
 }

@@ -34,7 +34,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PresetResponse>> CreatePreset([FromBody]PresetCreateRequest preset, CancellationToken cancellationToken)
+        public async Task<ActionResult<PresetResponse>> CreatePreset([FromBody]PresetSaveRequest preset, CancellationToken cancellationToken)
         {
             var presetResponse = await _service.CreatePresetAsync(preset, cancellationToken);
 
@@ -43,6 +43,12 @@ namespace PresetShare.Api.Controllers
                 new { id = presetResponse.Id },
                 presetResponse
             );
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult> UpdatePreset([FromRoute]PresetSaveRequest preset, CancellationToken cancellationToken = default)
+        {
+
         }
     }
 }
