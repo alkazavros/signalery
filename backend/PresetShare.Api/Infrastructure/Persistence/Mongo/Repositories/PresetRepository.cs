@@ -43,5 +43,63 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
                 .Find(preset => preset.Devices.Any(device => device.DeviceId == deviceId))
                 .AnyAsync(cancellationToken);
         }
+
+        public async Task<bool> UpdateAsync(Preset preset, CancellationToken cancellationToken = default)
+        {
+            if(!ObjectId.TryParse(preset.Id, out _))
+            {
+                return false;
+            }
+
+            var filter = Builders<Preset>.Filter.Eq(p => p.Id, preset.Id);
+            var result = await _presets.ReplaceOneAsync(
+                filter,
+                preset,
+                new ReplaceOptions
+                {
+                    IsUpsert = false
+                },
+                cancellationToken
+            );
+
+            return result.MatchedCount > 0;
+        }
+
+        public async Task<bool> DeleteAsync(string id, CancellationToken cancellationToken = default)
+        {
+            if(!ObjectId.TryParse(id, out _))
+            {
+                return false;
+            }
+
+            var filter = Builders<Preset>.Filter.Eq(p => p.Id, id);
+            var result = await _presets.DeleteOneAsync(
+                filter,
+                cancellationToken
+            );
+
+            return result.DeletedCount > 0;
+        }
+
+        public async Task<bool> SetPublicationStatusAsync(string id, bool isPublished, CancellationToken cancellationToken = default)
+        {
+            if (!ObjectId.TryParse(id, out _))
+            {
+                return false;
+            }
+
+            var filter = Builders<Preset>.Filter.Eq(p => p.Id, id);
+            var update = Builders<Preset>.Update
+                .Set(p => p.IsPublished, isPublished)
+                .Set(p => p.LastUpdatedAt, DateTime.UtcNow);
+
+            var result = await _presets.UpdateOneAsync(
+                filter,
+                update,
+                cancellationToken: cancellationToken
+            );
+
+            return result.MatchedCount > 0;
+        }
     }
 }
