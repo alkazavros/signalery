@@ -56,7 +56,7 @@ namespace PresetShare.Api.Application.Presets
             };
         }
 
-        public static Preset ToPreset(this PresetCreateRequest presetCreateRequest)
+        public static Preset ToPreset(this PresetSaveRequest presetCreateRequest)
         {
             return new Preset
             {
@@ -69,7 +69,7 @@ namespace PresetShare.Api.Application.Presets
             };
         }
 
-        public static PresetDevice ToPresetDevice(this PresetDeviceCreateRequest presetDeviceCreateRequest)
+        public static PresetDevice ToPresetDevice(this PresetDeviceSaveRequest presetDeviceCreateRequest)
         {
             return new PresetDevice
             {
@@ -79,23 +79,23 @@ namespace PresetShare.Api.Application.Presets
             };
         }
 
-        public static ParameterValue ToParameterValue(this ParameterValueCreateRequest parameterValueCreateRequest)
+        public static ParameterValue ToParameterValue(this ParameterValueSaveRequest parameterValueCreateRequest)
         {
             return parameterValueCreateRequest switch
             {
-                NumberParameterValueCreateRequest numberParameter => new NumberParameterValue
+                NumberParameterValueSaveRequest numberParameter => new NumberParameterValue
                 {
                     Key = numberParameter.Key,
                     Value = numberParameter.Value
                 },
 
-                EnumParameterValueCreateRequest enumParameter => new EnumParameterValue
+                EnumParameterValueSaveRequest enumParameter => new EnumParameterValue
                 {
                     Key = enumParameter.Key,
                     Value = enumParameter.Value
                 },
 
-                BoolParameterValueCreateRequest boolParameter => new BoolParameterValue
+                BoolParameterValueSaveRequest boolParameter => new BoolParameterValue
                 {
                     Key = boolParameter.Key,
                     Value = boolParameter.Value

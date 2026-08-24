@@ -34,7 +34,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PresetResponse>> CreatePreset([FromBody]PresetCreateRequest preset, CancellationToken cancellationToken)
+        public async Task<ActionResult<PresetResponse>> CreatePreset([FromBody] PresetSaveRequest preset, CancellationToken cancellationToken)
         {
             var presetResponse = await _service.CreatePresetAsync(preset, cancellationToken);
 
@@ -43,6 +43,51 @@ namespace PresetShare.Api.Controllers
                 new { id = presetResponse.Id },
                 presetResponse
             );
+        }
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<PresetResponse>> UpdatePreset(
+            [FromRoute] string id,
+            [FromBody] PresetSaveRequest preset, 
+            CancellationToken cancellationToken = default)
+        {
+            var presetResponse = await _service.UpdatePresetAsync(id, preset, cancellationToken);
+
+            if (presetResponse is null) return NotFound();
+
+            return Ok(presetResponse);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> DeletePreset(
+            [FromRoute] string id, 
+            CancellationToken cancellationToken = default)
+        {
+            var isDeleted = await _service.DeletePresetAsync(id, cancellationToken);
+
+            if (!isDeleted) return NotFound();
+
+            return NoContent();
+        }
+
+        [HttpPost("{id}/publish")]
+        public async Task<ActionResult> PublishPreset([FromRoute] string id, CancellationToken cancellationToken = default)
+        {
+            var isPublished = await _service.PublishPresetAsync(id, cancellationToken);
+
+            if (!isPublished) return NotFound();
+
+            return NoContent();
+        }
+
+        [HttpPost("{id}/unpublish")]
+        public async Task<ActionResult> UnpublishPreset([FromRoute] string id, CancellationToken cancellationToken = default)
+        {
+            var isUnpublished = await _service.UnpublishPresetAsync(id, cancellationToken);
+
+            if (!isUnpublished) return NotFound();
+
+            return NoContent();
         }
     }
 }

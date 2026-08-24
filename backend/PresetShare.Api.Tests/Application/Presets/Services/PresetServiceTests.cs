@@ -12,7 +12,7 @@ namespace PresetShare.Api.Tests.Application.Presets.Services
     public class PresetServiceTests
     {
         private readonly Mock<IPresetRepository> _repositoryMock = new();
-        private readonly Mock<IValidator<PresetCreateRequest>> _shapeValidatorMock = new();
+        private readonly Mock<IValidator<PresetSaveRequest>> _shapeValidatorMock = new();
         private readonly Mock<IPresetConsistencyValidator> _consistencyValidatorMock = new();
 
         private readonly PresetService _sut;
@@ -32,13 +32,13 @@ namespace PresetShare.Api.Tests.Application.Presets.Services
             var request = CreateEmptyRequest();
 
             _shapeValidatorMock
-                .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<PresetCreateRequest>>(), It.IsAny<CancellationToken>()))
+                .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<PresetSaveRequest>>(), It.IsAny<CancellationToken>()))
                 .ThrowsAsync(new ValidationException("Shape validation failed"));
 
             // Act & Assert
             await Assert.ThrowsAsync<ValidationException>(() => _sut.CreatePresetAsync(request));
 
-            _consistencyValidatorMock.Verify(c => c.ValidateAsync(It.IsAny<PresetCreateRequest>(), It.IsAny<CancellationToken>()), Times.Never);
+            _consistencyValidatorMock.Verify(c => c.ValidateAsync(It.IsAny<PresetSaveRequest>(), It.IsAny<CancellationToken>()), Times.Never);
             _repositoryMock.Verify(r => r.AddAsync(It.IsAny<Preset>(), It.IsAny<CancellationToken>()), Times.Never);
         }
 
@@ -49,7 +49,7 @@ namespace PresetShare.Api.Tests.Application.Presets.Services
             var request = CreateEmptyRequest();
 
             _shapeValidatorMock
-                .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<PresetCreateRequest>>(), It.IsAny<CancellationToken>()))
+                .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<PresetSaveRequest>>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(new ValidationResult());
 
             _consistencyValidatorMock

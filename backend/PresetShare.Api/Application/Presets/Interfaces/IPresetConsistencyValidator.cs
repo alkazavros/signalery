@@ -4,6 +4,6 @@ namespace PresetShare.Api.Application.Presets.Interfaces
 {
     public interface IPresetConsistencyValidator
     {
-        Task ValidateAsync(PresetCreateRequest request, CancellationToken cancellationToken = default);
+        Task ValidateAsync(PresetSaveRequest request, CancellationToken cancellationToken = default);
     }
 }

@@ -2,44 +2,44 @@
 
 namespace PresetShare.Api.Application.Presets.DTO
 {
-    public sealed record PresetCreateRequest(
+    public sealed record PresetSaveRequest(
         string UserId,
         string Name,
         string? Description,
         bool IsPublished,
-        IReadOnlyCollection<PresetDeviceCreateRequest> Devices,
+        IReadOnlyCollection<PresetDeviceSaveRequest> Devices,
         IReadOnlyCollection<string>? Tags
     )
     {
         public IReadOnlyCollection<string> Tags { get; init; } = Tags ?? [];
     }
 
-    public sealed record PresetDeviceCreateRequest(
+    public sealed record PresetDeviceSaveRequest(
         string DeviceId,
         int Position,
-        IReadOnlyCollection<ParameterValueCreateRequest> Values
+        IReadOnlyCollection<ParameterValueSaveRequest> Values
     );
 
     [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
-    [JsonDerivedType(typeof(NumberParameterValueCreateRequest), "number")]
-    [JsonDerivedType(typeof(BoolParameterValueCreateRequest), "boolean")]
-    [JsonDerivedType(typeof(EnumParameterValueCreateRequest), "enum")]
-    public abstract record ParameterValueCreateRequest(
+    [JsonDerivedType(typeof(NumberParameterValueSaveRequest), "number")]
+    [JsonDerivedType(typeof(BoolParameterValueSaveRequest), "boolean")]
+    [JsonDerivedType(typeof(EnumParameterValueSaveRequest), "enum")]
+    public abstract record ParameterValueSaveRequest(
         string Key
     );
 
-    public sealed record NumberParameterValueCreateRequest(
+    public sealed record NumberParameterValueSaveRequest(
         string Key,
         double Value
-    ) : ParameterValueCreateRequest(Key);
+    ) : ParameterValueSaveRequest(Key);
 
-    public sealed record BoolParameterValueCreateRequest(
+    public sealed record BoolParameterValueSaveRequest(
         string Key,
         bool Value
-    ) : ParameterValueCreateRequest(Key);
+    ) : ParameterValueSaveRequest(Key);
 
-    public sealed record EnumParameterValueCreateRequest(
+    public sealed record EnumParameterValueSaveRequest(
         string Key,
         string Value
-    ) : ParameterValueCreateRequest(Key);
+    ) : ParameterValueSaveRequest(Key);
 }

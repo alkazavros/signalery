@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
 using PresetShare.Api.Application.Presets.DTO;
 
-namespace PresetShare.Api.Application.Presets.Validation
+namespace PresetShare.Api.Application.Presets.Validation.SaveRequestValidation
 {
-    public class CreatePresetRequestValidator : AbstractValidator<PresetCreateRequest>
+    public class PresetSaveRequestValidator : AbstractValidator<PresetSaveRequest>
     {
-        public CreatePresetRequestValidator()
+        public PresetSaveRequestValidator()
         {
             RuleFor(preset => preset.UserId)
                 .NotEmpty()
@@ -59,10 +59,10 @@ namespace PresetShare.Api.Application.Presets.Validation
 
             RuleForEach(preset => preset.Devices)
                 .Where(device => device is not null)
-                .SetValidator(new CreatePresetDeviceRequestValidator());
+                .SetValidator(new PresetDeviceSaveRequestValidator());
         }
 
-        private static bool PositionsHaveNoGaps(IReadOnlyCollection<PresetDeviceCreateRequest> devices)
+        private static bool PositionsHaveNoGaps(IReadOnlyCollection<PresetDeviceSaveRequest> devices)
         {
             if (devices is null) return true;
 
@@ -81,7 +81,7 @@ namespace PresetShare.Api.Application.Presets.Validation
             return true;
         }
 
-        private static bool ContainsDistinctPositions(IReadOnlyCollection<PresetDeviceCreateRequest> devices)
+        private static bool ContainsDistinctPositions(IReadOnlyCollection<PresetDeviceSaveRequest> devices)
         {
             if (devices is null) return true;
 

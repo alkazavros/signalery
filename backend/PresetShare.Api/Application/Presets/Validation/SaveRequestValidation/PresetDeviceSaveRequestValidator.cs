@@ -2,11 +2,11 @@
 using MongoDB.Bson;
 using PresetShare.Api.Application.Presets.DTO;
 
-namespace PresetShare.Api.Application.Presets.Validation
+namespace PresetShare.Api.Application.Presets.Validation.SaveRequestValidation
 {
-    public class CreatePresetDeviceRequestValidator : AbstractValidator<PresetDeviceCreateRequest>
+    public class PresetDeviceSaveRequestValidator : AbstractValidator<PresetDeviceSaveRequest>
     {
-        public CreatePresetDeviceRequestValidator()
+        public PresetDeviceSaveRequestValidator()
         {
             RuleFor(device => device.DeviceId)
                 .NotEmpty()
@@ -40,13 +40,13 @@ namespace PresetShare.Api.Application.Presets.Validation
                 .Where(value => value is not null)
                 .SetInheritanceValidator(v =>
                 {
-                    v.Add(new CreateNumberParameterValueRequestValidator());
-                    v.Add(new CreateBoolParameterValueRequestValidator());
-                    v.Add(new CreateEnumParameterValueRequestValidator());
+                    v.Add(new NumberParameterValueSaveRequestValidator());
+                    v.Add(new BoolParameterValueSaveRequestValidator());
+                    v.Add(new EnumParameterValueSaveRequestValidator());
                 });
         }
 
-        private static bool ContainsDistinctKeys(IReadOnlyCollection<ParameterValueCreateRequest> parameterValues)
+        private static bool ContainsDistinctKeys(IReadOnlyCollection<ParameterValueSaveRequest> parameterValues)
         {
             if (parameterValues is null) return true;
 

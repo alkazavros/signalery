@@ -1,16 +1,16 @@
 ﻿using FluentValidation.TestHelper;
-using PresetShare.Api.Application.Presets.Validation;
+using PresetShare.Api.Application.Presets.Validation.SaveRequestValidation;
 using static PresetShare.Api.Tests.TestData.Presets.PresetCreateRequestTestData;
 
 namespace PresetShare.Api.Tests.Application.Presets.Validation
 {
     public class CreatePresetRequestValidatorTests
     {
-        private readonly CreatePresetRequestValidator _validator;
+        private readonly PresetSaveRequestValidator _validator;
 
         public CreatePresetRequestValidatorTests()
         {
-            _validator = new CreatePresetRequestValidator();
+            _validator = new PresetSaveRequestValidator();
         }
 
         [Fact]

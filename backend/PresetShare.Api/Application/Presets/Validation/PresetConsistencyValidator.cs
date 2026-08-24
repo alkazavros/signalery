@@ -15,7 +15,7 @@ namespace PresetShare.Api.Application.Presets.Validation
             _deviceRepository = deviceRepository;
         }
 
-        public async Task ValidateAsync(PresetCreateRequest request, CancellationToken cancellationToken = default)
+        public async Task ValidateAsync(PresetSaveRequest request, CancellationToken cancellationToken = default)
         {
             var deviceIds = request.Devices
                 .Select(device => device.DeviceId)
@@ -73,7 +73,7 @@ namespace PresetShare.Api.Application.Presets.Validation
         }
 
         private static void ValidateDeviceValues(
-            PresetDeviceCreateRequest presetDevice, 
+            PresetDeviceSaveRequest presetDevice, 
             IReadOnlyDictionary<string, DeviceParameter> catalogParameters,
             int deviceIndex,
             List<ValidationFailure> failures)
@@ -102,7 +102,7 @@ namespace PresetShare.Api.Application.Presets.Validation
         }
 
         private static void ValidateValue(
-            ParameterValueCreateRequest parameterValue, 
+            ParameterValueSaveRequest parameterValue, 
             DeviceParameter catalogParameter,
             int deviceIndex,
             int valueIndex,
@@ -111,15 +111,15 @@ namespace PresetShare.Api.Application.Presets.Validation
         {
             switch (parameterValue,  catalogParameter)
             {
-                case (NumberParameterValueCreateRequest numberValue, NumberParameter numberParameter):
+                case (NumberParameterValueSaveRequest numberValue, NumberParameter numberParameter):
                     ValidateNumberValue(numberValue, numberParameter, deviceIndex, valueIndex, failures);
                     break;
 
-                case (EnumParameterValueCreateRequest enumValue, EnumParameter enumParameter):
+                case (EnumParameterValueSaveRequest enumValue, EnumParameter enumParameter):
                     ValidateEnumValue(enumValue, enumParameter, deviceIndex, valueIndex, failures);
                     break;
 
-                case (BoolParameterValueCreateRequest, BoolParameter):
+                case (BoolParameterValueSaveRequest, BoolParameter):
                     break;
 
                 default:
@@ -131,7 +131,7 @@ namespace PresetShare.Api.Application.Presets.Validation
         }
 
         private static void ValidateNumberValue(
-            NumberParameterValueCreateRequest numberValue, 
+            NumberParameterValueSaveRequest numberValue, 
             NumberParameter numberParameter, 
             int deviceIndex, 
             int valueIndex, 
@@ -148,7 +148,7 @@ namespace PresetShare.Api.Application.Presets.Validation
         }
 
         private static void ValidateEnumValue(
-            EnumParameterValueCreateRequest enumValue, 
+            EnumParameterValueSaveRequest enumValue, 
             EnumParameter enumParameter, 
             int deviceIndex, 
             int valueIndex, 
