@@ -1,4 +1,4 @@
-﻿using PresetShare.Api.Application.Presets.DTO;
+using PresetShare.Api.Application.Presets.DTO;
 
 namespace PresetShare.Api.Tests.TestData.Presets
 {
@@ -8,7 +8,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
         public const string SecondExistingDeviceId = "669f1b4c8f9a2a0012345679";
         public const string NonExistingDeviceId = "669f1b4c8f9a2a0012345680";
         public const string InvalidDeviceId = "invalid-device-id";
-    
+
         public static PresetSaveRequest CreateValidRequest()
         {
             return new PresetSaveRequest(
@@ -22,7 +22,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ],
                 Tags: ["ambient", "delay", "test"]);
         }
-    
+
         public static PresetSaveRequest CreateValidRequestWithoutTags()
         {
             return new PresetSaveRequest(
@@ -36,7 +36,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ],
                 Tags: null);
         }
-    
+
         public static PresetSaveRequest CreateValidRequestWithEmptyTags()
         {
             return CreateValidRequest() with
@@ -44,7 +44,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 Tags = []
             };
         }
-    
+
         public static PresetSaveRequest CreateRequestWithTwoDevices()
         {
             return new PresetSaveRequest(
@@ -59,7 +59,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ],
                 Tags: ["multi-device", "test"]);
         }
-    
+
         public static PresetSaveRequest CreateRequestWithNonExistingDevice()
         {
             return CreateValidRequest() with
@@ -70,18 +70,18 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ]
             };
         }
-    
+
         public static PresetSaveRequest CreateRequestWithInvalidDeviceId()
         {
             return CreateValidRequest() with
             {
-                Devices =  
+                Devices =
                 [
                     CreateValidPresetDeviceRequest(deviceId: InvalidDeviceId)
                 ]
             };
         }
-    
+
         public static PresetSaveRequest CreateRequestWithDuplicatePositions()
         {
             return CreateValidRequest() with
@@ -93,7 +93,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ]
             };
         }
-    
+
         public static PresetSaveRequest CreateRequestWithPositionGap()
         {
             return CreateValidRequest() with
@@ -105,7 +105,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ]
             };
         }
-    
+
         public static PresetSaveRequest CreateRequestWithDuplicateValueKeys()
         {
             return CreateValidRequest() with
@@ -120,7 +120,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                             new NumberParameterValueSaveRequest(
                                 Key: "time",
                                 Value: 620),
-    
+
                             new NumberParameterValueSaveRequest(
                                 Key: "TIME",
                                 Value: 500)
@@ -128,7 +128,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ]
             };
         }
-    
+
         public static PresetSaveRequest CreateRequestWithUnknownParameterKey()
         {
             return CreateValidRequest() with
@@ -147,12 +147,12 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ]
             };
         }
-    
+
         public static PresetSaveRequest CreateRequestWithInvalidNumberRange()
         {
             return CreateValidRequest() with
             {
-                Devices = 
+                Devices =
                 [
                     new PresetDeviceSaveRequest(
                         DeviceId: ExistingDeviceId,
@@ -166,7 +166,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ]
             };
         }
-    
+
         public static PresetSaveRequest CreateRequestWithInvalidEnumValue()
         {
             return CreateValidRequest() with
@@ -185,7 +185,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ]
             };
         }
-    
+
         public static PresetSaveRequest CreateRequestWithWrongParameterValueType()
         {
             return CreateValidRequest() with
@@ -204,7 +204,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ]
             };
         }
-    
+
         public static PresetDeviceSaveRequest CreateValidPresetDeviceRequest(
             string deviceId = ExistingDeviceId,
             int position = 0)
@@ -217,25 +217,25 @@ namespace PresetShare.Api.Tests.TestData.Presets
                     new NumberParameterValueSaveRequest(
                         Key: "time",
                         Value: 620),
-    
+
                     new NumberParameterValueSaveRequest(
                         Key: "feedback",
                         Value: 55),
-    
+
                     new NumberParameterValueSaveRequest(
                         Key: "mix",
                         Value: 32),
-    
+
                     new EnumParameterValueSaveRequest(
                         Key: "mode",
                         Value: "Tape"),
-    
+
                     new BoolParameterValueSaveRequest(
                         Key: "enabled",
                         Value: true)
                 ]);
         }
-    
+
         public static PresetDeviceSaveRequest CreateSecondValidPresetDeviceRequest(
             string deviceId = SecondExistingDeviceId,
             int position = 1)
@@ -248,11 +248,11 @@ namespace PresetShare.Api.Tests.TestData.Presets
                     new NumberParameterValueSaveRequest(
                         Key: "depth",
                         Value: 45),
-    
+
                     new NumberParameterValueSaveRequest(
                         Key: "rate",
                         Value: 2.5),
-    
+
                     new BoolParameterValueSaveRequest(
                         Key: "enabled",
                         Value: true)

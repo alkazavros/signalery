@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using Moq;
 using PresetShare.Api.Application.Common.Exceptions;
 using PresetShare.Api.Application.Devices.DTO;

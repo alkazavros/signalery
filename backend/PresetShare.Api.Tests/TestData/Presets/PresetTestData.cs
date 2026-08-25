@@ -1,4 +1,4 @@
-﻿using PresetShare.Api.Domain.Presets;
+using PresetShare.Api.Domain.Presets;
 
 namespace PresetShare.Api.Tests.TestData.Presets
 {

@@ -1,4 +1,4 @@
-﻿namespace PresetShare.Api.Domain.Devices
+namespace PresetShare.Api.Domain.Devices
 {
     /// <summary>
     /// Defines a binary device parameter with two logical states.

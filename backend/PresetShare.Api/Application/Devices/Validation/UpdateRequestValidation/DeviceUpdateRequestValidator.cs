@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Domain.Devices;
 

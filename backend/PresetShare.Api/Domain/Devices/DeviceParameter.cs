@@ -1,4 +1,4 @@
-﻿namespace PresetShare.Api.Domain.Devices
+namespace PresetShare.Api.Domain.Devices
 {
     /// <summary>
     /// Base definition for a configurable parameter supported by a device.

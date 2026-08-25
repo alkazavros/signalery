@@ -1,4 +1,4 @@
-﻿namespace PresetShare.Api.Domain.Presets
+namespace PresetShare.Api.Domain.Presets
 {
     /// <summary>
     /// Represents a user-created preset based on a configured device chain.

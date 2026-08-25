@@ -1,4 +1,4 @@
-﻿using FluentValidation.TestHelper;
+using FluentValidation.TestHelper;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Application.Devices.Validation.CreateRequestValidation;
 using PresetShare.Api.Tests.TestData.Devices;

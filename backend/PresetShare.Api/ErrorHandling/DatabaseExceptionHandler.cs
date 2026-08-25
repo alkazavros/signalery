@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
+using System.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
-using System.Diagnostics;
 
 namespace PresetShare.Api.ErrorHandling
 {
@@ -17,8 +17,8 @@ namespace PresetShare.Api.ErrorHandling
         }
 
         public async ValueTask<bool> TryHandleAsync(
-            HttpContext httpContext, 
-            Exception exception, 
+            HttpContext httpContext,
+            Exception exception,
             CancellationToken cancellationToken)
         {
             if (!IsMongoException(exception))

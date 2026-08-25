@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using PresetShare.Api.Domain.Devices;
 using PresetShare.Api.Domain.Presets;

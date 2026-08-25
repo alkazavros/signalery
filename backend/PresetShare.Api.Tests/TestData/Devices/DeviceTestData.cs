@@ -1,4 +1,4 @@
-﻿using PresetShare.Api.Domain.Devices;
+using PresetShare.Api.Domain.Devices;
 
 namespace PresetShare.Api.Tests.TestData.Devices
 {

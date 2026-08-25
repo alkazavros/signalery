@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Application.Presets.Interfaces;
 
@@ -48,7 +48,7 @@ namespace PresetShare.Api.Controllers
         [HttpPut("{id}")]
         public async Task<ActionResult<PresetResponse>> UpdatePreset(
             [FromRoute] string id,
-            [FromBody] PresetSaveRequest preset, 
+            [FromBody] PresetSaveRequest preset,
             CancellationToken cancellationToken = default)
         {
             var presetResponse = await _service.UpdatePresetAsync(id, preset, cancellationToken);
@@ -60,7 +60,7 @@ namespace PresetShare.Api.Controllers
 
         [HttpDelete("{id}")]
         public async Task<ActionResult> DeletePreset(
-            [FromRoute] string id, 
+            [FromRoute] string id,
             CancellationToken cancellationToken = default)
         {
             var isDeleted = await _service.DeletePresetAsync(id, cancellationToken);

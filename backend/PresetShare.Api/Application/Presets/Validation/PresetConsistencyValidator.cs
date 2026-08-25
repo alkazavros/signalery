@@ -1,4 +1,4 @@
-﻿using FluentValidation.Results;
+using FluentValidation.Results;
 using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Application.Presets.Interfaces;
@@ -66,14 +66,14 @@ namespace PresetShare.Api.Application.Presets.Validation
                     failures);
             }
 
-            if (failures.Count > 0 )
+            if (failures.Count > 0)
             {
                 throw new FluentValidation.ValidationException(failures);
             }
         }
 
         private static void ValidateDeviceValues(
-            PresetDeviceSaveRequest presetDevice, 
+            PresetDeviceSaveRequest presetDevice,
             IReadOnlyDictionary<string, DeviceParameter> catalogParameters,
             int deviceIndex,
             List<ValidationFailure> failures)
@@ -102,14 +102,14 @@ namespace PresetShare.Api.Application.Presets.Validation
         }
 
         private static void ValidateValue(
-            ParameterValueSaveRequest parameterValue, 
+            ParameterValueSaveRequest parameterValue,
             DeviceParameter catalogParameter,
             int deviceIndex,
             int valueIndex,
             List<ValidationFailure> failures
             )
         {
-            switch (parameterValue,  catalogParameter)
+            switch (parameterValue, catalogParameter)
             {
                 case (NumberParameterValueSaveRequest numberValue, NumberParameter numberParameter):
                     ValidateNumberValue(numberValue, numberParameter, deviceIndex, valueIndex, failures);
@@ -131,13 +131,13 @@ namespace PresetShare.Api.Application.Presets.Validation
         }
 
         private static void ValidateNumberValue(
-            NumberParameterValueSaveRequest numberValue, 
-            NumberParameter numberParameter, 
-            int deviceIndex, 
-            int valueIndex, 
+            NumberParameterValueSaveRequest numberValue,
+            NumberParameter numberParameter,
+            int deviceIndex,
+            int valueIndex,
             List<ValidationFailure> failures)
         {
-            if (numberValue.Value < numberParameter.MinValue || 
+            if (numberValue.Value < numberParameter.MinValue ||
                 numberValue.Value > numberParameter.MaxValue)
             {
                 failures.Add(new ValidationFailure(
@@ -148,10 +148,10 @@ namespace PresetShare.Api.Application.Presets.Validation
         }
 
         private static void ValidateEnumValue(
-            EnumParameterValueSaveRequest enumValue, 
-            EnumParameter enumParameter, 
-            int deviceIndex, 
-            int valueIndex, 
+            EnumParameterValueSaveRequest enumValue,
+            EnumParameter enumParameter,
+            int deviceIndex,
+            int valueIndex,
             List<ValidationFailure> failures)
         {
             if (!enumParameter.Options.Contains(enumValue.Value, StringComparer.OrdinalIgnoreCase))

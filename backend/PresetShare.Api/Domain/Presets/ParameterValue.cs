@@ -1,4 +1,4 @@
-﻿namespace PresetShare.Api.Domain.Presets
+namespace PresetShare.Api.Domain.Presets
 {
     /// <summary>
     /// Base class for a configured parameter value inside a chain device.

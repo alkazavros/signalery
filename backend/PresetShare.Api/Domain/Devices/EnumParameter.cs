@@ -1,4 +1,4 @@
-﻿namespace PresetShare.Api.Domain.Devices
+namespace PresetShare.Api.Domain.Devices
 {
     /// <summary>
     /// Defines a device parameter that allows selecting one value

@@ -1,4 +1,4 @@
-﻿using MongoDB.Bson;
+using MongoDB.Bson;
 using MongoDB.Driver;
 using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Domain.Devices;
@@ -24,7 +24,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
 
         public async Task<Device?> GetByIdAsync(string id, CancellationToken cancellationToken = default)
         {
-            if (!ObjectId.TryParse(id, out _)) 
+            if (!ObjectId.TryParse(id, out _))
                 return null;
 
             return await _devices
@@ -33,7 +33,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
         }
 
         public async Task<IReadOnlyCollection<Device>> GetByIdsAsync(
-            IReadOnlyCollection<string> ids, 
+            IReadOnlyCollection<string> ids,
             CancellationToken cancellationToken = default)
         {
             if (ids is null || ids.Count == 0)
@@ -62,7 +62,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
             var filter = Builders<Device>.Filter.Eq(d => d.Id, device.Id);
             var result = await _devices
                 .ReplaceOneAsync(
-                    filter, 
+                    filter,
                     device,
                     new ReplaceOptions
                     {

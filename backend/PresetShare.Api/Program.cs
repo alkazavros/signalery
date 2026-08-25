@@ -1,3 +1,4 @@
+using System.Globalization;
 using FluentValidation;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
@@ -12,7 +13,6 @@ using PresetShare.Api.ErrorHandling;
 using PresetShare.Api.Infrastructure.Persistence.Mongo;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Seed;
-using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
 

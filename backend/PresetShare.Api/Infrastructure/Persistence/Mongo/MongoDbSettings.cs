@@ -1,4 +1,4 @@
-﻿namespace PresetShare.Api.Infrastructure.Persistence.Mongo
+namespace PresetShare.Api.Infrastructure.Persistence.Mongo
 {
     public sealed class MongoDbSettings
     {

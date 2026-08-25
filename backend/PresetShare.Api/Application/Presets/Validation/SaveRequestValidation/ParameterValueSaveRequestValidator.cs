@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using PresetShare.Api.Application.Presets.DTO;
 
 namespace PresetShare.Api.Application.Presets.Validation.SaveRequestValidation

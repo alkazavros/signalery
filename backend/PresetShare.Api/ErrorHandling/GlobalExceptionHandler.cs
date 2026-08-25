@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
 
 namespace PresetShare.Api.ErrorHandling
 {
@@ -15,8 +15,8 @@ namespace PresetShare.Api.ErrorHandling
             _environment = environment;
         }
         public async ValueTask<bool> TryHandleAsync(
-            HttpContext httpContext, 
-            Exception exception, 
+            HttpContext httpContext,
+            Exception exception,
             CancellationToken cancellationToken)
         {
             _logger.LogError(exception, "An unhandled exception occurred: {Message}", exception.Message);

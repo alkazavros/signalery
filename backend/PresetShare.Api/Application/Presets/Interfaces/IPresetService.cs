@@ -1,4 +1,4 @@
-﻿using PresetShare.Api.Application.Presets.DTO;
+using PresetShare.Api.Application.Presets.DTO;
 
 namespace PresetShare.Api.Application.Presets.Interfaces
 {

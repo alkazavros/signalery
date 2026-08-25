@@ -1,7 +1,7 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
+using System.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using PresetShare.Api.Application.Common.Exceptions;
-using System.Diagnostics;
 
 namespace PresetShare.Api.ErrorHandling
 {
@@ -14,11 +14,11 @@ namespace PresetShare.Api.ErrorHandling
             _logger = logger;
         }
         public async ValueTask<bool> TryHandleAsync(
-            HttpContext httpContext, 
-            Exception exception, 
+            HttpContext httpContext,
+            Exception exception,
             CancellationToken cancellationToken)
         {
-            if(exception is not ConflictException conflictException)
+            if (exception is not ConflictException conflictException)
             {
                 return false;
             }

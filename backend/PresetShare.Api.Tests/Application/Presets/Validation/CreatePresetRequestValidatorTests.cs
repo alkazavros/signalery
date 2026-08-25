@@ -1,4 +1,4 @@
-﻿using FluentValidation.TestHelper;
+using FluentValidation.TestHelper;
 using PresetShare.Api.Application.Presets.Validation.SaveRequestValidation;
 using static PresetShare.Api.Tests.TestData.Presets.PresetCreateRequestTestData;
 

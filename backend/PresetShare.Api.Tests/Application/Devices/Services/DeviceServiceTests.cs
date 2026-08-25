@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using MongoDB.Driver;
 using Moq;
 using PresetShare.Api.Application.Devices.DTO;

@@ -1,11 +1,11 @@
-﻿using PresetShare.Api.Application.Devices.DTO;
+using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Domain.Devices;
 
 namespace PresetShare.Api.Application.Devices
 {
     public static class DeviceMapper
     {
-        public static DeviceResponse ToDeviceResponseDto(this Device device) 
+        public static DeviceResponse ToDeviceResponseDto(this Device device)
         {
             return new DeviceResponse(
                 device.Id,
@@ -79,7 +79,7 @@ namespace PresetShare.Api.Application.Devices
                     MinValue = numberParameter.MinValue,
                     DefaultValue = numberParameter.DefaultValue,
                     Step = numberParameter.Step,
-                    Unit = Enum.Parse<NumberParameterUnit>(numberParameter.Unit) 
+                    Unit = Enum.Parse<NumberParameterUnit>(numberParameter.Unit)
                 },
 
                 EnumParameterCreateRequest enumParameter => new EnumParameter
