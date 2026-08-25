@@ -1,4 +1,4 @@
-﻿using PresetShare.Api.Application.Devices.Interfaces;
+using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Domain.Devices;
 
 namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Seed

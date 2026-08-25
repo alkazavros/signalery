@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Application.Presets.Interfaces;
 
@@ -11,7 +11,7 @@ namespace PresetShare.Api.Application.Presets.Services
         private readonly IPresetConsistencyValidator _consistencyValidator;
 
         public PresetService(
-            IPresetRepository repository, 
+            IPresetRepository repository,
             IValidator<PresetSaveRequest> validator,
             IPresetConsistencyValidator consistencyValidator)
         {

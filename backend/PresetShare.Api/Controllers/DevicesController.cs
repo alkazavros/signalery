@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Application.Devices.Interfaces;
 
@@ -34,7 +34,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<DeviceResponse>> CreateDevice([FromBody]DeviceCreateRequest device, CancellationToken cancellationToken)
+        public async Task<ActionResult<DeviceResponse>> CreateDevice([FromBody] DeviceCreateRequest device, CancellationToken cancellationToken)
         {
             var deviceResponse = await _service.CreateDeviceAsync(device, cancellationToken);
 
@@ -46,8 +46,8 @@ namespace PresetShare.Api.Controllers
 
         [HttpPut("{id}")]
         public async Task<ActionResult<DeviceResponse>> UpdateDevice(
-            [FromRoute]string id, 
-            [FromBody]DeviceUpdateRequest device, 
+            [FromRoute] string id,
+            [FromBody] DeviceUpdateRequest device,
             CancellationToken cancellationToken)
         {
             var deviceResponse = await _service.UpdateDeviceAsync(id, device, cancellationToken);

@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
 namespace PresetShare.Api.Application.Devices.DTO
 {
@@ -26,7 +26,7 @@ namespace PresetShare.Api.Application.Devices.DTO
         string Name,
         IReadOnlyCollection<string> Options,
         string DefaultValue
-    ) : DeviceParameterResponse (Key, Name);
+    ) : DeviceParameterResponse(Key, Name);
 
     public sealed record BoolParameterResponse(
         string Key,

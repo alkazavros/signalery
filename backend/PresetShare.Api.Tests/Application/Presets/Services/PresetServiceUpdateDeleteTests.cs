@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using FluentValidation.Results;
 using Moq;
 using PresetShare.Api.Application.Presets.DTO;

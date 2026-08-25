@@ -1,4 +1,4 @@
-﻿using MongoDB.Bson;
+using MongoDB.Bson;
 using MongoDB.Driver;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Domain.Presets;
@@ -46,7 +46,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
 
         public async Task<bool> UpdateAsync(Preset preset, CancellationToken cancellationToken = default)
         {
-            if(!ObjectId.TryParse(preset.Id, out _))
+            if (!ObjectId.TryParse(preset.Id, out _))
             {
                 return false;
             }
@@ -67,7 +67,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
 
         public async Task<bool> DeleteAsync(string id, CancellationToken cancellationToken = default)
         {
-            if(!ObjectId.TryParse(id, out _))
+            if (!ObjectId.TryParse(id, out _))
             {
                 return false;
             }

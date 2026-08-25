@@ -1,4 +1,4 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
 
 namespace PresetShare.Api.Application.Presets.DTO
 {
@@ -42,5 +42,5 @@ namespace PresetShare.Api.Application.Presets.DTO
     public sealed record EnumParameterValueResponse(
         string Key,
         string Value
-    ) : ParameterValueResponse(Key);  
+    ) : ParameterValueResponse(Key);
 }

@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Domain.Devices;
 
@@ -66,7 +66,7 @@ namespace PresetShare.Api.Application.Devices.Validation.CreateRequestValidation
                 .Where(key => !string.IsNullOrWhiteSpace(key))
                 .ToList();
 
-            return keys.Distinct(StringComparer.OrdinalIgnoreCase).ToList().Count 
+            return keys.Distinct(StringComparer.OrdinalIgnoreCase).ToList().Count
                 == keys.Count;
         }
     }

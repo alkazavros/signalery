@@ -1,9 +1,9 @@
-﻿using FluentValidation;
+using System.Text.Json;
+using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging.Abstractions;
 using PresetShare.Api.ErrorHandling;
-using System.Text.Json;
 
 namespace PresetShare.Api.Tests.ErrorHandling
 {

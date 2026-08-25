@@ -1,4 +1,4 @@
-﻿using PresetShare.Api.Application.Presets.DTO;
+using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Domain.Presets;
 
 namespace PresetShare.Api.Application.Presets

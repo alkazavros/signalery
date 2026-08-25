@@ -1,4 +1,4 @@
-﻿using FluentValidation;
+using FluentValidation;
 using MongoDB.Bson;
 using PresetShare.Api.Application.Presets.DTO;
 

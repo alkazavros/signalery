@@ -1,4 +1,4 @@
-﻿namespace PresetShare.Api.Domain.Devices
+namespace PresetShare.Api.Domain.Devices
 {
     /// <summary>
     /// Represents a catalog definition of an audio device.
