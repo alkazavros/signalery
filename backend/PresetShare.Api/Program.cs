@@ -1,5 +1,7 @@
 using System.Globalization;
 using FluentValidation;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using PresetShare.Api.Application.Devices.Interfaces;
@@ -9,10 +11,13 @@ using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Application.Presets.Services;
 using PresetShare.Api.Application.Presets.Validation;
 using PresetShare.Api.Application.Presets.Validation.SaveRequestValidation;
+using PresetShare.Api.Domain.Users;
 using PresetShare.Api.ErrorHandling;
 using PresetShare.Api.Infrastructure.Persistence.Mongo;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Seed;
+using PresetShare.Api.Infrastructure.Persistence.Sql;
+using PresetShare.Api.Infrastructure.Persistence.Sql.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -53,6 +58,23 @@ builder.Services.AddScoped<MongoDeviceSeeder>();
 
 builder.Services.AddScoped<MongoPresetSeeder>();
 
+builder.Services.AddOptions<AuthDbOptions>()
+    .BindConfiguration(AuthDbOptions.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+builder.Services.AddDbContext<AuthDbContext>((serviceProvider, options) =>
+{
+    var authDbOptions = serviceProvider.GetRequiredService<IOptions<AuthDbOptions>>().Value;
+
+    options.UseNpgsql(authDbOptions.BuildConnectionString())
+        .UseSnakeCaseNamingConvention();
+});
+
+builder.Services.AddScoped<AuthDbUserSeeder>();
+
+builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+
 // APPLICATION SERVICES
 builder.Services.AddScoped<IDeviceService, DeviceService>();
 
@@ -92,17 +114,19 @@ if (app.Environment.IsDevelopment())
     using var scope = app.Services.CreateScope();
     var deviceSeeder = scope.ServiceProvider.GetRequiredService<MongoDeviceSeeder>();
     var presetSeeder = scope.ServiceProvider.GetRequiredService<MongoPresetSeeder>();
+    var userSeeder = scope.ServiceProvider.GetRequiredService<AuthDbUserSeeder>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
 
     try
     {
         await deviceSeeder.SeedAsync();
         await presetSeeder.SeedAsync();
+        await userSeeder.SeedAsync();
     }
 
     catch (Exception ex)
     {
-        logger.LogError(ex, "Initial MongoDB seeding failed");
+        logger.LogError(ex, "Initial seeding failed");
     }
 }
 
