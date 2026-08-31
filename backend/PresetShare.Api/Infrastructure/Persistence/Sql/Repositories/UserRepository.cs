@@ -4,7 +4,7 @@ using PresetShare.Api.Domain.Users;
 
 namespace PresetShare.Api.Infrastructure.Persistence.Sql.Repositories
 {
-    public class UserRepository : IUserRepository
+    public sealed class UserRepository : IUserRepository
     {
         private readonly AuthDbContext _context;
 
@@ -33,8 +33,13 @@ namespace PresetShare.Api.Infrastructure.Persistence.Sql.Repositories
 
         public async Task<User?> GetByIdAsync(string id, CancellationToken cancellationToken = default)
         {
+            if (!Guid.TryParse(id, out var parsedUserId))
+            {
+                return null;
+            }
+
             return await _context.Users
-                .FirstOrDefaultAsync(user => user.Id == id, cancellationToken);
+                .FirstOrDefaultAsync(user => user.Id == parsedUserId, cancellationToken);
         }
     }
 }

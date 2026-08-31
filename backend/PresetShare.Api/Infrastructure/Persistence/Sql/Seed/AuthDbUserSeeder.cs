@@ -36,7 +36,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Sql.Seed
         {
             return new User
             {
-                Id = SeedUserId,
+                Id = Guid.Parse(SeedUserId),
                 Email = "test_user@presetshare.com",
                 CreatedAt = DateTime.UtcNow,
                 UserName = "test_user"

@@ -12,8 +12,8 @@ using PresetShare.Api.Infrastructure.Persistence.Sql;
 namespace PresetShare.Api.Migrations
 {
     [DbContext(typeof(AuthDbContext))]
-    [Migration("20260827143328_UserNameRequiredUnique")]
-    partial class UserNameRequiredUnique
+    [Migration("20260831144747_InitialAuth")]
+    partial class InitialAuth
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,8 +27,9 @@ namespace PresetShare.Api.Migrations
 
             modelBuilder.Entity("PresetShare.Api.Domain.Users.User", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("text")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
                         .HasColumnName("id");
 
                     b.Property<DateTime>("CreatedAt")

@@ -24,8 +24,9 @@ namespace PresetShare.Api.Migrations
 
             modelBuilder.Entity("PresetShare.Api.Domain.Users.User", b =>
                 {
-                    b.Property<string>("Id")
-                        .HasColumnType("text")
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
                         .HasColumnName("id");
 
                     b.Property<DateTime>("CreatedAt")
