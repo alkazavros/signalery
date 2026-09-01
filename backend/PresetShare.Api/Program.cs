@@ -13,6 +13,7 @@ using PresetShare.Api.Application.Presets.Validation;
 using PresetShare.Api.Application.Presets.Validation.SaveRequestValidation;
 using PresetShare.Api.Domain.Users;
 using PresetShare.Api.ErrorHandling;
+using PresetShare.Api.Infrastructure.Auth;
 using PresetShare.Api.Infrastructure.Persistence.Mongo;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Seed;
@@ -35,6 +36,11 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 builder.Services.AddControllers();
 
+// AUTH
+builder.Services.AddOptions<JwtOptions>()
+    .BindConfiguration(JwtOptions.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
 // PERSISTENCE
 MongoMappings.Register();
 
