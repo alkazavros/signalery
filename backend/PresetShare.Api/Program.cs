@@ -84,6 +84,8 @@ builder.Services.AddScoped<IPresetConsistencyValidator, PresetConsistencyValidat
 
 builder.Services.AddValidatorsFromAssemblyContaining<DeviceCreateRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<PresetSaveRequestValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<RegisterRequestValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
 ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("en");
 
 // DOCUMENTATION
