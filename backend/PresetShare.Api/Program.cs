@@ -1,9 +1,16 @@
 using System.Globalization;
+using System.Text;
 using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
 using MongoDB.Driver;
+using PresetShare.Api.Application.Auth.Interfaces;
+using PresetShare.Api.Application.Auth.Services;
+using PresetShare.Api.Application.Auth.Validation;
 using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Devices.Services;
 using PresetShare.Api.Application.Devices.Validation.CreateRequestValidation;
@@ -11,6 +18,7 @@ using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Application.Presets.Services;
 using PresetShare.Api.Application.Presets.Validation;
 using PresetShare.Api.Application.Presets.Validation.SaveRequestValidation;
+using PresetShare.Api.Application.Users.Interfaces;
 using PresetShare.Api.Domain.Users;
 using PresetShare.Api.ErrorHandling;
 using PresetShare.Api.Infrastructure.Auth;
@@ -18,6 +26,7 @@ using PresetShare.Api.Infrastructure.Persistence.Mongo;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories;
 using PresetShare.Api.Infrastructure.Persistence.Mongo.Seed;
 using PresetShare.Api.Infrastructure.Persistence.Sql;
+using PresetShare.Api.Infrastructure.Persistence.Sql.Repositories;
 using PresetShare.Api.Infrastructure.Persistence.Sql.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -41,6 +50,40 @@ builder.Services.AddOptions<JwtOptions>()
     .BindConfiguration(JwtOptions.SectionName)
     .ValidateDataAnnotations()
     .ValidateOnStart();
+
+var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>()
+    ?? throw new InvalidOperationException("JWT section is not set.");
+
+builder.Services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+})
+.AddJwtBearer(options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidIssuer = jwtOptions.Issuer,
+
+        ValidateAudience = true,
+        ValidAudience = jwtOptions.Audience,
+
+        ValidateLifetime = true,
+
+        ValidateIssuerSigningKey = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.SecretKey)),
+
+        ClockSkew = TimeSpan.Zero
+    };
+});
+
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
+
+builder.Services.AddAuthorization();
+
 // PERSISTENCE
 MongoMappings.Register();
 
@@ -59,6 +102,8 @@ builder.Services.AddSingleton<MongoDbContext>();
 builder.Services.AddScoped<IDeviceRepository, DeviceRepository>();
 
 builder.Services.AddScoped<IPresetRepository, PresetRepository>();
+
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddScoped<MongoDeviceSeeder>();
 
@@ -82,9 +127,13 @@ builder.Services.AddScoped<AuthDbUserSeeder>();
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
 // APPLICATION SERVICES
+builder.Services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
+
 builder.Services.AddScoped<IDeviceService, DeviceService>();
 
 builder.Services.AddScoped<IPresetService, PresetService>();
+
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 builder.Services.AddScoped<IPresetConsistencyValidator, PresetConsistencyValidator>();
 
@@ -96,7 +145,33 @@ ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("en");
 
 // DOCUMENTATION
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Description = "Input your token in format: Bearer {your_JWT_token}",
+        In = ParameterLocation.Header,
+        Type = SecuritySchemeType.Http,
+        Scheme = "Bearer",
+        BearerFormat = "JWT"
+    });
+
+    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    {
+        {
+            new OpenApiSecurityScheme
+            {
+                Reference = new OpenApiReference
+                {
+                    Type = ReferenceType.SecurityScheme,
+                    Id = "Bearer"
+                }
+            },
+            Array.Empty<string>()
+        }
+    });
+});
 
 // APP BUILD
 var app = builder.Build();
@@ -111,6 +186,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
