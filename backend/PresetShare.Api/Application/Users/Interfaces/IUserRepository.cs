@@ -11,5 +11,7 @@ namespace PresetShare.Api.Application.Users.Interfaces
         Task AddAsync(User user, CancellationToken cancellationToken = default);
 
         Task<bool> ExistsByEmailAsync(string email, CancellationToken cancellationToken = default);
+
+        Task SaveChangesAsync(CancellationToken cancellationToken = default);
     }
 }

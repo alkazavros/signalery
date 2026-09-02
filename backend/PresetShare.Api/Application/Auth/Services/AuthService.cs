@@ -69,15 +69,21 @@ namespace PresetShare.Api.Application.Auth.Services
             var normalizedEmail = request.Email.Trim().ToLowerInvariant();
 
             var userByEmail = await _userRepository.GetByEmailAsync(normalizedEmail, cancellationToken);
-            if(userByEmail is null)
+            if (userByEmail is null)
             {
                 throw new UnauthorizedException("Email or password are incorrect.");
             }
 
-            var verifyPassword = _passwordHasher.VerifyHashedPassword(userByEmail, userByEmail.PasswordHash, request.Password);
-            if(verifyPassword is PasswordVerificationResult.Failed)
+            var passwordVerificationResult = _passwordHasher.VerifyHashedPassword(userByEmail, userByEmail.PasswordHash, request.Password);
+            if (passwordVerificationResult is PasswordVerificationResult.Failed)
             {
                 throw new UnauthorizedException("Email or password are incorrect.");
+            }
+
+            if (passwordVerificationResult is PasswordVerificationResult.SuccessRehashNeeded)
+            {
+                userByEmail.PasswordHash = _passwordHasher.HashPassword(userByEmail, request.Password);
+                await _userRepository.SaveChangesAsync(cancellationToken);
             }
 
             var accessToken = _jwtTokenGenerator.GenerateAccessToken(userByEmail);

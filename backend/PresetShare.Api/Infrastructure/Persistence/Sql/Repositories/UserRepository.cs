@@ -41,5 +41,10 @@ namespace PresetShare.Api.Infrastructure.Persistence.Sql.Repositories
             return await _context.Users
                 .FirstOrDefaultAsync(user => user.Id == parsedUserId, cancellationToken);
         }
+
+        public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            await _context.SaveChangesAsync(cancellationToken);
+        }
     }
 }
