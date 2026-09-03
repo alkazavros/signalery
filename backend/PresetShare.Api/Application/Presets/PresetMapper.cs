@@ -60,7 +60,6 @@ namespace PresetShare.Api.Application.Presets
         {
             return new Preset
             {
-                UserId = presetCreateRequest.UserId,
                 Name = presetCreateRequest.Name,
                 Description = presetCreateRequest.Description,
                 IsPublished = presetCreateRequest.IsPublished,

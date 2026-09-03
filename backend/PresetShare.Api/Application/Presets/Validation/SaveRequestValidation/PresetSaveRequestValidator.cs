@@ -7,10 +7,6 @@ namespace PresetShare.Api.Application.Presets.Validation.SaveRequestValidation
     {
         public PresetSaveRequestValidator()
         {
-            RuleFor(preset => preset.UserId)
-                .NotEmpty()
-                .MaximumLength(100);
-
             RuleFor(preset => preset.Name)
                 .NotEmpty()
                 .MaximumLength(150);

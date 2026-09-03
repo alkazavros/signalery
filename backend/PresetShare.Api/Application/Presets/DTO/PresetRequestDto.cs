@@ -3,7 +3,6 @@ using System.Text.Json.Serialization;
 namespace PresetShare.Api.Application.Presets.DTO
 {
     public sealed record PresetSaveRequest(
-        string UserId,
         string Name,
         string? Description,
         bool IsPublished,
