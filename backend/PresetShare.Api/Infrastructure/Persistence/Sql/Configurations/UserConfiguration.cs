@@ -27,6 +27,11 @@ namespace PresetShare.Api.Infrastructure.Persistence.Sql.Configurations
             builder.HasIndex(user => user.UserName)
                 .IsUnique();
 
+            builder.Property(user => user.UserRole)
+                .IsRequired()
+                .HasMaxLength(50)
+                .HasDefaultValue(UserRoles.User);
+
             builder.Property(user => user.CreatedAt)
                 .IsRequired();
         }

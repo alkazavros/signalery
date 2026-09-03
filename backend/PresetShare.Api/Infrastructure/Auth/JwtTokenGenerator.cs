@@ -28,6 +28,7 @@ namespace PresetShare.Api.Infrastructure.Auth
                 [ClaimTypes.NameIdentifier] = user.Id.ToString(),
                 [ClaimTypes.Email] = user.Email,
                 [ClaimTypes.Name] = user.UserName,
+                [ClaimTypes.Role] = user.UserRole,
                 [JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString()
             };
 

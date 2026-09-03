@@ -15,6 +15,7 @@ namespace PresetShare.Api.Application.Auth.DTO
         string AccessToken,
         string UserId,
         string Email,
-        string UserName
+        string UserName,
+        string UserRole
     );
 }

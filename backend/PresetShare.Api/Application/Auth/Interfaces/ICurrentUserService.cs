@@ -4,6 +4,10 @@ namespace PresetShare.Api.Application.Auth.Interfaces
     {
         string? UserId { get; }
 
+        string? Role { get; }
+
         bool IsAuthenticated { get; }
+
+        bool IsInRole(string role);
     }
 }

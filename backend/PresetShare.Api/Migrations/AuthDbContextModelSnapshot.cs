@@ -50,6 +50,14 @@ namespace PresetShare.Api.Migrations
                         .HasColumnType("character varying(100)")
                         .HasColumnName("user_name");
 
+                    b.Property<string>("UserRole")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)")
+                        .HasDefaultValue("User")
+                        .HasColumnName("user_role");
+
                     b.HasKey("Id")
                         .HasName("pk_users");
 

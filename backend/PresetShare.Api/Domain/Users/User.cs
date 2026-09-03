@@ -10,6 +10,8 @@ namespace PresetShare.Api.Domain.Users
 
         public string PasswordHash { get; set; } = null!;
 
+        public string UserRole { get; set; } = UserRoles.User;
+
         public DateTime CreatedAt { get; set; }
     }
 }

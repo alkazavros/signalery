@@ -127,6 +127,11 @@ builder.Services.AddScoped<AuthDbUserSeeder>();
 
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 
+builder.Services.AddOptions<AuthDbAdminSeederOptions>()
+    .BindConfiguration(AuthDbAdminSeederOptions.SectionName)
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
 // APPLICATION SERVICES
 builder.Services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
 

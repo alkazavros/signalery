@@ -13,6 +13,10 @@ namespace PresetShare.Api.Infrastructure.Auth
         }
         public string? UserId => _contextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.NameIdentifier);
 
+        public string? Role => _contextAccessor.HttpContext?.User?.FindFirstValue(ClaimTypes.Role);
+
         public bool IsAuthenticated => _contextAccessor.HttpContext?.User.Identity?.IsAuthenticated ?? false;
+
+        public bool IsInRole(string role) => _contextAccessor.HttpContext?.User?.IsInRole(role) ?? false;
     }
 }

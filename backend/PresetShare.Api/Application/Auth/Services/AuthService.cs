@@ -40,13 +40,14 @@ namespace PresetShare.Api.Application.Auth.Services
             var ifEmailExists = await _userRepository.ExistsByEmailAsync(normalizedEmail, cancellationToken);
             if (ifEmailExists)
             {
-                throw new ConflictException("User with particular email is already existed.");
+                throw new ConflictException("User with this email is already existed.");
             }
 
             var user = new User
             {
                 Email = normalizedEmail,
                 UserName = request.UserName,
+                UserRole = UserRoles.User,
                 CreatedAt = DateTime.UtcNow,
             };
             user.PasswordHash = _passwordHasher.HashPassword(user, request.Password);
@@ -58,6 +59,7 @@ namespace PresetShare.Api.Application.Auth.Services
                 UserId: user.Id.ToString(),
                 UserName: user.UserName,
                 Email: user.Email,
+                UserRole: user.UserRole,
                 AccessToken: accessToken
             );
         }
@@ -71,13 +73,13 @@ namespace PresetShare.Api.Application.Auth.Services
             var userByEmail = await _userRepository.GetByEmailAsync(normalizedEmail, cancellationToken);
             if (userByEmail is null)
             {
-                throw new UnauthorizedException("Email or password are incorrect.");
+                throw new UnauthorizedException("Invalid email or password.");
             }
 
             var passwordVerificationResult = _passwordHasher.VerifyHashedPassword(userByEmail, userByEmail.PasswordHash, request.Password);
             if (passwordVerificationResult is PasswordVerificationResult.Failed)
             {
-                throw new UnauthorizedException("Email or password are incorrect.");
+                throw new UnauthorizedException("Invalid email or password.");
             }
 
             if (passwordVerificationResult is PasswordVerificationResult.SuccessRehashNeeded)
@@ -91,6 +93,7 @@ namespace PresetShare.Api.Application.Auth.Services
                 UserId: userByEmail.Id.ToString(),
                 UserName: userByEmail.UserName,
                 Email: userByEmail.Email,
+                UserRole: userByEmail.UserRole,
                 AccessToken: accessToken
             );
         }
