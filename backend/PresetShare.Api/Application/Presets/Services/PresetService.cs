@@ -37,7 +37,12 @@ namespace PresetShare.Api.Application.Presets.Services
         {
             var preset = await _repository.GetByIdAsync(id, cancellationToken);
 
-            return preset?.ToPresetResponseDto();
+            if (preset is null)
+            {
+                throw new NotFoundException("Requested Preset could not be found");
+            }
+
+            return preset.ToPresetResponseDto();
         }
 
         public async Task<PresetResponse> CreatePresetAsync(PresetSaveRequest request, CancellationToken cancellationToken = default)
@@ -65,11 +70,6 @@ namespace PresetShare.Api.Application.Presets.Services
         {
             var existingPreset = await GetPresetWithOwnershipCheckAsync(id, cancellationToken);
 
-            if (existingPreset is null)
-            {
-                return null;
-            }
-
             await _validator.ValidateAndThrowAsync(request, cancellationToken);
 
             await _consistencyValidator.ValidateAsync(request, cancellationToken);
@@ -77,7 +77,7 @@ namespace PresetShare.Api.Application.Presets.Services
             var preset = request.ToPreset();
 
             preset.Id = id;
-            preset.UserId = GetRequiredUserId();
+            preset.UserId = existingPreset.UserId;
             preset.CreatedAt = existingPreset.CreatedAt;
             preset.LastUpdatedAt = DateTime.UtcNow;
             preset.Devices.ForEach(device => device.Id = Guid.NewGuid().ToString());
@@ -96,11 +96,6 @@ namespace PresetShare.Api.Application.Presets.Services
         {
             var existingPreset = await GetPresetWithOwnershipCheckAsync(id, cancellationToken);
 
-            if (existingPreset is null)
-            {
-                return false;
-            }
-
             var isDeleted = await _repository.DeleteAsync(id, cancellationToken);
 
             return isDeleted;
@@ -110,11 +105,6 @@ namespace PresetShare.Api.Application.Presets.Services
         {
             var existingPreset = await GetPresetWithOwnershipCheckAsync(id, cancellationToken);
 
-            if (existingPreset is null)
-            {
-                return false;
-            }
-
             return await _repository.SetPublicationStatusAsync(id, isPublished: true, cancellationToken);
         }
 
@@ -122,24 +112,19 @@ namespace PresetShare.Api.Application.Presets.Services
         {
             var existingPreset = await GetPresetWithOwnershipCheckAsync(id, cancellationToken);
 
-            if (existingPreset is null)
-            {
-                return false;
-            }
-
             return await _repository.SetPublicationStatusAsync(id, isPublished: false, cancellationToken);
         }
 
         private string GetRequiredUserId() =>
             _currentUserService.UserId ?? throw new UnauthorizedException("User is not authorized.");
 
-        private async Task<Preset?> GetPresetWithOwnershipCheckAsync(string presetId, CancellationToken cancellationToken = default)
+        private async Task<Preset> GetPresetWithOwnershipCheckAsync(string presetId, CancellationToken cancellationToken = default)
         {
             var existingPreset = await _repository.GetByIdAsync(presetId, cancellationToken);
 
             if (existingPreset is null)
             {
-                return null;
+                throw new NotFoundException("Requested Preset could not be found");
             }
 
             var currentUserId = GetRequiredUserId();

@@ -29,8 +29,6 @@ namespace PresetShare.Api.Controllers
         {
             var preset = await _service.GetPresetByIdAsync(id, cancellationToken);
 
-            if (preset is null) return NotFound();
-
             return Ok(preset);
         }
 
@@ -56,8 +54,6 @@ namespace PresetShare.Api.Controllers
         {
             var presetResponse = await _service.UpdatePresetAsync(id, preset, cancellationToken);
 
-            if (presetResponse is null) return NotFound();
-
             return Ok(presetResponse);
         }
 
@@ -69,8 +65,6 @@ namespace PresetShare.Api.Controllers
         {
             var isDeleted = await _service.DeletePresetAsync(id, cancellationToken);
 
-            if (!isDeleted) return NotFound();
-
             return NoContent();
         }
 
@@ -80,8 +74,6 @@ namespace PresetShare.Api.Controllers
         {
             var isPublished = await _service.PublishPresetAsync(id, cancellationToken);
 
-            if (!isPublished) return NotFound();
-
             return NoContent();
         }
 
@@ -90,8 +82,6 @@ namespace PresetShare.Api.Controllers
         public async Task<ActionResult> UnpublishPreset([FromRoute] string id, CancellationToken cancellationToken = default)
         {
             var isUnpublished = await _service.UnpublishPresetAsync(id, cancellationToken);
-
-            if (!isUnpublished) return NotFound();
 
             return NoContent();
         }
