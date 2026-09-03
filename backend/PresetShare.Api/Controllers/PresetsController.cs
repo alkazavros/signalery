@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Application.Presets.Interfaces;
@@ -34,6 +35,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<ActionResult<PresetResponse>> CreatePreset([FromBody] PresetSaveRequest preset, CancellationToken cancellationToken)
         {
             var presetResponse = await _service.CreatePresetAsync(preset, cancellationToken);
@@ -46,6 +48,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize]
         public async Task<ActionResult<PresetResponse>> UpdatePreset(
             [FromRoute] string id,
             [FromBody] PresetSaveRequest preset,
@@ -59,6 +62,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize]
         public async Task<ActionResult> DeletePreset(
             [FromRoute] string id,
             CancellationToken cancellationToken = default)
@@ -71,6 +75,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPost("{id}/publish")]
+        [Authorize]
         public async Task<ActionResult> PublishPreset([FromRoute] string id, CancellationToken cancellationToken = default)
         {
             var isPublished = await _service.PublishPresetAsync(id, cancellationToken);
@@ -81,6 +86,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPost("{id}/unpublish")]
+        [Authorize]
         public async Task<ActionResult> UnpublishPreset([FromRoute] string id, CancellationToken cancellationToken = default)
         {
             var isUnpublished = await _service.UnpublishPresetAsync(id, cancellationToken);
