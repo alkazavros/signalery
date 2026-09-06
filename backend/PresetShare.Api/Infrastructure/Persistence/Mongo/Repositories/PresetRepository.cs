@@ -19,9 +19,18 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
             return await _presets.Find(FilterDefinition<Preset>.Empty).ToListAsync(cancellationToken);
         }
 
-        public async Task AddAsync(Preset preset, CancellationToken cancellationToken = default)
+        public async Task<IReadOnlyCollection<Preset>> GetAllPublicAsync(CancellationToken cancellationToken = default)
         {
-            await _presets.InsertOneAsync(preset, cancellationToken: cancellationToken);
+            return await _presets
+                .Find(preset => preset.IsPublished)
+                .ToListAsync(cancellationToken);
+        }
+
+        public async Task<IReadOnlyCollection<Preset>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default)
+        {
+            return await _presets
+                .Find(preset => preset.UserId == userId)
+                .ToListAsync(cancellationToken);
         }
 
         public async Task<Preset?> GetByIdAsync(string id, CancellationToken cancellationToken = default)
@@ -42,6 +51,11 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
             return await _presets
                 .Find(preset => preset.Devices.Any(device => device.DeviceId == deviceId))
                 .AnyAsync(cancellationToken);
+        }
+
+        public async Task AddAsync(Preset preset, CancellationToken cancellationToken = default)
+        {
+            await _presets.InsertOneAsync(preset, cancellationToken: cancellationToken);
         }
 
         public async Task<bool> UpdateAsync(Preset preset, CancellationToken cancellationToken = default)

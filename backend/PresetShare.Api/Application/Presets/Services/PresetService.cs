@@ -26,20 +26,46 @@ namespace PresetShare.Api.Application.Presets.Services
             _currentUserService = currentUserService;
         }
 
-        public async Task<IReadOnlyCollection<PresetResponse>> GetAllPresetsAsync(CancellationToken cancellationToken = default)
+        public async Task<IReadOnlyCollection<PresetResponse>> GetAllPresetsForAdminAsync(CancellationToken cancellationToken = default)
         {
             var presets = await _repository.GetAllAsync(cancellationToken);
 
             return presets.Select(preset => preset.ToPresetResponseDto()).ToList();
         }
 
-        public async Task<PresetResponse?> GetPresetByIdAsync(string id, CancellationToken cancellationToken = default)
+        public async Task<IReadOnlyCollection<PresetResponse>> GetAllPublicPresetsAsync(CancellationToken cancellationToken = default)
+        {
+            var publicPresets = await _repository.GetAllPublicAsync(cancellationToken);
+
+            return publicPresets.Select(preset => preset.ToPresetResponseDto()).ToList();
+        }
+
+        public async Task<IReadOnlyCollection<PresetResponse>> GetAllPresetsByUserAsync(CancellationToken cancellationToken = default)
+        {
+            var userId = GetRequiredUserId();
+            var presetsByUser = await _repository.GetAllByUserIdAsync(userId, cancellationToken);
+
+            return presetsByUser.Select(preset => preset.ToPresetResponseDto()).ToList();
+        }
+
+        public async Task<PresetResponse> GetPresetByIdAsync(string id, CancellationToken cancellationToken = default)
         {
             var preset = await _repository.GetByIdAsync(id, cancellationToken);
 
             if (preset is null)
             {
                 throw new NotFoundException("Requested Preset could not be found");
+            }
+
+            if (!preset.IsPublished)
+            {
+                var isOwner = preset.UserId == _currentUserService.UserId;
+                var isAdmin = _currentUserService.IsInRole("Admin");
+
+                if (!isOwner && !isAdmin)
+                {
+                    throw new NotFoundException("Requested Preset could not be found");
+                }
             }
 
             return preset.ToPresetResponseDto();
@@ -66,7 +92,7 @@ namespace PresetShare.Api.Application.Presets.Services
             return preset.ToPresetResponseDto();
         }
 
-        public async Task<PresetResponse?> UpdatePresetAsync(string id, PresetSaveRequest request, CancellationToken cancellationToken = default)
+        public async Task<PresetResponse> UpdatePresetAsync(string id, PresetSaveRequest request, CancellationToken cancellationToken = default)
         {
             var existingPreset = await GetPresetWithOwnershipCheckAsync(id, cancellationToken);
 
@@ -86,33 +112,46 @@ namespace PresetShare.Api.Application.Presets.Services
 
             if (!isUpdated)
             {
-                return null;
+                throw new NotFoundException("Requested Preset could not be found");
             }
 
             return preset.ToPresetResponseDto();
         }
 
-        public async Task<bool> DeletePresetAsync(string id, CancellationToken cancellationToken = default)
+        public async Task DeletePresetAsync(string id, CancellationToken cancellationToken = default)
         {
             var existingPreset = await GetPresetWithOwnershipCheckAsync(id, cancellationToken);
 
             var isDeleted = await _repository.DeleteAsync(id, cancellationToken);
 
-            return isDeleted;
+            if (!isDeleted)
+            {
+                throw new NotFoundException("Requested Preset could not be found");
+            }
         }
 
-        public async Task<bool> PublishPresetAsync(string id, CancellationToken cancellationToken = default)
+        public async Task PublishPresetAsync(string id, CancellationToken cancellationToken = default)
         {
             var existingPreset = await GetPresetWithOwnershipCheckAsync(id, cancellationToken);
 
-            return await _repository.SetPublicationStatusAsync(id, isPublished: true, cancellationToken);
+            var isPublished = await _repository.SetPublicationStatusAsync(id, isPublished: true, cancellationToken);
+
+            if (!isPublished)
+            {
+                throw new NotFoundException("Requested Preset could not be found");
+            }
         }
 
-        public async Task<bool> UnpublishPresetAsync(string id, CancellationToken cancellationToken = default)
+        public async Task UnpublishPresetAsync(string id, CancellationToken cancellationToken = default)
         {
             var existingPreset = await GetPresetWithOwnershipCheckAsync(id, cancellationToken);
 
-            return await _repository.SetPublicationStatusAsync(id, isPublished: false, cancellationToken);
+            var isUnpublished = await _repository.SetPublicationStatusAsync(id, isPublished: false, cancellationToken);
+
+            if (!isUnpublished)
+            {
+                throw new NotFoundException("Requested Preset could not be found");
+            }
         }
 
         private string GetRequiredUserId() =>

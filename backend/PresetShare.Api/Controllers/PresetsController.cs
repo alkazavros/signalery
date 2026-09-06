@@ -7,6 +7,7 @@ namespace PresetShare.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class PresetsController : ControllerBase
     {
         private readonly IPresetService _service;
@@ -17,15 +18,34 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IReadOnlyCollection<PresetResponse>>> GetAllPresets(CancellationToken cancellationToken)
+        [AllowAnonymous]
+        public async Task<ActionResult<IReadOnlyCollection<PresetResponse>>> GetAllPublicPresets(CancellationToken cancellationToken = default)
         {
-            var presets = await _service.GetAllPresetsAsync(cancellationToken);
+            var presets = await _service.GetAllPublicPresetsAsync(cancellationToken);
+
+            return Ok(presets);
+        }
+
+        [HttpGet("my")]
+        public async Task<ActionResult<IReadOnlyCollection<PresetResponse>>> GetMyPresets(CancellationToken cancellationToken = default)
+        {
+            var presets = await _service.GetAllPresetsByUserAsync(cancellationToken);
+
+            return Ok(presets);
+        }
+
+        [HttpGet("admin")]
+        [Authorize(Policy = "AdminOnly")]
+        public async Task<ActionResult<IReadOnlyCollection<PresetResponse>>> GetAllPresetsForAdmin(CancellationToken cancellationToken = default)
+        {
+            var presets = await _service.GetAllPresetsForAdminAsync(cancellationToken);
 
             return Ok(presets);
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<PresetResponse>> GetPresetById(string id, CancellationToken cancellationToken)
+        [AllowAnonymous]
+        public async Task<ActionResult<PresetResponse>> GetPresetById(string id, CancellationToken cancellationToken = default)
         {
             var preset = await _service.GetPresetByIdAsync(id, cancellationToken);
 
@@ -33,10 +53,9 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPost]
-        [Authorize]
-        public async Task<ActionResult<PresetResponse>> CreatePreset([FromBody] PresetSaveRequest preset, CancellationToken cancellationToken)
+        public async Task<ActionResult<PresetResponse>> CreatePreset([FromBody] PresetSaveRequest request, CancellationToken cancellationToken)
         {
-            var presetResponse = await _service.CreatePresetAsync(preset, cancellationToken);
+            var presetResponse = await _service.CreatePresetAsync(request, cancellationToken);
 
             return CreatedAtAction(
                 nameof(GetPresetById),
@@ -46,42 +65,38 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPut("{id}")]
-        [Authorize]
         public async Task<ActionResult<PresetResponse>> UpdatePreset(
             [FromRoute] string id,
-            [FromBody] PresetSaveRequest preset,
+            [FromBody] PresetSaveRequest request,
             CancellationToken cancellationToken = default)
         {
-            var presetResponse = await _service.UpdatePresetAsync(id, preset, cancellationToken);
+            var presetResponse = await _service.UpdatePresetAsync(id, request, cancellationToken);
 
             return Ok(presetResponse);
         }
 
         [HttpDelete("{id}")]
-        [Authorize]
         public async Task<ActionResult> DeletePreset(
             [FromRoute] string id,
             CancellationToken cancellationToken = default)
         {
-            var isDeleted = await _service.DeletePresetAsync(id, cancellationToken);
+            await _service.DeletePresetAsync(id, cancellationToken);
 
             return NoContent();
         }
 
         [HttpPost("{id}/publish")]
-        [Authorize]
         public async Task<ActionResult> PublishPreset([FromRoute] string id, CancellationToken cancellationToken = default)
         {
-            var isPublished = await _service.PublishPresetAsync(id, cancellationToken);
+            await _service.PublishPresetAsync(id, cancellationToken);
 
             return NoContent();
         }
 
         [HttpPost("{id}/unpublish")]
-        [Authorize]
         public async Task<ActionResult> UnpublishPreset([FromRoute] string id, CancellationToken cancellationToken = default)
         {
-            var isUnpublished = await _service.UnpublishPresetAsync(id, cancellationToken);
+            await _service.UnpublishPresetAsync(id, cancellationToken);
 
             return NoContent();
         }

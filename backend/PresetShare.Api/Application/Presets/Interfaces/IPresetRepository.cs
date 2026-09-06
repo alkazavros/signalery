@@ -6,6 +6,10 @@ namespace PresetShare.Api.Application.Presets.Interfaces
     {
         Task<IReadOnlyCollection<Preset>> GetAllAsync(CancellationToken cancellationToken = default);
 
+        Task<IReadOnlyCollection<Preset>> GetAllPublicAsync(CancellationToken cancellationToken = default);
+
+        Task<IReadOnlyCollection<Preset>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default);
+
         Task<Preset?> GetByIdAsync(string id, CancellationToken cancellationToken = default);
 
         Task AddAsync(Preset preset, CancellationToken cancellationToken = default);
