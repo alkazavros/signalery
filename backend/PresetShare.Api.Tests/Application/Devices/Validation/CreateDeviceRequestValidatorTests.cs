@@ -1,17 +1,17 @@
 using FluentValidation.TestHelper;
 using PresetShare.Api.Application.Devices.DTO;
-using PresetShare.Api.Application.Devices.Validation.CreateRequestValidation;
+using PresetShare.Api.Application.Devices.Validation.SaveRequestValidation;
 using PresetShare.Api.Tests.TestData.Devices;
 
 namespace PresetShare.Api.Tests.Application.Devices.Validation
 {
     public class CreateDeviceRequestValidatorTests
     {
-        private readonly DeviceCreateRequestValidator _validator;
+        private readonly DeviceSaveRequestValidator _validator;
 
         public CreateDeviceRequestValidatorTests()
         {
-            _validator = new DeviceCreateRequestValidator();
+            _validator = new DeviceSaveRequestValidator();
         }
 
         [Fact]
@@ -30,7 +30,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
             var deviceDuplicatedKeys = DeviceRequestTestData.CreateDeviceRequestEmptyParameters() with
             {
                 Parameters = [
-                    new NumberParameterCreateRequest(
+                    new NumberParameterSaveRequest(
                         Key: "level",
                         Name: "Level",
                         MinValue: 0,
@@ -40,7 +40,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
                         Unit: "None"
                         ),
 
-                    new NumberParameterCreateRequest(
+                    new NumberParameterSaveRequest(
                         Key: "level",
                         Name: "Level",
                         MinValue: 0,
@@ -101,7 +101,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
             {
                 Parameters =
                 [
-                    new NumberParameterCreateRequest(
+                    new NumberParameterSaveRequest(
                     Key: "level",
                     Name: "Level",
                     MinValue: 0,
@@ -112,7 +112,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
 
                     null,
 
-                    new NumberParameterCreateRequest(
+                    new NumberParameterSaveRequest(
                         Key: "tone",
                         Name: "Tone",
                         MinValue: 0,
@@ -136,7 +136,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
             {
                 Parameters =
                 [
-                    new NumberParameterCreateRequest(
+                    new NumberParameterSaveRequest(
                     Key: "level",
                     Name: "Level",
                     MinValue: 0,
@@ -147,7 +147,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
 
                     null,
 
-                    new NumberParameterCreateRequest(
+                    new NumberParameterSaveRequest(
                         Key: "tone",
                         Name: "Tone",
                         MinValue: 0,
@@ -171,7 +171,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
             {
                 Parameters =
                 [
-                    new NumberParameterCreateRequest(
+                    new NumberParameterSaveRequest(
                     Key: "level",
                     Name: "Level",
                     MinValue: 0,
@@ -180,7 +180,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
                     Step: 0.1,
                     Unit: "Invalid"),
 
-                    new NumberParameterCreateRequest(
+                    new NumberParameterSaveRequest(
                         Key: "tone",
                         Name: "Tone",
                         MinValue: 0,

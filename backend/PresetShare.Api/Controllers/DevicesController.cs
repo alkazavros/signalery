@@ -19,7 +19,7 @@ namespace PresetShare.Api.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<ActionResult<IReadOnlyCollection<DeviceResponse>>> GetAllDevices(CancellationToken cancellationToken)
+        public async Task<ActionResult<IReadOnlyCollection<DeviceResponse>>> GetAllDevices(CancellationToken cancellationToken = default)
         {
             var devices = await _service.GetAllDevicesAsync(cancellationToken);
 
@@ -28,7 +28,7 @@ namespace PresetShare.Api.Controllers
 
         [HttpGet("{id}")]
         [AllowAnonymous]
-        public async Task<ActionResult<DeviceResponse>> GetDeviceById(string id, CancellationToken cancellationToken)
+        public async Task<ActionResult<DeviceResponse>> GetDeviceById(string id, CancellationToken cancellationToken = default)
         {
             var device = await _service.GetDeviceByIdAsync(id, cancellationToken);
 
@@ -37,9 +37,9 @@ namespace PresetShare.Api.Controllers
 
         [HttpPost]
         [Authorize(Policy = "AdminOnly")]
-        public async Task<ActionResult<DeviceResponse>> CreateDevice([FromBody] DeviceCreateRequest device, CancellationToken cancellationToken)
+        public async Task<ActionResult<DeviceResponse>> CreateDevice([FromBody] DeviceSaveRequest request, CancellationToken cancellationToken = default)
         {
-            var deviceResponse = await _service.CreateDeviceAsync(device, cancellationToken);
+            var deviceResponse = await _service.CreateDeviceAsync(request, cancellationToken);
 
             return CreatedAtAction(
                 nameof(GetDeviceById),
@@ -51,17 +51,17 @@ namespace PresetShare.Api.Controllers
         [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<DeviceResponse>> UpdateDevice(
             [FromRoute] string id,
-            [FromBody] DeviceUpdateRequest device,
-            CancellationToken cancellationToken)
+            [FromBody] DeviceSaveRequest request,
+            CancellationToken cancellationToken = default)
         {
-            var deviceResponse = await _service.UpdateDeviceAsync(id, device, cancellationToken);
+            var deviceResponse = await _service.UpdateDeviceAsync(id, request, cancellationToken);
 
             return Ok(deviceResponse);
         }
 
         [HttpDelete("{id}")]
         [Authorize(Policy = "AdminOnly")]
-        public async Task<ActionResult> DeleteDevice(string id, CancellationToken cancellationToken)
+        public async Task<ActionResult> DeleteDevice(string id, CancellationToken cancellationToken = default)
         {
             await _service.DeleteDeviceAsync(id, cancellationToken);
 

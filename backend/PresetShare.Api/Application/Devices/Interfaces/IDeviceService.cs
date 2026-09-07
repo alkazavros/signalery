@@ -8,9 +8,9 @@ namespace PresetShare.Api.Application.Devices.Interfaces
 
         Task<DeviceResponse> GetDeviceByIdAsync(string id, CancellationToken cancellationToken = default);
 
-        Task<DeviceResponse> CreateDeviceAsync(DeviceCreateRequest deviceCreateRequest, CancellationToken cancellationToken = default);
+        Task<DeviceResponse> CreateDeviceAsync(DeviceSaveRequest request, CancellationToken cancellationToken = default);
 
-        Task<DeviceResponse> UpdateDeviceAsync(string id, DeviceUpdateRequest deviceUpdateRequest, CancellationToken cancellationToken = default);
+        Task<DeviceResponse> UpdateDeviceAsync(string id, DeviceSaveRequest request, CancellationToken cancellationToken = default);
 
         Task DeleteDeviceAsync(string id, CancellationToken cancellationToken = default);
     }

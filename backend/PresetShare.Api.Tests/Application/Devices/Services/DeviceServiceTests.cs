@@ -15,7 +15,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
     {
         private readonly Mock<IDeviceRepository> _repository;
         private readonly Mock<IPresetRepository> _presetRepository;
-        private readonly Mock<IValidator<DeviceCreateRequest>> _validator;
+        private readonly Mock<IValidator<DeviceSaveRequest>> _validator;
         private readonly Mock<IValidator<DeviceUpdateRequest>> _updateValidator;
         private readonly DeviceService _deviceService;
 
@@ -25,7 +25,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
         {
             _repository = new Mock<IDeviceRepository>();
             _presetRepository = new Mock<IPresetRepository>();
-            _validator = new Mock<IValidator<DeviceCreateRequest>>();
+            _validator = new Mock<IValidator<DeviceSaveRequest>>();
             _updateValidator = new Mock<IValidator<DeviceUpdateRequest>>();
 
             _deviceService = new DeviceService(
@@ -110,7 +110,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
             var deviceRequest = DeviceRequestTestData.CreateValidDeviceCreateRequest();
 
             _validator
-                .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceCreateRequest>>(), cancellationToken))
+                .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceSaveRequest>>(), cancellationToken))
                 .ReturnsAsync(new FluentValidation.Results.ValidationResult());
 
             _repository
@@ -125,7 +125,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
             Assert.Equal(deviceRequest.Model, response.Model);
 
             _repository.Verify(r => r.AddAsync(It.IsAny<Device>(), cancellationToken), Times.Once);
-            _validator.Verify(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceCreateRequest>>(), cancellationToken), Times.Once);
+            _validator.Verify(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceSaveRequest>>(), cancellationToken), Times.Once);
         }
 
         [Fact]
@@ -138,7 +138,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
             };
 
             _validator
-                .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceCreateRequest>>(), cancellationToken))
+                .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceSaveRequest>>(), cancellationToken))
                 .ThrowsAsync(new ValidationException("Validation Exception"));
 
             var exception = await Assert.ThrowsAsync<ValidationException>(async () => await _deviceService.CreateDeviceAsync(request, cancellationToken));
@@ -149,7 +149,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
             }
 
             Assert.Equal("Validation Exception", exception.Message);
-            _validator.Verify(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceCreateRequest>>(), cancellationToken), Times.Once);
+            _validator.Verify(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceSaveRequest>>(), cancellationToken), Times.Once);
             _repository.Verify(r => r.AddAsync(It.IsAny<Device>(), cancellationToken), Times.Never);
         }
     }

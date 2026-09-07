@@ -54,24 +54,24 @@ namespace PresetShare.Api.Application.Devices
             };
         }
 
-        public static Device ToDevice(this DeviceCreateRequest deviceCreateRequest)
+        public static Device ToDevice(this DeviceSaveRequest deviceSaveRequest)
         {
             return new Device
             {
-                Brand = deviceCreateRequest.Brand,
-                Model = deviceCreateRequest.Model,
-                Description = deviceCreateRequest.Description,
-                Type = Enum.Parse<DeviceType>(deviceCreateRequest.Type),
-                FormFactor = Enum.Parse<DeviceFormFactor>(deviceCreateRequest.FormFactor),
-                Parameters = deviceCreateRequest.Parameters.Select(ToDeviceParameter).ToList()
+                Brand = deviceSaveRequest.Brand,
+                Model = deviceSaveRequest.Model,
+                Description = deviceSaveRequest.Description,
+                Type = Enum.Parse<DeviceType>(deviceSaveRequest.Type),
+                FormFactor = Enum.Parse<DeviceFormFactor>(deviceSaveRequest.FormFactor),
+                Parameters = deviceSaveRequest.Parameters.Select(ToDeviceParameter).ToList()
             };
         }
 
-        private static DeviceParameter ToDeviceParameter(this DeviceParameterCreateRequest deviceParameterCreateRequest)
+        private static DeviceParameter ToDeviceParameter(this DeviceParameterSaveRequest deviceParameterSaveRequest)
         {
-            return deviceParameterCreateRequest switch
+            return deviceParameterSaveRequest switch
             {
-                NumberParameterCreateRequest numberParameter => new NumberParameter
+                NumberParameterSaveRequest numberParameter => new NumberParameter
                 {
                     Key = numberParameter.Key,
                     Name = numberParameter.Name,
@@ -82,7 +82,7 @@ namespace PresetShare.Api.Application.Devices
                     Unit = Enum.Parse<NumberParameterUnit>(numberParameter.Unit)
                 },
 
-                EnumParameterCreateRequest enumParameter => new EnumParameter
+                EnumParameterSaveRequest enumParameter => new EnumParameter
                 {
                     Key = enumParameter.Key,
                     Name = enumParameter.Name,
@@ -90,7 +90,7 @@ namespace PresetShare.Api.Application.Devices
                     DefaultValue = enumParameter.DefaultValue
                 },
 
-                BoolParameterCreateRequest boolParameter => new BoolParameter
+                BoolParameterSaveRequest boolParameter => new BoolParameter
                 {
                     Key = boolParameter.Key,
                     Name = boolParameter.Name,
@@ -99,56 +99,7 @@ namespace PresetShare.Api.Application.Devices
                     FalseLabel = boolParameter.FalseLabel
                 },
 
-                _ => throw new InvalidOperationException($"Unsupported parameter type: {deviceParameterCreateRequest.GetType().Name}")
-            };
-        }
-
-        public static Device ToDevice(this DeviceUpdateRequest deviceUpdateRequest)
-        {
-            return new Device
-            {
-                Brand = deviceUpdateRequest.Brand,
-                Model = deviceUpdateRequest.Model,
-                Description = deviceUpdateRequest.Description,
-                Type = Enum.Parse<DeviceType>(deviceUpdateRequest.Type),
-                FormFactor = Enum.Parse<DeviceFormFactor>(deviceUpdateRequest.FormFactor),
-                Parameters = deviceUpdateRequest.Parameters.Select(ToDeviceParameter).ToList()
-            };
-        }
-
-        private static DeviceParameter ToDeviceParameter(this DeviceParameterUpdateRequest deviceParameterUpdateRequest)
-        {
-            return deviceParameterUpdateRequest switch
-            {
-                NumberParameterUpdateRequest numberParameter => new NumberParameter
-                {
-                    Key = numberParameter.Key,
-                    Name = numberParameter.Name,
-                    MaxValue = numberParameter.MaxValue,
-                    MinValue = numberParameter.MinValue,
-                    DefaultValue = numberParameter.DefaultValue,
-                    Step = numberParameter.Step,
-                    Unit = Enum.Parse<NumberParameterUnit>(numberParameter.Unit)
-                },
-
-                EnumParameterUpdateRequest enumParameter => new EnumParameter
-                {
-                    Key = enumParameter.Key,
-                    Name = enumParameter.Name,
-                    Options = enumParameter.Options.ToList(),
-                    DefaultValue = enumParameter.DefaultValue
-                },
-
-                BoolParameterUpdateRequest boolParameter => new BoolParameter
-                {
-                    Key = boolParameter.Key,
-                    Name = boolParameter.Name,
-                    DefaultValue = boolParameter.DefaultValue,
-                    TrueLabel = boolParameter.TrueLabel,
-                    FalseLabel = boolParameter.FalseLabel
-                },
-
-                _ => throw new InvalidOperationException($"Unsupported parameter type: {deviceParameterUpdateRequest.GetType().Name}")
+                _ => throw new InvalidOperationException($"Unsupported parameter type: {deviceParameterSaveRequest.GetType().Name}")
             };
         }
     }
