@@ -4,9 +4,9 @@ namespace PresetShare.Api.Tests.TestData.Devices
 {
     public sealed class DeviceRequestTestData
     {
-        public static DeviceCreateRequest CreateValidDeviceCreateRequest()
+        public static DeviceSaveRequest CreateValidDeviceCreateRequest()
         {
-            return new DeviceCreateRequest(
+            return new DeviceSaveRequest(
             Brand: "Boss",
             Model: "DS-1",
             Description: "Classic distortion pedal.",
@@ -14,7 +14,7 @@ namespace PresetShare.Api.Tests.TestData.Devices
             FormFactor: "Stompbox",
             Parameters:
             [
-                new NumberParameterCreateRequest(
+                new NumberParameterSaveRequest(
                     Key: "level",
                     Name: "Level",
                     MinValue: 0,
@@ -23,7 +23,7 @@ namespace PresetShare.Api.Tests.TestData.Devices
                     Step: 0.1,
                     Unit: "None"),
 
-                new NumberParameterCreateRequest(
+                new NumberParameterSaveRequest(
                     Key: "tone",
                     Name: "Tone",
                     MinValue: 0,
@@ -32,7 +32,7 @@ namespace PresetShare.Api.Tests.TestData.Devices
                     Step: 0.1,
                     Unit: "None"),
 
-                new NumberParameterCreateRequest(
+                new NumberParameterSaveRequest(
                     Key: "distortion",
                     Name: "Distortion",
                     MinValue: 0,
@@ -41,13 +41,13 @@ namespace PresetShare.Api.Tests.TestData.Devices
                     Step: 0.1,
                     Unit: "None"),
 
-                new EnumParameterCreateRequest(
+                new EnumParameterSaveRequest(
                     Key: "mode",
                     Name: "Mode",
                     Options: ["Standard", "Modified"],
                     DefaultValue: "Standard"),
 
-                new BoolParameterCreateRequest(
+                new BoolParameterSaveRequest(
                     Key: "enabled",
                     Name: "Enabled",
                     DefaultValue: true,
@@ -56,20 +56,20 @@ namespace PresetShare.Api.Tests.TestData.Devices
             ]);
         }
 
-        public static DeviceCreateRequest CreateDeviceRequestEmptyParameters(
+        public static DeviceSaveRequest CreateDeviceRequestEmptyParameters(
             string brand = "test-brand",
             string model = "test-model",
             string description = "test-description",
             string type = "Distortion",
             string formFactor = "Stompbox")
         {
-            return new DeviceCreateRequest(
+            return new DeviceSaveRequest(
                 Brand: brand,
                 Model: model,
                 Description: description,
                 Type: type,
                 FormFactor: formFactor,
-                Parameters: new List<DeviceParameterCreateRequest>()
+                Parameters: new List<DeviceParameterSaveRequest>()
             );
         }
     }

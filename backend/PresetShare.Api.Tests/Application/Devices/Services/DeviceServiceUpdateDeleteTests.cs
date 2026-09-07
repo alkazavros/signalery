@@ -18,8 +18,8 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
         private readonly Mock<IDeviceRepository> _deviceRepositoryMock = new();
         private readonly Mock<IPresetRepository> _presetRepositoryMock = new();
 
-        private readonly IValidator<DeviceCreateRequest> _createValidator =
-            new InlineValidator<DeviceCreateRequest>();
+        private readonly IValidator<DeviceSaveRequest> _createValidator =
+            new InlineValidator<DeviceSaveRequest>();
 
         private readonly IValidator<DeviceUpdateRequest> _updateValidator =
             new InlineValidator<DeviceUpdateRequest>();

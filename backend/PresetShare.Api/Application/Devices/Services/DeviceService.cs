@@ -10,19 +10,16 @@ namespace PresetShare.Api.Application.Devices.Services
     {
         private readonly IDeviceRepository _deviceRepository;
         private readonly IPresetRepository _presetRepository;
-        private readonly IValidator<DeviceCreateRequest> _createDeviceValidator;
-        private readonly IValidator<DeviceUpdateRequest> _updateDeviceValidator;
+        private readonly IValidator<DeviceSaveRequest> _validator;
 
         public DeviceService(
             IDeviceRepository deviceRepository,
             IPresetRepository presetRepository,
-            IValidator<DeviceCreateRequest> createDeviceValidator,
-            IValidator<DeviceUpdateRequest> updateDeviceValidator)
+            IValidator<DeviceSaveRequest> validator)
         {
             _deviceRepository = deviceRepository;
             _presetRepository = presetRepository;
-            _createDeviceValidator = createDeviceValidator;
-            _updateDeviceValidator = updateDeviceValidator;
+            _validator = validator;
         }
 
         public async Task<IReadOnlyCollection<DeviceResponse>> GetAllDevicesAsync(CancellationToken cancellationToken = default)
@@ -44,18 +41,18 @@ namespace PresetShare.Api.Application.Devices.Services
             return device.ToDeviceResponseDto();
         }
 
-        public async Task<DeviceResponse> CreateDeviceAsync(DeviceCreateRequest deviceCreateRequest, CancellationToken cancellationToken = default)
+        public async Task<DeviceResponse> CreateDeviceAsync(DeviceSaveRequest request, CancellationToken cancellationToken = default)
         {
-            await _createDeviceValidator.ValidateAndThrowAsync(deviceCreateRequest, cancellationToken);
+            await _validator.ValidateAndThrowAsync(request, cancellationToken);
 
-            var device = deviceCreateRequest.ToDevice();
+            var device = request.ToDevice();
 
             await _deviceRepository.AddAsync(device, cancellationToken);
 
             return device.ToDeviceResponseDto();
         }
 
-        public async Task<DeviceResponse> UpdateDeviceAsync(string id, DeviceUpdateRequest deviceUpdateRequest, CancellationToken cancellationToken = default)
+        public async Task<DeviceResponse> UpdateDeviceAsync(string id, DeviceSaveRequest request, CancellationToken cancellationToken = default)
         {
             var isPresetsExist = await _presetRepository.ExistsByDeviceIdAsync(id, cancellationToken);
 
@@ -64,9 +61,9 @@ namespace PresetShare.Api.Application.Devices.Services
                 throw new ConflictException("Device cannot be updated because it is used by one or more presets.");
             }
 
-            await _updateDeviceValidator.ValidateAndThrowAsync(deviceUpdateRequest, cancellationToken);
+            await _validator.ValidateAndThrowAsync(request, cancellationToken);
 
-            var device = deviceUpdateRequest.ToDevice();
+            var device = request.ToDevice();
 
             device.Id = id;
 
@@ -80,7 +77,7 @@ namespace PresetShare.Api.Application.Devices.Services
             return device.ToDeviceResponseDto();
         }
 
-        public async Task DeleteDeviceAsync(string id, CancellationToken cancellationToken)
+        public async Task DeleteDeviceAsync(string id, CancellationToken cancellationToken = default)
         {
             var isPresetsExist = await _presetRepository.ExistsByDeviceIdAsync(id, cancellationToken);
 
