@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Application.Devices.Interfaces;
@@ -6,6 +7,7 @@ namespace PresetShare.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class DevicesController : ControllerBase
     {
         private readonly IDeviceService _service;
@@ -16,6 +18,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpGet]
+        [AllowAnonymous]
         public async Task<ActionResult<IReadOnlyCollection<DeviceResponse>>> GetAllDevices(CancellationToken cancellationToken)
         {
             var devices = await _service.GetAllDevicesAsync(cancellationToken);
@@ -24,6 +27,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpGet("{id}")]
+        [AllowAnonymous]
         public async Task<ActionResult<DeviceResponse>> GetDeviceById(string id, CancellationToken cancellationToken)
         {
             var device = await _service.GetDeviceByIdAsync(id, cancellationToken);
@@ -34,6 +38,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPost]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<DeviceResponse>> CreateDevice([FromBody] DeviceCreateRequest device, CancellationToken cancellationToken)
         {
             var deviceResponse = await _service.CreateDeviceAsync(device, cancellationToken);
@@ -45,6 +50,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpPut("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult<DeviceResponse>> UpdateDevice(
             [FromRoute] string id,
             [FromBody] DeviceUpdateRequest device,
@@ -58,6 +64,7 @@ namespace PresetShare.Api.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult> DeleteDevice(string id, CancellationToken cancellationToken)
         {
             var isDeleted = await _service.DeleteDeviceAsync(id, cancellationToken);
