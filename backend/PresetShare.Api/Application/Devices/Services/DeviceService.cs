@@ -32,11 +32,16 @@ namespace PresetShare.Api.Application.Devices.Services
             return devices.Select(device => device.ToDeviceResponseDto()).ToList();
         }
 
-        public async Task<DeviceResponse?> GetDeviceByIdAsync(string id, CancellationToken cancellationToken = default)
+        public async Task<DeviceResponse> GetDeviceByIdAsync(string id, CancellationToken cancellationToken = default)
         {
             var device = await _deviceRepository.GetByIdAsync(id, cancellationToken);
 
-            return device?.ToDeviceResponseDto();
+            if (device is null)
+            {
+                throw new NotFoundException("Requested Device could not be found.");
+            }
+
+            return device.ToDeviceResponseDto();
         }
 
         public async Task<DeviceResponse> CreateDeviceAsync(DeviceCreateRequest deviceCreateRequest, CancellationToken cancellationToken = default)
@@ -50,7 +55,7 @@ namespace PresetShare.Api.Application.Devices.Services
             return device.ToDeviceResponseDto();
         }
 
-        public async Task<DeviceResponse?> UpdateDeviceAsync(string id, DeviceUpdateRequest deviceUpdateRequest, CancellationToken cancellationToken = default)
+        public async Task<DeviceResponse> UpdateDeviceAsync(string id, DeviceUpdateRequest deviceUpdateRequest, CancellationToken cancellationToken = default)
         {
             var isPresetsExist = await _presetRepository.ExistsByDeviceIdAsync(id, cancellationToken);
 
@@ -69,13 +74,13 @@ namespace PresetShare.Api.Application.Devices.Services
 
             if (!isUpdated)
             {
-                return null;
+                throw new NotFoundException("Requested Device could not be found.");
             }
 
             return device.ToDeviceResponseDto();
         }
 
-        public async Task<bool> DeleteDeviceAsync(string id, CancellationToken cancellationToken)
+        public async Task DeleteDeviceAsync(string id, CancellationToken cancellationToken)
         {
             var isPresetsExist = await _presetRepository.ExistsByDeviceIdAsync(id, cancellationToken);
 
@@ -86,7 +91,10 @@ namespace PresetShare.Api.Application.Devices.Services
 
             var isDeleted = await _deviceRepository.DeleteAsync(id, cancellationToken);
 
-            return isDeleted;
+            if (!isDeleted)
+            {
+                throw new NotFoundException("Requested Device could not be found.");
+            }
         }
     }
 }
