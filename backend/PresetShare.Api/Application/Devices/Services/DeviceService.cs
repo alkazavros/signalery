@@ -54,14 +54,14 @@ namespace PresetShare.Api.Application.Devices.Services
 
         public async Task<DeviceResponse> UpdateDeviceAsync(string id, DeviceSaveRequest request, CancellationToken cancellationToken = default)
         {
+            await _validator.ValidateAndThrowAsync(request, cancellationToken);
+
             var isPresetsExist = await _presetRepository.ExistsByDeviceIdAsync(id, cancellationToken);
 
             if (isPresetsExist)
             {
                 throw new ConflictException("Device cannot be updated because it is used by one or more presets.");
             }
-
-            await _validator.ValidateAndThrowAsync(request, cancellationToken);
 
             var device = request.ToDevice();
 
