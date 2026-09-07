@@ -2,11 +2,11 @@ using FluentValidation;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Domain.Devices;
 
-namespace PresetShare.Api.Application.Devices.Validation.UpdateRequestValidation
+namespace PresetShare.Api.Application.Devices.Validation.SaveRequestValidation
 {
-    public sealed class DeviceUpdateRequestValidator : AbstractValidator<DeviceUpdateRequest>
+    public sealed class DeviceSaveRequestValidator : AbstractValidator<DeviceSaveRequest>
     {
-        public DeviceUpdateRequestValidator()
+        public DeviceSaveRequestValidator()
         {
             RuleFor(request => request.Brand)
                 .NotEmpty()
@@ -50,13 +50,13 @@ namespace PresetShare.Api.Application.Devices.Validation.UpdateRequestValidation
                 .Where(parameter => parameter is not null)
                 .SetInheritanceValidator(v =>
                 {
-                    v.Add(new NumberParameterUpdateRequestValidator());
-                    v.Add(new BoolParameterUpdateRequestValidator());
-                    v.Add(new EnumParameterUpdateRequestValidator());
+                    v.Add(new NumberParameterSaveRequestValidator());
+                    v.Add(new BoolParameterSaveRequestValidator());
+                    v.Add(new EnumParameterSaveRequestValidator());
                 });
         }
 
-        private static bool ContainsDistinctKeys(IReadOnlyCollection<DeviceParameterUpdateRequest> parameters)
+        private static bool ContainsDistinctKeys(IReadOnlyCollection<DeviceParameterSaveRequest> parameters)
         {
             if (parameters is null) return true;
 

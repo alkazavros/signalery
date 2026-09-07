@@ -13,7 +13,7 @@ using PresetShare.Api.Application.Auth.Services;
 using PresetShare.Api.Application.Auth.Validation;
 using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Devices.Services;
-using PresetShare.Api.Application.Devices.Validation.CreateRequestValidation;
+using PresetShare.Api.Application.Devices.Validation.SaveRequestValidation;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Application.Presets.Services;
 using PresetShare.Api.Application.Presets.Validation;
@@ -147,7 +147,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 
 builder.Services.AddScoped<IPresetConsistencyValidator, PresetConsistencyValidator>();
 
-builder.Services.AddValidatorsFromAssemblyContaining<DeviceCreateRequestValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<DeviceSaveRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<PresetSaveRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<RegisterRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
