@@ -32,8 +32,6 @@ namespace PresetShare.Api.Controllers
         {
             var device = await _service.GetDeviceByIdAsync(id, cancellationToken);
 
-            if (device is null) return NotFound();
-
             return Ok(device);
         }
 
@@ -58,8 +56,6 @@ namespace PresetShare.Api.Controllers
         {
             var deviceResponse = await _service.UpdateDeviceAsync(id, device, cancellationToken);
 
-            if (deviceResponse is null) return NotFound();
-
             return Ok(deviceResponse);
         }
 
@@ -67,9 +63,7 @@ namespace PresetShare.Api.Controllers
         [Authorize(Policy = "AdminOnly")]
         public async Task<ActionResult> DeleteDevice(string id, CancellationToken cancellationToken)
         {
-            var isDeleted = await _service.DeleteDeviceAsync(id, cancellationToken);
-
-            if (!isDeleted) return NotFound();
+            await _service.DeleteDeviceAsync(id, cancellationToken);
 
             return NoContent();
         }

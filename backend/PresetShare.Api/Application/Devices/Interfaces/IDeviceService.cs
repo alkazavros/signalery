@@ -6,12 +6,12 @@ namespace PresetShare.Api.Application.Devices.Interfaces
     {
         Task<IReadOnlyCollection<DeviceResponse>> GetAllDevicesAsync(CancellationToken cancellationToken = default);
 
-        Task<DeviceResponse?> GetDeviceByIdAsync(string id, CancellationToken cancellationToken = default);
+        Task<DeviceResponse> GetDeviceByIdAsync(string id, CancellationToken cancellationToken = default);
 
         Task<DeviceResponse> CreateDeviceAsync(DeviceCreateRequest deviceCreateRequest, CancellationToken cancellationToken = default);
 
-        Task<DeviceResponse?> UpdateDeviceAsync(string id, DeviceUpdateRequest deviceUpdateRequest, CancellationToken cancellationToken = default);
+        Task<DeviceResponse> UpdateDeviceAsync(string id, DeviceUpdateRequest deviceUpdateRequest, CancellationToken cancellationToken = default);
 
-        Task<bool> DeleteDeviceAsync(string id, CancellationToken cancellationToken = default);
+        Task DeleteDeviceAsync(string id, CancellationToken cancellationToken = default);
     }
 }
