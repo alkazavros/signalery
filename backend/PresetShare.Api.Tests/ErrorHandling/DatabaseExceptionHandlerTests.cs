@@ -12,7 +12,6 @@ namespace PresetShare.Api.Tests.ErrorHandling
         [Fact]
         public async Task TryHandleAsync_WhenMongoException_ShouldReturnTrueAndSetServiceUnavailable()
         {
-            // Arrange
             var environmentMock = new Mock<IHostEnvironment>();
             environmentMock
                 .Setup(environment => environment.EnvironmentName)
@@ -27,13 +26,11 @@ namespace PresetShare.Api.Tests.ErrorHandling
 
             var exception = new MongoException("Mongo connection failed.");
 
-            // Act
             var handled = await handler.TryHandleAsync(
                 httpContext,
                 exception,
                 CancellationToken.None);
 
-            // Assert
             Assert.True(handled);
             Assert.Equal(StatusCodes.Status503ServiceUnavailable, httpContext.Response.StatusCode);
         }
@@ -41,7 +38,6 @@ namespace PresetShare.Api.Tests.ErrorHandling
         [Fact]
         public async Task TryHandleAsync_WhenExceptionIsNotMongoException_ShouldReturnFalse()
         {
-            // Arrange
             var environmentMock = new Mock<IHostEnvironment>();
             environmentMock
                 .Setup(environment => environment.EnvironmentName)
@@ -54,13 +50,11 @@ namespace PresetShare.Api.Tests.ErrorHandling
             var httpContext = new DefaultHttpContext();
             httpContext.Response.Body = new MemoryStream();
 
-            // Act
             var handled = await handler.TryHandleAsync(
                 httpContext,
                 new InvalidOperationException("Test exception"),
                 CancellationToken.None);
 
-            // Assert
             Assert.False(handled);
         }
     }

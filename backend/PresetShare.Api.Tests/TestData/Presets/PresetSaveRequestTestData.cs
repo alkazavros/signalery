@@ -2,17 +2,16 @@ using PresetShare.Api.Application.Presets.DTO;
 
 namespace PresetShare.Api.Tests.TestData.Presets
 {
-    public sealed class PresetCreateRequestTestData
+    public sealed class PresetSaveRequestTestData
     {
         public const string ExistingDeviceId = "669f1b4c8f9a2a0012345678";
         public const string SecondExistingDeviceId = "669f1b4c8f9a2a0012345679";
         public const string NonExistingDeviceId = "669f1b4c8f9a2a0012345680";
         public const string InvalidDeviceId = "invalid-device-id";
 
-        public static PresetSaveRequest CreateValidRequest()
+        public static PresetSaveRequest CreateValidPresetSaveRequest()
         {
             return new PresetSaveRequest(
-                UserId: "test-user-id",
                 Name: "Ambient Delay Preset",
                 Description: "Simple ambient preset with delay and modulation.",
                 IsPublished: true,
@@ -26,7 +25,6 @@ namespace PresetShare.Api.Tests.TestData.Presets
         public static PresetSaveRequest CreateValidRequestWithoutTags()
         {
             return new PresetSaveRequest(
-                UserId: "test-user-id",
                 Name: "Ambient Delay Preset",
                 Description: "Preset without tags.",
                 IsPublished: false,
@@ -39,7 +37,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateValidRequestWithEmptyTags()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Tags = []
             };
@@ -48,7 +46,6 @@ namespace PresetShare.Api.Tests.TestData.Presets
         public static PresetSaveRequest CreateRequestWithTwoDevices()
         {
             return new PresetSaveRequest(
-                UserId: "test-user-id",
                 Name: "Two Device Preset",
                 Description: "Preset with two configured devices.",
                 IsPublished: true,
@@ -62,7 +59,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateRequestWithNonExistingDevice()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Devices =
                 [
@@ -73,7 +70,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateRequestWithInvalidDeviceId()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Devices =
                 [
@@ -84,7 +81,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateRequestWithDuplicatePositions()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Devices =
                 [
@@ -96,7 +93,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateRequestWithPositionGap()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Devices =
                 [
@@ -108,7 +105,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateRequestWithDuplicateValueKeys()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Devices =
                 [
@@ -131,7 +128,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateRequestWithUnknownParameterKey()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Devices =
                 [
@@ -150,7 +147,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateRequestWithInvalidNumberRange()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Devices =
                 [
@@ -169,7 +166,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateRequestWithInvalidEnumValue()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Devices =
                 [
@@ -188,7 +185,7 @@ namespace PresetShare.Api.Tests.TestData.Presets
 
         public static PresetSaveRequest CreateRequestWithWrongParameterValueType()
         {
-            return CreateValidRequest() with
+            return CreateValidPresetSaveRequest() with
             {
                 Devices =
                 [
@@ -259,9 +256,8 @@ namespace PresetShare.Api.Tests.TestData.Presets
                 ]);
         }
 
-        public static PresetSaveRequest CreateEmptyRequest() => new
+        public static PresetSaveRequest CreateEmptyPresetSaveRequest() => new
         (
-            UserId: "user-1",
             Name: "Preset",
             Description: null,
             IsPublished: true,

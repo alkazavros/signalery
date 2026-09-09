@@ -4,41 +4,39 @@ using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Application.Presets.Validation;
 using PresetShare.Api.Domain.Devices;
-using static PresetShare.Api.Tests.TestData.Presets.PresetCreateRequestTestData;
+using static PresetShare.Api.Tests.TestData.Presets.PresetSaveRequestTestData;
 
 namespace PresetShare.Api.Tests.Application.Presets.Validation
 {
     public class PresetConsistencyValidatorTests
     {
-        private readonly Mock<IDeviceRepository> _repositoryMock = new();
-        private readonly PresetConsistencyValidator _sut;
+        private readonly Mock<IDeviceRepository> _deviceRepository;
+        private readonly PresetConsistencyValidator _consistencyValidator;
 
         public PresetConsistencyValidatorTests()
         {
-            _sut = new PresetConsistencyValidator(_repositoryMock.Object);
+            _deviceRepository = new Mock<IDeviceRepository>();
+            _consistencyValidator = new PresetConsistencyValidator(_deviceRepository.Object);
         }
 
         [Fact]
         public async Task ValidateAsync_WhenDeviceDoesNotExistInCatalog_ShouldThrowValidationException()
         {
-            // Arrange
             var request = CreateRequestWithNonExistingDevice();
 
-            _repositoryMock
+            _deviceRepository
                 .Setup(r => r.GetByIdsAsync(It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(Array.Empty<Device>());
 
-            // Act & Assert
-            var exception = await Assert.ThrowsAsync<ValidationException>(() => _sut.ValidateAsync(request));
+            var exception = await Assert.ThrowsAsync<ValidationException>(() => _consistencyValidator.ValidateAsync(request));
             Assert.Contains(exception.Errors, e => e.PropertyName == "Devices[0].DeviceId");
         }
 
         [Fact]
         public async Task ValidateAsync_WhenNumberValueIsOutOfRange_ShouldThrowValidationException()
         {
-            // Arrange
             var deviceId = ExistingDeviceId;
-            var request = CreateValidRequest() with
+            var request = CreateValidPresetSaveRequest() with
             {
                 Devices = [
                     CreateValidPresetDeviceRequest(deviceId) with
@@ -62,21 +60,19 @@ namespace PresetShare.Api.Tests.Application.Presets.Validation
                 }
             };
 
-            _repositoryMock
+            _deviceRepository
                 .Setup(r => r.GetByIdsAsync(It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync([catalogDevice]);
 
-            // Act & Assert
-            var exception = await Assert.ThrowsAsync<ValidationException>(() => _sut.ValidateAsync(request));
+            var exception = await Assert.ThrowsAsync<ValidationException>(() => _consistencyValidator.ValidateAsync(request));
             Assert.Contains(exception.Errors, e => e.PropertyName == "Devices[0].Values[0].Value");
         }
 
         [Fact]
         public async Task ValidateAsync_WhenRequestIsConsistentWithCatalog_ShouldNotThrowException()
         {
-            // Arrange
             var deviceId = "669f1b4c8f9a2a0012345678";
-            var request = CreateValidRequest() with
+            var request = CreateValidPresetSaveRequest() with
             {
                 Devices = [
                     CreateValidPresetDeviceRequest(deviceId) with
@@ -100,11 +96,11 @@ namespace PresetShare.Api.Tests.Application.Presets.Validation
                 }
             };
 
-            _repositoryMock
+            _deviceRepository
                 .Setup(r => r.GetByIdsAsync(It.IsAny<IReadOnlyCollection<string>>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync([catalogDevice]);
 
-            await _sut.ValidateAsync(request);
+            await _consistencyValidator.ValidateAsync(request);
         }
     }
 }
