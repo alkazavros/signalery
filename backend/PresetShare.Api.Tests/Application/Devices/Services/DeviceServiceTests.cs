@@ -1,6 +1,7 @@
 using FluentValidation;
 using MongoDB.Driver;
 using Moq;
+using PresetShare.Api.Application.Common.Exceptions;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Devices.Services;
@@ -13,10 +14,12 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
 {
     public class DeviceServiceTests
     {
+        private const string ExistingDeviceId = "669f1b4c8f9a2a0012345678";
+        private const string NonExistingDeviceId = "669f1b4c8f9a2a0012345680";
+
         private readonly Mock<IDeviceRepository> _repository;
         private readonly Mock<IPresetRepository> _presetRepository;
         private readonly Mock<IValidator<DeviceSaveRequest>> _validator;
-        private readonly Mock<IValidator<DeviceUpdateRequest>> _updateValidator;
         private readonly DeviceService _deviceService;
 
         private readonly ITestOutputHelper _outputHelper;
@@ -26,13 +29,11 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
             _repository = new Mock<IDeviceRepository>();
             _presetRepository = new Mock<IPresetRepository>();
             _validator = new Mock<IValidator<DeviceSaveRequest>>();
-            _updateValidator = new Mock<IValidator<DeviceUpdateRequest>>();
 
             _deviceService = new DeviceService(
                 _repository.Object,
                 _presetRepository.Object,
-                _validator.Object,
-                _updateValidator.Object);
+                _validator.Object);
 
             _outputHelper = outputHelper;
         }
@@ -107,7 +108,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
         {
             var cancellationToken = CancellationToken.None;
             var testId = DeviceTestData.DeviceTestId;
-            var deviceRequest = DeviceRequestTestData.CreateValidDeviceCreateRequest();
+            var deviceRequest = DeviceSaveRequestTestData.CreateValidDeviceSaveRequest();
 
             _validator
                 .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceSaveRequest>>(), cancellationToken))
@@ -132,7 +133,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
         public async Task CreateDeviceAsync_WhenValidationFails_ThrowsAndDoesNotAddDevice()
         {
             var cancellationToken = CancellationToken.None;
-            var request = DeviceRequestTestData.CreateDeviceRequestEmptyParameters() with
+            var request = DeviceSaveRequestTestData.CreateDeviceSaveRequestEmptyParameters() with
             {
                 Brand = "   "
             };
@@ -141,7 +142,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
                 .Setup(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceSaveRequest>>(), cancellationToken))
                 .ThrowsAsync(new ValidationException("Validation Exception"));
 
-            var exception = await Assert.ThrowsAsync<ValidationException>(async () => await _deviceService.CreateDeviceAsync(request, cancellationToken));
+            var exception = await Assert.ThrowsAsync<ValidationException>(() => _deviceService.CreateDeviceAsync(request, cancellationToken));
 
             foreach (var invocation in _validator.Invocations)
             {
@@ -151,6 +152,183 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
             Assert.Equal("Validation Exception", exception.Message);
             _validator.Verify(v => v.ValidateAsync(It.IsAny<ValidationContext<DeviceSaveRequest>>(), cancellationToken), Times.Once);
             _repository.Verify(r => r.AddAsync(It.IsAny<Device>(), cancellationToken), Times.Never);
+        }
+
+        //UpdateDevice
+        [Fact]
+        public async Task UpdateDeviceAsync_WhenDeviceIsUsedByPreset_ShouldThrowConflictException()
+        {
+            var request = DeviceSaveRequestTestData.CreateValidDeviceSaveRequest();
+
+            _presetRepository
+                .Setup(repository => repository.ExistsByDeviceIdAsync(
+                    ExistingDeviceId,
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(true);
+
+            var exception = await Assert.ThrowsAsync<ConflictException>(() =>
+                _deviceService.UpdateDeviceAsync(
+                    ExistingDeviceId,
+                    request,
+                    CancellationToken.None));
+
+            Assert.Equal(
+                "Device cannot be updated because it is used by one or more presets.",
+                exception.Message);
+
+            _repository.Verify(
+                repository => repository.UpdateAsync(
+                    It.IsAny<Device>(),
+                    It.IsAny<CancellationToken>()),
+                Times.Never);
+        }
+
+        [Fact]
+        public async Task UpdateDeviceAsync_WhenDeviceIsNotUsedAndRepositoryUpdates_ShouldReturnDeviceResponse()
+        {
+            var request = DeviceSaveRequestTestData.CreateValidDeviceSaveRequest();
+
+            _presetRepository
+                .Setup(repository => repository.ExistsByDeviceIdAsync(
+                    ExistingDeviceId,
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(false);
+
+            _repository
+                .Setup(repository => repository.UpdateAsync(
+                    It.Is<Device>(device => device.Id == ExistingDeviceId),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(true);
+
+            var response = await _deviceService.UpdateDeviceAsync(
+                ExistingDeviceId,
+                request,
+                CancellationToken.None);
+
+            Assert.NotNull(response);
+            Assert.Equal(ExistingDeviceId, response.Id);
+
+            _repository.Verify(
+                repository => repository.UpdateAsync(
+                    It.Is<Device>(device => device.Id == ExistingDeviceId),
+                    It.IsAny<CancellationToken>()),
+                Times.Once);
+        }
+
+        [Fact]
+        public async Task UpdateDeviceAsync_WhenRepositoryDoesNotUpdate_ShouldThrowNotFoundException()
+        {
+            var request = DeviceSaveRequestTestData.CreateValidDeviceSaveRequest();
+
+            _presetRepository
+                .Setup(repository => repository.ExistsByDeviceIdAsync(
+                    NonExistingDeviceId,
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(false);
+
+            _repository
+                .Setup(repository => repository.UpdateAsync(
+                    It.Is<Device>(device => device.Id == NonExistingDeviceId),
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(false);
+
+            var exception = await Assert.ThrowsAsync<NotFoundException>(() =>
+                _deviceService.UpdateDeviceAsync(
+                    NonExistingDeviceId,
+                    request,
+                    CancellationToken.None));
+
+            Assert.Equal(
+                "Requested Device could not be found.",
+                exception.Message);
+
+            _repository.Verify(
+                repository => repository.UpdateAsync(
+                    It.IsAny<Device>(),
+                    It.IsAny<CancellationToken>()),
+                Times.Once);
+        }
+
+        //Deletedevice
+        [Fact]
+        public async Task DeleteDeviceAsync_WhenDeviceIsUsedByPreset_ShouldThrowConflictException()
+        {
+            _presetRepository
+                .Setup(repository => repository.ExistsByDeviceIdAsync(
+                    ExistingDeviceId,
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(true);
+
+            var exception = await Assert.ThrowsAsync<ConflictException>(() =>
+                _deviceService.DeleteDeviceAsync(
+                    ExistingDeviceId,
+                    CancellationToken.None));
+
+            Assert.Equal(
+                "Device cannot be deleted because it is used by one or more presets.",
+                exception.Message);
+
+            _repository.Verify(
+                repository => repository.DeleteAsync(
+                    It.IsAny<string>(),
+                    It.IsAny<CancellationToken>()),
+                Times.Never);
+        }
+
+        [Fact]
+        public async Task DeleteDeviceAsync_WhenDeviceIsNotUsed_RepositoryShouldDelete()
+        {
+            _presetRepository
+                .Setup(repository => repository.ExistsByDeviceIdAsync(
+                    ExistingDeviceId,
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(false);
+
+            _repository
+                .Setup(repository => repository.DeleteAsync(
+                    ExistingDeviceId,
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(true);
+
+            await _deviceService.DeleteDeviceAsync(
+                ExistingDeviceId,
+                CancellationToken.None);
+
+            _repository.Verify(
+                repository => repository.DeleteAsync(
+                    ExistingDeviceId,
+                    It.IsAny<CancellationToken>()),
+                Times.Once);
+        }
+
+        [Fact]
+        public async Task DeleteDeviceAsync_WhenDeviceIsNotUsedAndRepositoryDoesNotDelete_ShouldThrowNotFoundException()
+        {
+            _presetRepository
+                .Setup(repository => repository.ExistsByDeviceIdAsync(
+                    NonExistingDeviceId,
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(false);
+
+            _repository
+                .Setup(repository => repository.DeleteAsync(
+                    NonExistingDeviceId,
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(false);
+
+            var exception = await Assert.ThrowsAsync<NotFoundException>(() =>
+                _deviceService.DeleteDeviceAsync(
+                    NonExistingDeviceId,
+                    CancellationToken.None));
+
+            Assert.Equal(
+                "Requested Device could not be found.",
+                exception.Message);
+
+            _repository.Verify(repository => repository.DeleteAsync(
+                NonExistingDeviceId,
+                It.IsAny<CancellationToken>()),
+                Times.Once);
         }
     }
 }
