@@ -2,9 +2,9 @@ using PresetShare.Api.Application.Devices.DTO;
 
 namespace PresetShare.Api.Tests.TestData.Devices
 {
-    public sealed class DeviceRequestTestData
+    public sealed class DeviceSaveRequestTestData
     {
-        public static DeviceSaveRequest CreateValidDeviceCreateRequest()
+        public static DeviceSaveRequest CreateValidDeviceSaveRequest()
         {
             return new DeviceSaveRequest(
             Brand: "Boss",
@@ -56,7 +56,7 @@ namespace PresetShare.Api.Tests.TestData.Devices
             ]);
         }
 
-        public static DeviceSaveRequest CreateDeviceRequestEmptyParameters(
+        public static DeviceSaveRequest CreateDeviceSaveRequestEmptyParameters(
             string brand = "test-brand",
             string model = "test-model",
             string description = "test-description",
