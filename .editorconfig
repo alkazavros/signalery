@@ -11,11 +11,25 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 4
 
+# Spacing
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_before_semicolons_in_for_statement = false
+csharp_space_after_semicolons_in_for_statement = true
+csharp_space_after_comma = true
+csharp_space_before_comma = false
+csharp_space_around_binary_operators = before_and_after
+csharp_space_between_parentheses = false
+csharp_space_between_method_call_parameter_list_parentheses = false
+csharp_space_between_method_declaration_parameter_list_parentheses = false
+csharp_space_after_cast = false
+csharp_space_before_colon_in_case_label = false
+csharp_space_after_colon_in_case_label = true
+
 # Braces
-csharp_prefer_braces = true:suggestion
+csharp_prefer_braces = true:warning
 dotnet_diagnostic.IDE0011.severity = suggestion
 
-# New lines / переносы строк
+# New lines
 csharp_new_line_before_open_brace = all
 csharp_new_line_before_else = true
 csharp_new_line_before_catch = true
@@ -57,3 +71,7 @@ dotnet_style_require_accessibility_modifiers = for_non_interface_members:suggest
 # Pattern matching
 csharp_style_pattern_matching_over_is_with_cast_check = true:suggestion
 csharp_style_pattern_matching_over_as_with_null_check = true:suggestion
+
+# Exclude auto-generated code
+[**/Migrations/**]
+generated_code = true
