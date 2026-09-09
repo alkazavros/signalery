@@ -5,11 +5,11 @@ using PresetShare.Api.Tests.TestData.Devices;
 
 namespace PresetShare.Api.Tests.Application.Devices.Validation
 {
-    public class CreateDeviceRequestValidatorTests
+    public class DeviceSaveRequestValidatorTests
     {
         private readonly DeviceSaveRequestValidator _validator;
 
-        public CreateDeviceRequestValidatorTests()
+        public DeviceSaveRequestValidatorTests()
         {
             _validator = new DeviceSaveRequestValidator();
         }
@@ -17,7 +17,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
         [Fact]
         public void Validate_WhenDeviceTypeIsInvalid_ShouldHaveValidationError()
         {
-            var deviceInvalidType = DeviceRequestTestData.CreateDeviceRequestEmptyParameters(type: "UnknowType");
+            var deviceInvalidType = DeviceSaveRequestTestData.CreateDeviceSaveRequestEmptyParameters(type: "UnknowType");
 
             var validatonResult = _validator.TestValidate(deviceInvalidType);
 
@@ -27,7 +27,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
         [Fact]
         public void Validate_WhenParameterKeysAreDuplicated_ShouldHaveValidationError()
         {
-            var deviceDuplicatedKeys = DeviceRequestTestData.CreateDeviceRequestEmptyParameters() with
+            var deviceDuplicatedKeys = DeviceSaveRequestTestData.CreateDeviceSaveRequestEmptyParameters() with
             {
                 Parameters = [
                     new NumberParameterSaveRequest(
@@ -62,13 +62,10 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
         [Fact]
         public void Validate_IfValidDevice_NoValidationErrors()
         {
-            // Arrange
-            var validDevice = DeviceRequestTestData.CreateValidDeviceCreateRequest();
+            var validDevice = DeviceSaveRequestTestData.CreateValidDeviceSaveRequest();
 
-            // Act
             var testValidateResult = _validator.TestValidate(validDevice);
 
-            // Assert
             testValidateResult.ShouldNotHaveAnyValidationErrors();
 
         }
@@ -80,16 +77,13 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
         [InlineData(null)]
         public void Validate_IfBrandEmpty_BrandValidationError(string brand)
         {
-            // Arrange
-            var deviceWithInvalidBrand = DeviceRequestTestData.CreateValidDeviceCreateRequest() with
+            var deviceWithInvalidBrand = DeviceSaveRequestTestData.CreateValidDeviceSaveRequest() with
             {
                 Brand = brand
             };
 
-            // Act
             var validationResult = _validator.TestValidate(deviceWithInvalidBrand);
 
-            // Assert
             validationResult.ShouldHaveValidationErrorFor(device => device.Brand);
 
         }
@@ -97,7 +91,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
         [Fact]
         public void Validate_IfParametersContainsNullElement_ParametersValidationError()
         {
-            var deviceWithInvalidParameters = DeviceRequestTestData.CreateDeviceRequestEmptyParameters() with
+            var deviceWithInvalidParameters = DeviceSaveRequestTestData.CreateDeviceSaveRequestEmptyParameters() with
             {
                 Parameters =
                 [
@@ -132,7 +126,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
         [Fact]
         public void Validate_IfParametersContainsNullElement_ParametersValidationErrorContainsCorrectPath()
         {
-            var deviceWithInvalidParameters = DeviceRequestTestData.CreateDeviceRequestEmptyParameters() with
+            var deviceWithInvalidParameters = DeviceSaveRequestTestData.CreateDeviceSaveRequestEmptyParameters() with
             {
                 Parameters =
                 [
@@ -167,7 +161,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
         [Fact]
         public void Validate_IfParametersContainsInvalidNumberParameterUnit_ParametersValidationErrorContainsCorrectPath()
         {
-            var deviceWithInvalidParameters = DeviceRequestTestData.CreateDeviceRequestEmptyParameters() with
+            var deviceWithInvalidParameters = DeviceSaveRequestTestData.CreateDeviceSaveRequestEmptyParameters() with
             {
                 Parameters =
                 [
@@ -205,7 +199,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Validation
         [InlineData(null)]
         public void Validate_IfFormFactorIsInvalid_FormFactorEnumValidationError(string invalidFormFactor)
         {
-            var deviceWithInvalidFormFactor = DeviceRequestTestData.CreateDeviceRequestEmptyParameters(formFactor: invalidFormFactor);
+            var deviceWithInvalidFormFactor = DeviceSaveRequestTestData.CreateDeviceSaveRequestEmptyParameters(formFactor: invalidFormFactor);
 
             var testResult = _validator.TestValidate(deviceWithInvalidFormFactor);
 
