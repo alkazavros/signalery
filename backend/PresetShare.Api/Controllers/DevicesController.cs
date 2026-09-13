@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PresetShare.Api.Application.Common.Models;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Application.Devices.Interfaces;
 
@@ -19,9 +20,11 @@ namespace PresetShare.Api.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<ActionResult<IReadOnlyCollection<DeviceResponse>>> GetAllDevices(CancellationToken cancellationToken = default)
+        public async Task<ActionResult<PagedResponse<DeviceResponse>>> GetDevices(
+            [FromQuery] DeviceQueryParameters queryParameters,
+            CancellationToken cancellationToken = default)
         {
-            var devices = await _service.GetAllDevicesAsync(cancellationToken);
+            var devices = await _service.GetDevicesByQueryParametersAsync(queryParameters, cancellationToken);
 
             return Ok(devices);
         }
