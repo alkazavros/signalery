@@ -115,6 +115,8 @@ builder.Services.AddScoped<MongoDeviceSeeder>();
 
 builder.Services.AddScoped<MongoPresetSeeder>();
 
+builder.Services.AddScoped<MongoIndexInitializer>();
+
 builder.Services.AddOptions<AuthDbOptions>()
     .BindConfiguration(AuthDbOptions.SectionName)
     .ValidateDataAnnotations()
@@ -212,6 +214,7 @@ if (app.Environment.IsDevelopment())
     var deviceSeeder = scope.ServiceProvider.GetRequiredService<MongoDeviceSeeder>();
     var presetSeeder = scope.ServiceProvider.GetRequiredService<MongoPresetSeeder>();
     var userSeeder = scope.ServiceProvider.GetRequiredService<AuthDbUserSeeder>();
+    var indexInitializer = scope.ServiceProvider.GetRequiredService<MongoIndexInitializer>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
 
     try
@@ -219,6 +222,7 @@ if (app.Environment.IsDevelopment())
         await deviceSeeder.SeedAsync();
         await presetSeeder.SeedAsync();
         await userSeeder.SeedAsync();
+        await indexInitializer.InitializeAsync();
     }
 
     catch (Exception ex)
