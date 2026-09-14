@@ -28,13 +28,6 @@ namespace PresetShare.Api.Application.Devices.Services
             _parametersValidator = parametersValidator;
         }
 
-        public async Task<IReadOnlyCollection<DeviceResponse>> GetAllDevicesAsync(CancellationToken cancellationToken = default)
-        {
-            var devices = await _deviceRepository.GetAllAsync(cancellationToken);
-
-            return devices.Select(device => device.ToDeviceResponseDto()).ToList();
-        }
-
         public async Task<PagedResponse<DeviceResponse>> GetDevicesByQueryParametersAsync(
             DeviceQueryParameters queryParameters,
             CancellationToken cancellationToken = default)

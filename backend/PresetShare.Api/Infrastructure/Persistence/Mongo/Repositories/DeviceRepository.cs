@@ -20,11 +20,6 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
             await _devices.InsertOneAsync(device, null, cancellationToken);
         }
 
-        public async Task<IReadOnlyCollection<Device>> GetAllAsync(CancellationToken cancellationToken = default)
-            => await _devices
-                .Find(FilterDefinition<Device>.Empty)
-                .ToListAsync(cancellationToken);
-
         public async Task<(IReadOnlyCollection<Device> Items, long TotalCount)> GetPagedAsync(
             DeviceFilterCriteria criteria,
             CancellationToken cancellationToken = default)

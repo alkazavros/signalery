@@ -5,8 +5,6 @@ namespace PresetShare.Api.Application.Devices.Interfaces
 {
     public interface IDeviceService
     {
-        Task<IReadOnlyCollection<DeviceResponse>> GetAllDevicesAsync(CancellationToken cancellationToken = default);
-
         Task<PagedResponse<DeviceResponse>> GetDevicesByQueryParametersAsync(
             DeviceQueryParameters queryParameters,
             CancellationToken cancellationToken = default);
