@@ -13,6 +13,7 @@ using PresetShare.Api.Application.Auth.Services;
 using PresetShare.Api.Application.Auth.Validation;
 using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Devices.Services;
+using PresetShare.Api.Application.Devices.Validation.QueryParametersValidation;
 using PresetShare.Api.Application.Devices.Validation.SaveRequestValidation;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Application.Presets.Services;
@@ -114,6 +115,8 @@ builder.Services.AddScoped<MongoDeviceSeeder>();
 
 builder.Services.AddScoped<MongoPresetSeeder>();
 
+builder.Services.AddScoped<MongoIndexInitializer>();
+
 builder.Services.AddOptions<AuthDbOptions>()
     .BindConfiguration(AuthDbOptions.SectionName)
     .ValidateDataAnnotations()
@@ -148,6 +151,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IPresetConsistencyValidator, PresetConsistencyValidator>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<DeviceSaveRequestValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<DeviceQueryParametersValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<PresetSaveRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<RegisterRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
@@ -210,6 +214,7 @@ if (app.Environment.IsDevelopment())
     var deviceSeeder = scope.ServiceProvider.GetRequiredService<MongoDeviceSeeder>();
     var presetSeeder = scope.ServiceProvider.GetRequiredService<MongoPresetSeeder>();
     var userSeeder = scope.ServiceProvider.GetRequiredService<AuthDbUserSeeder>();
+    var indexInitializer = scope.ServiceProvider.GetRequiredService<MongoIndexInitializer>();
     var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
 
     try
@@ -217,6 +222,7 @@ if (app.Environment.IsDevelopment())
         await deviceSeeder.SeedAsync();
         await presetSeeder.SeedAsync();
         await userSeeder.SeedAsync();
+        await indexInitializer.InitializeAsync();
     }
 
     catch (Exception ex)

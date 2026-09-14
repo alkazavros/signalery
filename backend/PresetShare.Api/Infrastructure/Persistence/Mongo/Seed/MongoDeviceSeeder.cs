@@ -1,4 +1,4 @@
-using PresetShare.Api.Application.Devices.Interfaces;
+using MongoDB.Driver;
 using PresetShare.Api.Domain.Devices;
 
 namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Seed
@@ -7,19 +7,22 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Seed
     {
         public const string SeedingDeviceId = "669f1b4c8f9a2a0012345678";
 
-        private readonly IDeviceRepository _deviceRepository;
-        public MongoDeviceSeeder(IDeviceRepository deviceRepository)
+        private readonly IMongoCollection<Device> _devices;
+        public MongoDeviceSeeder(MongoDbContext context)
         {
-            _deviceRepository = deviceRepository;
+            _devices = context.Devices;
         }
 
         public async Task SeedAsync(CancellationToken cancellationToken = default)
         {
-            var existingDevices = await _deviceRepository.GetAllAsync(cancellationToken);
-            if (existingDevices.Count != 0) return;
+            var existingCount = await _devices.CountDocumentsAsync(
+                FilterDefinition<Device>.Empty,
+                cancellationToken: cancellationToken);
+
+            if (existingCount > 0) return;
 
             var device = CreateSeedingDevice();
-            await _deviceRepository.AddAsync(device, cancellationToken);
+            await _devices.InsertOneAsync(device, cancellationToken: cancellationToken);
         }
 
         private static Device CreateSeedingDevice()
