@@ -1,3 +1,5 @@
+using PresetShare.Api.Application.Devices.DTO;
+using PresetShare.Api.Application.Devices.Models;
 using PresetShare.Api.Domain.Devices;
 
 namespace PresetShare.Api.Tests.TestData.Devices
@@ -5,6 +7,49 @@ namespace PresetShare.Api.Tests.TestData.Devices
     public sealed class DeviceTestData
     {
         public const string DeviceTestId = "669f1b4c8f9a2a0012345678";
+
+        public static DeviceQueryParameters CreateQueryParameters(
+                string? search = null,
+                string? brand = null,
+                string? model = null,
+                string? type = null,
+                string? formFactor = null,
+                string? sortBy = "model",
+                bool sortDescending = false,
+                int pageNumber = 1,
+                int pageSize = 20) => new(
+                    Search: search,
+                    Brand: brand,
+                    Model: model,
+                    Type: type,
+                    FormFactor: formFactor,
+                    SortBy: sortBy,
+                    SortDescending: sortDescending,
+                    PageNumber: pageNumber,
+                    PageSize: pageSize
+                );
+
+        public static DeviceFilterCriteria CreateFilterCriteria(
+            string? search = null,
+            string? brand = null,
+            string? model = null,
+            DeviceType? type = null,
+            DeviceFormFactor? formFactor = null,
+            string? sortBy = "model",
+            bool sortDescending = false,
+            int skip = 0,
+            int take = 20) => new(
+                Search: search,
+                Brand: brand,
+                Model: model,
+                Type: type,
+                FormFactor: formFactor,
+                SortBy: sortBy,
+                SortDescending: sortDescending,
+                Skip: skip,
+                Take: take
+            );
+
         public static Device CreateValidDevice()
         {
             return new Device

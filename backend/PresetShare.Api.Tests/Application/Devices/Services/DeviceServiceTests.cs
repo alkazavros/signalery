@@ -4,6 +4,7 @@ using Moq;
 using PresetShare.Api.Application.Common.Exceptions;
 using PresetShare.Api.Application.Devices.DTO;
 using PresetShare.Api.Application.Devices.Interfaces;
+using PresetShare.Api.Application.Devices.Models;
 using PresetShare.Api.Application.Devices.Services;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Domain.Devices;
@@ -20,6 +21,7 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
         private readonly Mock<IDeviceRepository> _repository;
         private readonly Mock<IPresetRepository> _presetRepository;
         private readonly Mock<IValidator<DeviceSaveRequest>> _validator;
+        private readonly Mock<IValidator<DeviceQueryParameters>> _queryParametersValidator;
         private readonly DeviceService _deviceService;
 
         private readonly ITestOutputHelper _outputHelper;
@@ -29,52 +31,99 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
             _repository = new Mock<IDeviceRepository>();
             _presetRepository = new Mock<IPresetRepository>();
             _validator = new Mock<IValidator<DeviceSaveRequest>>();
+            _queryParametersValidator = new Mock<IValidator<DeviceQueryParameters>>();
+
 
             _deviceService = new DeviceService(
                 _repository.Object,
                 _presetRepository.Object,
-                _validator.Object);
+                _validator.Object,
+                _queryParametersValidator.Object);
 
             _outputHelper = outputHelper;
         }
 
         [Fact]
-        public async Task GetAllDevicesAsync_WhenRepositoryThrows_PropagatesException()
+        public async Task GetDevicesByQueryParametersAsync_WhenRepositoryThrows_PropagatesException()
         {
             var cancellationToken = CancellationToken.None;
+            var deviceQueryParameters = DeviceTestData.CreateQueryParameters();
+            var deviceFilterCriteria = DeviceTestData.CreateFilterCriteria();
 
             _repository
-                .Setup(r => r.GetAllAsync(cancellationToken))
+                .Setup(r => r.GetPagedAsync(It.IsAny<DeviceFilterCriteria>(), cancellationToken))
                 .ThrowsAsync(new MongoException("Mongo exception"));
 
-            await Assert.ThrowsAsync<MongoException>(async () => await _deviceService.GetAllDevicesAsync(cancellationToken));
+            await Assert.ThrowsAsync<MongoException>
+                (() => _deviceService.GetDevicesByQueryParametersAsync(deviceQueryParameters, cancellationToken));
 
             _repository
-                .Verify(r => r.GetAllAsync(cancellationToken), Times.Once);
+                .Verify(r => r.GetPagedAsync(It.IsAny<DeviceFilterCriteria>(), cancellationToken), Times.Once);
         }
 
         [Fact]
-        public async Task GetAllDevicesAsync_WhenRepositoryIsEmpty_ReturnsEmptyCollection()
+        public async Task GetDevicesByQueryParametersAsync_WhenRepositoryIsEmpty_ReturnsEmptyCollection()
         {
             var cancellationToken = CancellationToken.None;
             var emptyDeviceList = new List<Device>();
 
-            _repository
-                .Setup(r => r.GetAllAsync(cancellationToken))
-                .ReturnsAsync(emptyDeviceList);
+            var deviceQueryParameters = DeviceTestData.CreateQueryParameters();
+            var deviceFilterCriteria = DeviceTestData.CreateFilterCriteria();
 
-            var response = await _deviceService.GetAllDevicesAsync(cancellationToken);
+            _repository
+                .Setup(r => r.GetPagedAsync(deviceFilterCriteria, cancellationToken))
+                .ReturnsAsync((emptyDeviceList, 0));
+
+            var response = await _deviceService.GetDevicesByQueryParametersAsync(deviceQueryParameters, cancellationToken);
 
             Assert.NotNull(response);
-            Assert.Empty(response);
+            Assert.Empty(response.Items);
 
-            _repository.Verify(r => r.GetAllAsync(cancellationToken), Times.Once);
+            _repository.Verify(r => r.GetPagedAsync(deviceFilterCriteria, cancellationToken), Times.Once);
         }
 
         [Fact]
-        public async Task GetAllDevicesAsync_WhenDevicesExist_ReturnsMappedDevices()
+        public async Task GetDevicesByQueryParametersAsync_ShouldNormalizeParametersAndPassCorrectCriteriaToRepository()
+        {
+            var queryParams = DeviceTestData.CreateQueryParameters(
+                search: "  boss delay  ",
+                brand: "  Boss  ",
+                model: "  DD-8  ",
+                type: "Delay",
+                formFactor: "Stompbox",
+                pageNumber: 3,
+                pageSize: 10
+            );
+
+            DeviceFilterCriteria? capturedCriteria = null;
+
+            _repository
+                .Setup(r => r.GetPagedAsync(It.IsAny<DeviceFilterCriteria>(), It.IsAny<CancellationToken>()))
+                .Callback<DeviceFilterCriteria, CancellationToken>((c, _) => capturedCriteria = c)
+                .ReturnsAsync((Array.Empty<Device>(), 0));
+
+            await _deviceService.GetDevicesByQueryParametersAsync(queryParams, CancellationToken.None);
+
+            _repository.Verify(r => r.GetPagedAsync(It.IsAny<DeviceFilterCriteria>(), It.IsAny<CancellationToken>()), Times.Once);
+
+            Assert.NotNull(capturedCriteria);
+            Assert.Equal("boss delay", capturedCriteria.Search);
+            Assert.Equal("Boss", capturedCriteria.Brand);
+            Assert.Equal("DD-8", capturedCriteria.Model);
+            Assert.Equal(DeviceType.Delay, capturedCriteria.Type);
+            Assert.Equal(DeviceFormFactor.Stompbox, capturedCriteria.FormFactor);
+            Assert.Equal(20, capturedCriteria.Skip);
+            Assert.Equal(10, capturedCriteria.Take);
+        }
+
+        [Fact]
+        public async Task GetDevicesByQueryParametersAsync_WhenDevicesExist_ReturnsMappedDevices()
         {
             var cancellationToken = CancellationToken.None;
+
+            var deviceQueryParameters = DeviceTestData.CreateQueryParameters();
+            var deviceFilterCriteria = DeviceTestData.CreateFilterCriteria();
+
             var deviceList = new List<Device>
             {
                 DeviceTestData.CreateDeviceEmptyParameters(model: "test1"),
@@ -83,24 +132,29 @@ namespace PresetShare.Api.Tests.Application.Devices.Services
             };
 
             _repository
-                .Setup(v => v.GetAllAsync(cancellationToken))
-                .ReturnsAsync(deviceList);
+                .Setup(v => v.GetPagedAsync(deviceFilterCriteria, cancellationToken))
+                .ReturnsAsync((deviceList, deviceList.Count));
 
-            var response = await _deviceService.GetAllDevicesAsync(cancellationToken);
+            var response = await _deviceService.GetDevicesByQueryParametersAsync(deviceQueryParameters, cancellationToken);
 
-            Assert.Equal(3, response.Count);
-            Assert.Equal("test1", response.ElementAt(0).Model);
-            Assert.Equal("test2", response.ElementAt(1).Model);
-            Assert.Equal("test3", response.ElementAt(2).Model);
+            Assert.Equal(3, response.TotalCount);
+            Assert.False(response.HasNextPage);
+            Assert.False(response.HasPreviousPage);
+            Assert.Equal(1, response.PageNumber);
+            Assert.Equal(20, response.PageSize);
+
+            Assert.Equal("test1", response.Items.ElementAt(0).Model);
+            Assert.Equal("test2", response.Items.ElementAt(1).Model);
+            Assert.Equal("test3", response.Items.ElementAt(2).Model);
             Assert.Collection(
-                response,
+                response.Items,
                 first => Assert.Equal("test1", first.Model),
                 second => Assert.Equal("test2", second.Model),
                 third => Assert.Equal("test3", third.Model)
             );
 
             _repository
-                .Verify(v => v.GetAllAsync(cancellationToken), Times.Once);
+                .Verify(v => v.GetPagedAsync(It.IsAny<DeviceFilterCriteria>(), cancellationToken), Times.Once);
         }
 
         [Fact]
