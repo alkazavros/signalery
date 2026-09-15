@@ -1,4 +1,4 @@
-using PresetShare.Api.Application.Presets.Interfaces;
+using MongoDB.Driver;
 using PresetShare.Api.Domain.Presets;
 
 namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Seed
@@ -7,20 +7,23 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Seed
     {
         public const string SeedingPresetId = "6a71d767e48ec0194c5c5faf";
 
-        private readonly IPresetRepository _presetRepository;
+        private readonly IMongoCollection<Preset> _presets;
 
-        public MongoPresetSeeder(IPresetRepository presetRepository)
+        public MongoPresetSeeder(MongoDbContext context)
         {
-            _presetRepository = presetRepository;
+            _presets = context.Presets;
         }
 
         public async Task SeedAsync(CancellationToken cancellationToken = default)
         {
-            var existingPresets = await _presetRepository.GetAllAsync(cancellationToken);
-            if (existingPresets.Count != 0) return;
+            var existingCount = await _presets.CountDocumentsAsync(
+                FilterDefinition<Preset>.Empty,
+                cancellationToken: cancellationToken);
+
+            if (existingCount > 0) return;
 
             var preset = CreateSeedingPreset();
-            await _presetRepository.AddAsync(preset, cancellationToken);
+            await _presets.InsertOneAsync(preset, cancellationToken: cancellationToken);
         }
 
         private static Preset CreateSeedingPreset()
