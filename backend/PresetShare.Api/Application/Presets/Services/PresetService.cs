@@ -1,8 +1,10 @@
 using FluentValidation;
 using PresetShare.Api.Application.Auth.Interfaces;
 using PresetShare.Api.Application.Common.Exceptions;
+using PresetShare.Api.Application.Common.Models;
 using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Application.Presets.Interfaces;
+using PresetShare.Api.Application.Presets.Models;
 using PresetShare.Api.Domain.Presets;
 
 namespace PresetShare.Api.Application.Presets.Services
@@ -11,41 +13,82 @@ namespace PresetShare.Api.Application.Presets.Services
     {
         private readonly IPresetRepository _repository;
         private readonly IValidator<PresetSaveRequest> _validator;
+        private readonly IValidator<BasePresetQueryParameters> _queryParametersValidator;
         private readonly IPresetConsistencyValidator _consistencyValidator;
         private readonly ICurrentUserService _currentUserService;
 
         public PresetService(
             IPresetRepository repository,
             IValidator<PresetSaveRequest> validator,
+            IValidator<BasePresetQueryParameters> queryParametersValidator,
             IPresetConsistencyValidator consistencyValidator,
             ICurrentUserService currentUserService)
         {
             _repository = repository;
             _validator = validator;
+            _queryParametersValidator = queryParametersValidator;
             _consistencyValidator = consistencyValidator;
             _currentUserService = currentUserService;
         }
 
-        public async Task<IReadOnlyCollection<PresetResponse>> GetAllPresetsForAdminAsync(CancellationToken cancellationToken = default)
+        public async Task<PagedResponse<PresetResponse>> GetAllPresetsForAdminAsync(
+            AdminPresetQueryParameters parameters,
+            CancellationToken cancellationToken = default)
         {
-            var presets = await _repository.GetAllAsync(cancellationToken);
+            await _queryParametersValidator.ValidateAndThrowAsync(parameters, cancellationToken);
 
-            return presets.Select(preset => preset.ToPresetResponseDto()).ToList();
+            var criteria = MapCriteria(parameters) with
+            {
+                UserId = NormalizeOptionalString(parameters.UserId),
+                IsPublished = parameters.IsPublished
+            };
+
+            return await GetPagedPresetsAsync(
+                criteria,
+                parameters.PageNumber,
+                parameters.PageSize,
+                cancellationToken
+            );
         }
 
-        public async Task<IReadOnlyCollection<PresetResponse>> GetAllPublicPresetsAsync(CancellationToken cancellationToken = default)
+        public async Task<PagedResponse<PresetResponse>> GetAllPublicPresetsAsync(
+            PublicPresetQueryParameters parameters,
+            CancellationToken cancellationToken = default)
         {
-            var publicPresets = await _repository.GetAllPublicAsync(cancellationToken);
+            await _queryParametersValidator.ValidateAndThrowAsync(parameters, cancellationToken);
 
-            return publicPresets.Select(preset => preset.ToPresetResponseDto()).ToList();
+            var criteria = MapCriteria(parameters) with
+            {
+                UserId = NormalizeOptionalString(parameters.UserId),
+                IsPublished = true
+            };
+
+            return await GetPagedPresetsAsync(
+                criteria,
+                parameters.PageNumber,
+                parameters.PageSize,
+                cancellationToken
+            );
         }
 
-        public async Task<IReadOnlyCollection<PresetResponse>> GetAllPresetsByUserAsync(CancellationToken cancellationToken = default)
+        public async Task<PagedResponse<PresetResponse>> GetAllPresetsByUserAsync(
+            MyPresetQueryParameters parameters,
+            CancellationToken cancellationToken = default)
         {
-            var userId = GetRequiredUserId();
-            var presetsByUser = await _repository.GetAllByUserIdAsync(userId, cancellationToken);
+            await _queryParametersValidator.ValidateAndThrowAsync(parameters, cancellationToken);
 
-            return presetsByUser.Select(preset => preset.ToPresetResponseDto()).ToList();
+            var criteria = MapCriteria(parameters) with
+            {
+                UserId = GetRequiredUserId(),
+                IsPublished = parameters.IsPublished,
+            };
+
+            return await GetPagedPresetsAsync(
+                criteria,
+                parameters.PageNumber,
+                parameters.PageSize,
+                cancellationToken
+            );
         }
 
         public async Task<PresetResponse> GetPresetByIdAsync(string id, CancellationToken cancellationToken = default)
@@ -174,6 +217,41 @@ namespace PresetShare.Api.Application.Presets.Services
             }
 
             return existingPreset;
+        }
+
+        private static string? NormalizeOptionalString(string? value) =>
+            string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+        private PresetFilterCriteria MapCriteria(BasePresetQueryParameters parameters)
+        {
+            return new PresetFilterCriteria(
+                Search: NormalizeOptionalString(parameters.Search),
+                DeviceId: NormalizeOptionalString(parameters.DeviceId),
+                UserId: null,
+                IsPublished: null,
+                Tag: NormalizeOptionalString(parameters.Tag),
+                SortBy: NormalizeOptionalString(parameters.SortBy),
+                SortDescending: parameters.SortDescending,
+                Skip: (parameters.PageNumber - 1) * parameters.PageSize,
+                Take: parameters.PageSize
+            );
+        }
+
+        private async Task<PagedResponse<PresetResponse>> GetPagedPresetsAsync(
+            PresetFilterCriteria criteria,
+            int pageNumber,
+            int pageSize,
+            CancellationToken cancellationToken)
+        {
+            var (presets, totalCount) = await _repository.GetPagedAsync(criteria, cancellationToken);
+
+            return new PagedResponse<PresetResponse>
+            (
+                Items: presets.Select(preset => preset.ToPresetResponseDto()).ToList(),
+                TotalCount: totalCount,
+                PageNumber: pageNumber,
+                PageSize: pageSize
+            );
         }
     }
 }
