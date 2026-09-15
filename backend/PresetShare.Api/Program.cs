@@ -18,6 +18,7 @@ using PresetShare.Api.Application.Devices.Validation.SaveRequestValidation;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Application.Presets.Services;
 using PresetShare.Api.Application.Presets.Validation;
+using PresetShare.Api.Application.Presets.Validation.QueryParametersValidation;
 using PresetShare.Api.Application.Presets.Validation.SaveRequestValidation;
 using PresetShare.Api.Application.Users.Interfaces;
 using PresetShare.Api.Domain.Users;
@@ -153,6 +154,7 @@ builder.Services.AddScoped<IPresetConsistencyValidator, PresetConsistencyValidat
 builder.Services.AddValidatorsFromAssemblyContaining<DeviceSaveRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<DeviceQueryParametersValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<PresetSaveRequestValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<BasePresetQueryParametersValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<RegisterRequestValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<LoginRequestValidator>();
 ValidatorOptions.Global.LanguageManager.Culture = new CultureInfo("en");
