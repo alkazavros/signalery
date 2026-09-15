@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PresetShare.Api.Application.Common.Models;
 using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Application.Presets.Interfaces;
 
@@ -19,26 +20,32 @@ namespace PresetShare.Api.Controllers
 
         [HttpGet]
         [AllowAnonymous]
-        public async Task<ActionResult<IReadOnlyCollection<PresetResponse>>> GetAllPublicPresets(CancellationToken cancellationToken = default)
+        public async Task<ActionResult<PagedResponse<PresetResponse>>> GetAllPublicPresets(
+            [FromQuery] PublicPresetQueryParameters queryParameters,
+            CancellationToken cancellationToken = default)
         {
-            var presets = await _service.GetAllPublicPresetsAsync(cancellationToken);
+            var presets = await _service.GetAllPublicPresetsAsync(queryParameters, cancellationToken);
 
             return Ok(presets);
         }
 
         [HttpGet("my")]
-        public async Task<ActionResult<IReadOnlyCollection<PresetResponse>>> GetMyPresets(CancellationToken cancellationToken = default)
+        public async Task<ActionResult<PagedResponse<PresetResponse>>> GetMyPresets(
+            [FromQuery] MyPresetQueryParameters queryParameters,
+            CancellationToken cancellationToken = default)
         {
-            var presets = await _service.GetAllPresetsByUserAsync(cancellationToken);
+            var presets = await _service.GetAllPresetsByUserAsync(queryParameters, cancellationToken);
 
             return Ok(presets);
         }
 
         [HttpGet("admin")]
         [Authorize(Policy = "AdminOnly")]
-        public async Task<ActionResult<IReadOnlyCollection<PresetResponse>>> GetAllPresetsForAdmin(CancellationToken cancellationToken = default)
+        public async Task<ActionResult<PagedResponse<PresetResponse>>> GetAllPresetsForAdmin(
+            [FromQuery] AdminPresetQueryParameters queryParameters,
+            CancellationToken cancellationToken = default)
         {
-            var presets = await _service.GetAllPresetsForAdminAsync(cancellationToken);
+            var presets = await _service.GetAllPresetsForAdminAsync(queryParameters, cancellationToken);
 
             return Ok(presets);
         }
