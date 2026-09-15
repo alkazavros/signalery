@@ -1,14 +1,13 @@
+using PresetShare.Api.Application.Presets.Models;
 using PresetShare.Api.Domain.Presets;
 
 namespace PresetShare.Api.Application.Presets.Interfaces
 {
     public interface IPresetRepository
     {
-        Task<IReadOnlyCollection<Preset>> GetAllAsync(CancellationToken cancellationToken = default);
-
-        Task<IReadOnlyCollection<Preset>> GetAllPublicAsync(CancellationToken cancellationToken = default);
-
-        Task<IReadOnlyCollection<Preset>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default);
+        Task<(IReadOnlyCollection<Preset> items, long totalCount)> GetPagedAsync(
+            PresetFilterCriteria criteria,
+            CancellationToken cancellationToken = default);
 
         Task<Preset?> GetByIdAsync(string id, CancellationToken cancellationToken = default);
 

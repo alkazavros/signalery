@@ -1,6 +1,8 @@
+using System.Text.RegularExpressions;
 using MongoDB.Bson;
 using MongoDB.Driver;
 using PresetShare.Api.Application.Presets.Interfaces;
+using PresetShare.Api.Application.Presets.Models;
 using PresetShare.Api.Domain.Presets;
 
 namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
@@ -14,23 +16,88 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Repositories
             _presets = context.Presets;
         }
 
-        public async Task<IReadOnlyCollection<Preset>> GetAllAsync(CancellationToken cancellationToken = default)
+        public async Task<(IReadOnlyCollection<Preset> items, long totalCount)> GetPagedAsync(
+            PresetFilterCriteria criteria,
+            CancellationToken cancellationToken = default)
         {
-            return await _presets.Find(FilterDefinition<Preset>.Empty).ToListAsync(cancellationToken);
-        }
+            var builder = Builders<Preset>.Filter;
+            var filter = builder.Empty;
 
-        public async Task<IReadOnlyCollection<Preset>> GetAllPublicAsync(CancellationToken cancellationToken = default)
-        {
-            return await _presets
-                .Find(preset => preset.IsPublished)
-                .ToListAsync(cancellationToken);
-        }
+            if (!string.IsNullOrWhiteSpace(criteria.Search))
+            {
+                var safeSearchInput = Regex.Escape(criteria.Search);
+                var regex = new BsonRegularExpression(safeSearchInput, "i");
 
-        public async Task<IReadOnlyCollection<Preset>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default)
-        {
-            return await _presets
-                .Find(preset => preset.UserId == userId)
+                var searchFilter = builder.Or(
+                    builder.Regex(preset => preset.Name, regex),
+                    builder.Regex(preset => preset.Tags, regex));
+
+                filter &= searchFilter;
+            }
+
+            if (!string.IsNullOrWhiteSpace(criteria.DeviceId))
+            {
+                if (!ObjectId.TryParse(criteria.DeviceId, out _))
+                {
+                    return (Array.Empty<Preset>(), 0);
+                }
+
+                filter &= Builders<Preset>.Filter.ElemMatch(
+                    p => p.Devices,
+                    d => d.DeviceId == criteria.DeviceId
+                );
+            }
+
+            if (!string.IsNullOrWhiteSpace(criteria.UserId))
+            {
+                if (!Guid.TryParse(criteria.UserId, out _))
+                {
+                    return (Array.Empty<Preset>(), 0);
+                }
+
+                filter &= builder.Eq(preset => preset.UserId, criteria.UserId);
+            }
+
+            if (criteria.IsPublished is not null)
+            {
+                filter &= builder.Eq(preset => preset.IsPublished, criteria.IsPublished);
+            }
+
+            if (!string.IsNullOrWhiteSpace(criteria.Tag))
+            {
+                var safeTagInput = Regex.Escape(criteria.Tag);
+                var regex = new BsonRegularExpression($"^{safeTagInput}$", "i");
+                filter &= builder.Regex(preset => preset.Tags, regex);
+            }
+
+            var totalCount = await _presets.CountDocumentsAsync(filter, cancellationToken: cancellationToken);
+
+            if (totalCount == 0)
+            {
+                return (Array.Empty<Preset>(), 0);
+            }
+
+            var sortOrder = (criteria.SortBy?.ToLowerInvariant(), criteria.SortDescending) switch
+            {
+                ("name", true) => Builders<Preset>.Sort.Descending(preset => preset.Name),
+                ("name", false) => Builders<Preset>.Sort.Ascending(preset => preset.Name),
+
+                ("createdat", true) => Builders<Preset>.Sort.Descending(preset => preset.CreatedAt),
+                ("createdat", false) => Builders<Preset>.Sort.Ascending(preset => preset.CreatedAt),
+
+                ("lastupdatedat", true) => Builders<Preset>.Sort.Descending(preset => preset.LastUpdatedAt),
+                (_, true) => Builders<Preset>.Sort.Descending(preset => preset.LastUpdatedAt),
+                _ => Builders<Preset>.Sort.Ascending(preset => preset.LastUpdatedAt)
+            };
+
+            var items = await _presets
+                .Find(filter)
+                .Sort(sortOrder)
+                .Skip(criteria.Skip)
+                .Limit(criteria.Take)
                 .ToListAsync(cancellationToken);
+
+            return (items, totalCount);
         }
 
         public async Task<Preset?> GetByIdAsync(string id, CancellationToken cancellationToken = default)

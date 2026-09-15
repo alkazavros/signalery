@@ -1,10 +1,12 @@
 using FluentValidation;
 using FluentValidation.Results;
+using MongoDB.Driver;
 using Moq;
 using PresetShare.Api.Application.Auth.Interfaces;
 using PresetShare.Api.Application.Common.Exceptions;
 using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Application.Presets.Interfaces;
+using PresetShare.Api.Application.Presets.Models;
 using PresetShare.Api.Application.Presets.Services;
 using PresetShare.Api.Domain.Presets;
 using PresetShare.Api.Tests.TestData.Presets;
@@ -15,6 +17,7 @@ namespace PresetShare.Api.Tests.Application.Presets.Services
     {
         private readonly Mock<IPresetRepository> _repository;
         private readonly Mock<IValidator<PresetSaveRequest>> _validator;
+        private readonly Mock<IValidator<BasePresetQueryParameters>> _queryParametersValidator;
         private readonly Mock<IPresetConsistencyValidator> _consistencyValidator;
         private readonly Mock<ICurrentUserService> _currentUserService;
 
@@ -24,6 +27,7 @@ namespace PresetShare.Api.Tests.Application.Presets.Services
         {
             _repository = new Mock<IPresetRepository>();
             _validator = new Mock<IValidator<PresetSaveRequest>>();
+            _queryParametersValidator = new Mock<IValidator<BasePresetQueryParameters>>();
             _consistencyValidator = new Mock<IPresetConsistencyValidator>();
             _currentUserService = new Mock<ICurrentUserService>();
 
@@ -38,6 +42,7 @@ namespace PresetShare.Api.Tests.Application.Presets.Services
             _presetService = new PresetService(
                 _repository.Object,
                 _validator.Object,
+                _queryParametersValidator.Object,
                 _consistencyValidator.Object,
                 _currentUserService.Object);
         }
@@ -310,21 +315,111 @@ namespace PresetShare.Api.Tests.Application.Presets.Services
             var userId = "my-user-id";
             _currentUserService.Setup(u => u.UserId).Returns(userId);
 
+            var parameters = PresetTestData.CreateMyQueryParameters();
+
+            var criteria = PresetTestData.CreateFilterCriteria() with
+            {
+                UserId = userId
+            };
+
             var userPresets = new List<Preset>
             {
                 PresetTestData.CreateValidPreset(),
                 PresetTestData.CreateValidPresetWithTwoDevices()
             };
 
-            _repository
-                .Setup(r => r.GetAllByUserIdAsync(userId, It.IsAny<CancellationToken>()))
-                .ReturnsAsync(userPresets);
+            PresetFilterCriteria? captured = null;
 
-            var result = await _presetService.GetAllPresetsByUserAsync();
+            _repository
+                .Setup(r => r.GetPagedAsync(It.IsAny<PresetFilterCriteria>(), It.IsAny<CancellationToken>()))
+                .Callback<PresetFilterCriteria, CancellationToken>((c, _) => captured = c)
+                .ReturnsAsync((userPresets, userPresets.Count));
+
+            var result = await _presetService.GetAllPresetsByUserAsync(parameters, CancellationToken.None);
 
             Assert.NotNull(result);
-            Assert.Equal(2, result.Count);
-            _repository.Verify(r => r.GetAllByUserIdAsync(userId, It.IsAny<CancellationToken>()), Times.Once);
+            Assert.NotNull(captured);
+            Assert.Equal(userId, captured.UserId);
+            Assert.Equal(2, result.Items.Count);
+            Assert.Equal(2, result.TotalCount);
+            _repository.Verify(r => r.GetPagedAsync(criteria, It.IsAny<CancellationToken>()), Times.Once);
+        }
+
+        [Fact]
+        public async Task GetAllPublicPresetsAsync_WhenRepositoryThrows_PropagatesException()
+        {
+            var parameters = PresetTestData.CreatePublicQueryParameters();
+            var criteria = PresetTestData.CreateFilterCriteria() with
+            {
+                IsPublished = true
+            };
+
+            _repository
+                .Setup(r => r.GetPagedAsync(It.IsAny<PresetFilterCriteria>(), It.IsAny<CancellationToken>()))
+                .ThrowsAsync(new MongoException("Mongo Exception"));
+
+            await Assert.ThrowsAsync<MongoException>
+                (() => _presetService.GetAllPublicPresetsAsync(parameters, CancellationToken.None));
+
+            _repository
+                .Verify(r => r.GetPagedAsync(criteria, CancellationToken.None), Times.Once);
+        }
+
+        [Fact]
+        public async Task GetAllPublicPresetsAsync_ValidParameters_AppliesPublishedFilterAndCalculatesPagination()
+        {
+            var parameters = PresetTestData.CreatePublicQueryParameters() with
+            {
+                Search = "    search  ",
+                Tag = "   tag ",
+                PageNumber = 3,
+                PageSize = 10
+            };
+
+            PresetFilterCriteria? captured = null;
+
+            _repository
+                .Setup(r => r.GetPagedAsync(It.IsAny<PresetFilterCriteria>(), It.IsAny<CancellationToken>()))
+                .Callback<PresetFilterCriteria, CancellationToken>((c, _) => captured = c)
+                .ReturnsAsync((Array.Empty<Preset>(), 0));
+
+            var result = await _presetService.GetAllPublicPresetsAsync(parameters, CancellationToken.None);
+
+            _repository
+                .Verify(r => r.GetPagedAsync(It.IsAny<PresetFilterCriteria>(), It.IsAny<CancellationToken>()), Times.Once);
+
+            Assert.NotNull(result);
+            Assert.NotNull(captured);
+            Assert.True(captured.IsPublished);
+            Assert.Equal("search", captured.Search);
+            Assert.Equal("tag", captured.Tag);
+            Assert.Equal(20, captured.Skip);
+            Assert.Equal(10, captured.Take);
+        }
+
+        [Fact]
+        public async Task GetAllPresetsForAdminAsync_CustomFiltersProvided_PassesAdminCriteriaDirectly()
+        {
+            var userId = PresetTestData.UserId;
+            var parameters = PresetTestData.CreateAdminQueryParameters() with
+            {
+                UserId = userId,
+                IsPublished = false
+            };
+
+            PresetFilterCriteria? captured = null;
+
+            _repository
+                .Setup(r => r.GetPagedAsync(It.IsAny<PresetFilterCriteria>(), It.IsAny<CancellationToken>()))
+                .Callback<PresetFilterCriteria, CancellationToken>((c, _) => captured = c)
+                .ReturnsAsync((Array.Empty<Preset>(), 0));
+
+            var result = await _presetService.GetAllPresetsForAdminAsync(parameters, CancellationToken.None);
+
+            Assert.NotNull(result);
+            Assert.NotNull(captured);
+            Assert.False(captured.IsPublished);
+            Assert.Equal(userId, captured.UserId);
         }
     }
 }
