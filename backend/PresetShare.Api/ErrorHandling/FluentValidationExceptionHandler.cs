@@ -1,6 +1,4 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 
 namespace PresetShare.Api.ErrorHandling
 {
@@ -23,25 +21,20 @@ namespace PresetShare.Api.ErrorHandling
                 return false;
             }
 
-            _logger.LogWarning(exception, "Validation error: {Message}", exception.Message);
+            _logger.LogInformation(exception, "Validation error: {Message}", validationException.Message);
 
             var errors = validationException.Errors
                 .GroupBy(e => e.PropertyName)
                 .ToDictionary(g => g.Key, g => g.Select(e => e.ErrorMessage).ToArray());
 
-            var problemDetails = new ValidationProblemDetails(errors)
-            {
-                Status = StatusCodes.Status400BadRequest,
-                Type = "https://tools.ietf.org/html/rfc9110#section-15.5.1",
-                Title = "Validation Error",
-                Detail = "One or more validation errors occurred.",
-                Instance = $"{httpContext.Request.Method} {httpContext.Request.Path}"
-            };
+            var problemDetails = ApiProblemDetailsFactory.CreateValidation(
+                httpContext,
+                errors);
 
-            problemDetails.Extensions["traceId"] = Activity.Current?.Id ?? httpContext.TraceIdentifier;
+            httpContext.Response.StatusCode = StatusCodes.Status400BadRequest;
 
-            httpContext.Response.StatusCode = problemDetails.Status.Value;
             await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
+
             return true;
         }
     }

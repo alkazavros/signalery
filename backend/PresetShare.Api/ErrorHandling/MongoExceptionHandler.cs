@@ -1,16 +1,14 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 
 namespace PresetShare.Api.ErrorHandling
 {
-    public sealed class DatabaseExceptionHandler : IExceptionHandler
+    public sealed class MongoExceptionHandler : IExceptionHandler
     {
-        private readonly ILogger<DatabaseExceptionHandler> _logger;
+        private readonly ILogger<MongoExceptionHandler> _logger;
         private readonly IHostEnvironment _environment;
 
-        public DatabaseExceptionHandler(ILogger<DatabaseExceptionHandler> logger, IHostEnvironment environment)
+        public MongoExceptionHandler(ILogger<MongoExceptionHandler> logger, IHostEnvironment environment)
         {
             _logger = logger;
             _environment = environment;
@@ -24,25 +22,20 @@ namespace PresetShare.Api.ErrorHandling
             if (!IsMongoException(exception))
                 return false;
 
-            _logger.LogError(exception, "Database connectivity issue: {Message}", exception.Message);
+            _logger.LogError(exception, "Mongo Database error: {Message}", exception.Message);
 
-            var traceId = Activity.Current?.Id ?? httpContext.TraceIdentifier;
             var isDev = _environment.IsDevelopment();
-
-            var problemDetails = new ProblemDetails
-            {
-                Status = StatusCodes.Status503ServiceUnavailable,
-                Title = isDev ? "Database Service Unavailable" : "Service Unavailable",
-                Type = "https://tools.ietf.org/html/rfc9110#section-15.6.4",
-
-                Detail = isDev
+            var detail = isDev
                     ? "Failed to connect to the MongoDB cluster."
-                    : "The service is temporarily unable to process your request. Please try again later.",
+                    : "The service is temporarily unable to process your request. Please try again later.";
+            var title = isDev ? "Mongo Database Service Unavailable" : "Service Unavailable";
 
-                Instance = $"{httpContext.Request.Method} {httpContext.Request.Path}"
-            };
-
-            problemDetails.Extensions["traceId"] = traceId;
+            var problemDetails = ApiProblemDetailsFactory.Create(
+                httpContext,
+                StatusCodes.Status503ServiceUnavailable,
+                "https://tools.ietf.org/html/rfc9110#section-15.6.4",
+                title,
+                detail);
 
             if (isDev)
             {
@@ -54,7 +47,7 @@ namespace PresetShare.Api.ErrorHandling
                 };
             }
 
-            httpContext.Response.StatusCode = problemDetails.Status.Value;
+            httpContext.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
             await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
 
             return true;

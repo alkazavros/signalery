@@ -25,9 +25,9 @@ namespace PresetShare.Api.Tests.ErrorHandling
             var problemDetails = await ReadProblemDetailsAsync(context);
             Assert.NotNull(problemDetails);
             Assert.Equal(StatusCodes.Status404NotFound, problemDetails.Status);
-            Assert.Equal("NotFound", problemDetails.Title);
+            Assert.Equal("Not Found", problemDetails.Title);
             Assert.Equal("Preset not found.", problemDetails.Detail);
-            Assert.Equal("GET /api/presets/123", problemDetails.Instance);
+            Assert.Equal("/api/presets/123", problemDetails.Instance);
         }
 
         [Fact]

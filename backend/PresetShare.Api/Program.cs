@@ -40,10 +40,12 @@ CultureInfo.DefaultThreadCurrentUICulture = defaultCulture;
 
 // WEBAPI
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<UnauthorizedExceptionHandler>();
 builder.Services.AddExceptionHandler<NotFoundExceptionHandler>();
 builder.Services.AddExceptionHandler<FluentValidationExceptionHandler>();
 builder.Services.AddExceptionHandler<ConflictExceptionHandler>();
-builder.Services.AddExceptionHandler<DatabaseExceptionHandler>();
+builder.Services.AddExceptionHandler<MongoExceptionHandler>();
+builder.Services.AddExceptionHandler<PostgresExceptionHandler>();
 builder.Services.AddExceptionHandler<ForbiddenExceptionHandler>();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 

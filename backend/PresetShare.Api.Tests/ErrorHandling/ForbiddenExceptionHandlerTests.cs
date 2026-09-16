@@ -27,7 +27,7 @@ namespace PresetShare.Api.Tests.ErrorHandling
             Assert.Equal(StatusCodes.Status403Forbidden, problemDetails.Status);
             Assert.Equal("Forbidden", problemDetails.Title);
             Assert.Equal("No access rights.", problemDetails.Detail);
-            Assert.Equal("DELETE /api/presets/456", problemDetails.Instance);
+            Assert.Equal("/api/presets/456", problemDetails.Instance);
         }
 
         [Fact]

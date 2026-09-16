@@ -1,6 +1,4 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using PresetShare.Api.Application.Common.Exceptions;
 
 namespace PresetShare.Api.ErrorHandling
@@ -23,15 +21,14 @@ namespace PresetShare.Api.ErrorHandling
                 return false;
             }
 
-            var problemDetails = new ProblemDetails
-            {
-                Status = StatusCodes.Status409Conflict,
-                Title = "Conflict",
-                Detail = conflictException.Message,
-                Instance = $"{httpContext.Request.Method} {httpContext.Request.Path}"
-            };
+            _logger.LogWarning(conflictException, "Conflict error: {Message}", conflictException.Message);
 
-            problemDetails.Extensions["traceId"] = Activity.Current?.Id ?? httpContext.TraceIdentifier;
+            var problemDetails = ApiProblemDetailsFactory.Create(
+                httpContext,
+                StatusCodes.Status409Conflict,
+                "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+                "Conflict",
+                conflictException.Message);
 
             httpContext.Response.StatusCode = StatusCodes.Status409Conflict;
 

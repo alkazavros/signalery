@@ -27,7 +27,8 @@ namespace PresetShare.Api.Tests.ErrorHandling
             Assert.Equal(StatusCodes.Status409Conflict, problemDetails.Status);
             Assert.Equal("Conflict", problemDetails.Title);
             Assert.Equal("User with this email already exists.", problemDetails.Detail);
-            Assert.Equal("POST /api/auth/register", problemDetails.Instance);
+            Assert.Equal("/api/auth/register", problemDetails.Instance);
+            Assert.Equal("POST", problemDetails.Extensions["method"]?.ToString());
         }
 
         [Fact]

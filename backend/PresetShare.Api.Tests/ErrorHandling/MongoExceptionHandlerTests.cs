@@ -7,7 +7,7 @@ using PresetShare.Api.ErrorHandling;
 
 namespace PresetShare.Api.Tests.ErrorHandling
 {
-    public class DatabaseExceptionHandlerTests
+    public class MongoExceptionHandlerTests
     {
         [Fact]
         public async Task TryHandleAsync_WhenMongoException_ShouldReturnTrueAndSetServiceUnavailable()
@@ -17,8 +17,8 @@ namespace PresetShare.Api.Tests.ErrorHandling
                 .Setup(environment => environment.EnvironmentName)
                 .Returns(Environments.Production);
 
-            var handler = new DatabaseExceptionHandler(
-                NullLogger<DatabaseExceptionHandler>.Instance,
+            var handler = new MongoExceptionHandler(
+                NullLogger<MongoExceptionHandler>.Instance,
                 environmentMock.Object);
 
             var httpContext = new DefaultHttpContext();
@@ -43,8 +43,8 @@ namespace PresetShare.Api.Tests.ErrorHandling
                 .Setup(environment => environment.EnvironmentName)
                 .Returns(Environments.Production);
 
-            var handler = new DatabaseExceptionHandler(
-                NullLogger<DatabaseExceptionHandler>.Instance,
+            var handler = new MongoExceptionHandler(
+                NullLogger<MongoExceptionHandler>.Instance,
                 environmentMock.Object);
 
             var httpContext = new DefaultHttpContext();
