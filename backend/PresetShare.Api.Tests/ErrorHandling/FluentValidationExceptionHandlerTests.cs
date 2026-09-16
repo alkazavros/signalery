@@ -34,7 +34,7 @@ namespace PresetShare.Api.Tests.ErrorHandling
             httpContext.Response.Body.Position = 0;
             var json = await JsonDocument.ParseAsync(httpContext.Response.Body);
 
-            Assert.Equal("Validation Error", json.RootElement.GetProperty("title").GetString());
+            Assert.Equal("Validation Failed", json.RootElement.GetProperty("title").GetString());
             Assert.True(json.RootElement.TryGetProperty("errors", out var errors));
             Assert.True(errors.TryGetProperty("Name", out var nameErrors));
             Assert.Equal("Name is required.", nameErrors[0].GetString());

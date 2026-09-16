@@ -7,7 +7,7 @@ using PresetShare.Api.ErrorHandling;
 
 namespace PresetShare.Api.Tests.ErrorHandling
 {
-    public class DatabaseExceptionHandlerTests
+    public class MongoExceptionHandlerTests
     {
         [Fact]
         public async Task TryHandleAsync_WhenMongoException_ShouldReturnTrueAndSetServiceUnavailable()
