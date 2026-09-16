@@ -1,11 +1,9 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using PresetShare.Api.Application.Common.Exceptions;
 
 namespace PresetShare.Api.ErrorHandling
 {
-    public class NotFoundExceptionHandler : IExceptionHandler
+    public sealed class NotFoundExceptionHandler : IExceptionHandler
     {
         private readonly ILogger<NotFoundExceptionHandler> _logger;
 
@@ -20,21 +18,16 @@ namespace PresetShare.Api.ErrorHandling
                 return false;
             }
 
-            _logger.LogWarning(notFoundException, "Resource not found: {Message}", notFoundException.Message);
+            _logger.LogInformation(notFoundException, "Resource not found: {Message}", notFoundException.Message);
 
-            var problemDetails = new ProblemDetails
-            {
-                Status = StatusCodes.Status404NotFound,
-                Title = "NotFound",
-                Type = "https://tools.ietf.org/html/rfc9110#section-15.5.5",
-                Detail = notFoundException.Message,
-                Instance = $"{httpContext.Request.Method} {httpContext.Request.Path}"
-            };
-
-            problemDetails.Extensions["traceId"] = Activity.Current?.Id ?? httpContext.TraceIdentifier;
+            var problemDetails = ApiProblemDetailsFactory.Create(
+                httpContext,
+                StatusCodes.Status404NotFound,
+                "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+                "Not Found",
+                notFoundException.Message);
 
             httpContext.Response.StatusCode = StatusCodes.Status404NotFound;
-
             await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
 
             return true;

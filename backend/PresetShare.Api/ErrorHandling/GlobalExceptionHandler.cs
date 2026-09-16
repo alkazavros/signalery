@@ -1,6 +1,4 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 
 namespace PresetShare.Api.ErrorHandling
 {
@@ -21,30 +19,24 @@ namespace PresetShare.Api.ErrorHandling
         {
             _logger.LogError(exception, "An unhandled exception occurred: {Message}", exception.Message);
 
-            var traceId = Activity.Current?.Id ?? httpContext.TraceIdentifier;
             var isDev = _environment.IsDevelopment();
-
-            var problemDetails = new ProblemDetails
-            {
-                Status = StatusCodes.Status500InternalServerError,
-                Title = "Internal Server Error",
-                Type = "https://tools.ietf.org/html/rfc9110#section-15.6.1",
-
-                Detail = isDev
+            var detail = isDev
                     ? exception.Message
-                    : "An unexpected error occurred. Please contact support with the trace ID.",
+                    : "An unexpected error occurred. Please contact support with the trace ID.";
 
-                Instance = $"{httpContext.Request.Method} {httpContext.Request.Path}"
-            };
+            var problemDetails = ApiProblemDetailsFactory.Create(
+                httpContext,
+                StatusCodes.Status500InternalServerError,
+                "https://tools.ietf.org/html/rfc9110#section-15.6.1",
+                "Internal Server Error",
+                detail);
 
             if (isDev)
             {
                 problemDetails.Extensions["exceptionType"] = exception.GetType().Name;
             }
 
-            problemDetails.Extensions["traceId"] = traceId;
-
-            httpContext.Response.StatusCode = problemDetails.Status.Value;
+            httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
             await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
 
             return true;

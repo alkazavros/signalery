@@ -1,6 +1,4 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
 using PresetShare.Api.Application.Common.Exceptions;
 
 namespace PresetShare.Api.ErrorHandling
@@ -23,18 +21,12 @@ namespace PresetShare.Api.ErrorHandling
 
             _logger.LogWarning(forbiddenException, "Authorization failure: {Message}", forbiddenException.Message);
 
-            var traceId = Activity.Current?.Id ?? httpContext.TraceIdentifier;
-
-            var problemDetails = new ProblemDetails
-            {
-                Status = StatusCodes.Status403Forbidden,
-                Title = "Forbidden",
-                Type = "https://tools.ietf.org/html/rfc9110#section-15.5.4",
-                Detail = forbiddenException.Message,
-                Instance = $"{httpContext.Request.Method} {httpContext.Request.Path}"
-            };
-
-            problemDetails.Extensions["traceId"] = traceId;
+            var problemDetails = ApiProblemDetailsFactory.Create(
+                httpContext,
+                StatusCodes.Status403Forbidden,
+                "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+                "Forbidden",
+                forbiddenException.Message);
 
             httpContext.Response.StatusCode = StatusCodes.Status403Forbidden;
             await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
