@@ -5,12 +5,12 @@ using MongoDB.Driver;
 
 namespace PresetShare.Api.ErrorHandling
 {
-    public sealed class DatabaseExceptionHandler : IExceptionHandler
+    public sealed class MongoExceptionHandler : IExceptionHandler
     {
-        private readonly ILogger<DatabaseExceptionHandler> _logger;
+        private readonly ILogger<MongoExceptionHandler> _logger;
         private readonly IHostEnvironment _environment;
 
-        public DatabaseExceptionHandler(ILogger<DatabaseExceptionHandler> logger, IHostEnvironment environment)
+        public MongoExceptionHandler(ILogger<MongoExceptionHandler> logger, IHostEnvironment environment)
         {
             _logger = logger;
             _environment = environment;
