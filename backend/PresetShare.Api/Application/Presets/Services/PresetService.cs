@@ -6,6 +6,7 @@ using PresetShare.Api.Application.Presets.DTO;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Application.Presets.Models;
 using PresetShare.Api.Domain.Presets;
+using static PresetShare.Api.Application.Common.Helpers.QueryParameterHelpers;
 
 namespace PresetShare.Api.Application.Presets.Services
 {
@@ -219,10 +220,7 @@ namespace PresetShare.Api.Application.Presets.Services
             return existingPreset;
         }
 
-        private static string? NormalizeOptionalString(string? value) =>
-            string.IsNullOrWhiteSpace(value) ? null : value.Trim();
-
-        private PresetFilterCriteria MapCriteria(BasePresetQueryParameters parameters)
+        private static PresetFilterCriteria MapCriteria(BasePresetQueryParameters parameters)
         {
             return new PresetFilterCriteria(
                 Search: NormalizeOptionalString(parameters.Search),
