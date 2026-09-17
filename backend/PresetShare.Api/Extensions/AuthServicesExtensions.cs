@@ -11,9 +11,7 @@ namespace PresetShare.Api.Extensions
 {
     public static class AuthServicesExtensions
     {
-        public static IServiceCollection AddApiAuthentication(
-            this IServiceCollection services,
-            IConfiguration configuration)
+        public static IServiceCollection AddApiAuthentication(this IServiceCollection services)
         {
             services.AddOptions<JwtOptions>()
                 .BindConfiguration(JwtOptions.SectionName)
