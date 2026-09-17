@@ -6,6 +6,7 @@ using PresetShare.Api.Application.Devices.Interfaces;
 using PresetShare.Api.Application.Devices.Models;
 using PresetShare.Api.Application.Presets.Interfaces;
 using PresetShare.Api.Domain.Devices;
+using static PresetShare.Api.Application.Common.Helpers.QueryParameterHelpers;
 
 namespace PresetShare.Api.Application.Devices.Services
 {
@@ -14,7 +15,7 @@ namespace PresetShare.Api.Application.Devices.Services
         private readonly IDeviceRepository _deviceRepository;
         private readonly IPresetRepository _presetRepository;
         private readonly IValidator<DeviceSaveRequest> _validator;
-        private readonly IValidator<DeviceQueryParameters> _parametersValidator;
+        private readonly IValidator<DeviceQueryParameters> _queryParametersValidator;
 
         public DeviceService(
             IDeviceRepository deviceRepository,
@@ -25,14 +26,14 @@ namespace PresetShare.Api.Application.Devices.Services
             _deviceRepository = deviceRepository;
             _presetRepository = presetRepository;
             _validator = validator;
-            _parametersValidator = parametersValidator;
+            _queryParametersValidator = parametersValidator;
         }
 
         public async Task<PagedResponse<DeviceResponse>> GetDevicesByQueryParametersAsync(
             DeviceQueryParameters queryParameters,
             CancellationToken cancellationToken = default)
         {
-            await _parametersValidator.ValidateAndThrowAsync(queryParameters);
+            await _queryParametersValidator.ValidateAndThrowAsync(queryParameters);
 
             var criteria = new DeviceFilterCriteria(
                 Search: NormalizeOptionalString(queryParameters.Search),
@@ -119,15 +120,6 @@ namespace PresetShare.Api.Application.Devices.Services
             {
                 throw new NotFoundException("Requested Device could not be found.");
             }
-        }
-
-        private static string? NormalizeOptionalString(string? value) =>
-            string.IsNullOrWhiteSpace(value) ? null : value.Trim();
-
-        private static T? ParseEnumOrNull<T>(string? value) where T : struct, Enum
-        {
-            return string.IsNullOrWhiteSpace(value) ? null :
-                Enum.TryParse<T>(value.Trim(), ignoreCase: true, out var result) ? result : null;
         }
     }
 }
