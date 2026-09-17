@@ -15,29 +15,28 @@ namespace PresetShare.Api.Extensions
 {
     public static class InfrastructureServicesExtensions
     {
-        public static IServiceCollection AddInfrastructure(
-            this IServiceCollection services,
-            IConfiguration configuration)
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services)
         {
-            services.AddMongoInfrastructure(configuration);
-            services.AddPostgresInfrastructure(configuration);
+            services.AddMongoInfrastructure();
+            services.AddPostgresInfrastructure();
             services.AddRepositories();
             services.AddSeeders();
 
             return services;
         }
 
-        private static IServiceCollection AddMongoInfrastructure(
-            this IServiceCollection services,
-            IConfiguration configuration)
+        private static IServiceCollection AddMongoInfrastructure(this IServiceCollection services)
         {
             MongoMappings.Register();
 
-            services.Configure<MongoDbSettings>(configuration.GetSection(MongoDbSettings.SectionName));
+            services.AddOptions<MongoDbOptions>()
+                .BindConfiguration(MongoDbOptions.SectionName)
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
 
             services.AddSingleton<IMongoClient>(serviceProvider =>
             {
-                var options = serviceProvider.GetRequiredService<IOptions<MongoDbSettings>>().Value;
+                var options = serviceProvider.GetRequiredService<IOptions<MongoDbOptions>>().Value;
                 var connectionString = options.ConnectionString;
 
                 return new MongoClient(connectionString);
@@ -50,9 +49,7 @@ namespace PresetShare.Api.Extensions
             return services;
         }
 
-        private static IServiceCollection AddPostgresInfrastructure(
-            this IServiceCollection services,
-            IConfiguration configuration)
+        private static IServiceCollection AddPostgresInfrastructure(this IServiceCollection services)
         {
             services.AddOptions<AuthDbOptions>()
                 .BindConfiguration(AuthDbOptions.SectionName)

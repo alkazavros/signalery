@@ -11,7 +11,7 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo
 
         public IMongoCollection<Preset> Presets { get; }
 
-        public MongoDbContext(IMongoClient mongoClient, IOptions<MongoDbSettings> options)
+        public MongoDbContext(IMongoClient mongoClient, IOptions<MongoDbOptions> options)
         {
             var settings = options.Value;
 
