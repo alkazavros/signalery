@@ -7,7 +7,8 @@ CultureConfiguration.ConfigureInvariantCulture();
 builder.Services
     .AddApiServices()
     .AddApplicationServices()
-    .AddInfrastructure()
+    .AddInfrastructure(builder.Environment)
+    .AddApiCors()
     .AddApiAuthentication()
     .AddApiAuthorization()
     .AddSwaggerDocumentation();

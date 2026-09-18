@@ -14,6 +14,8 @@ namespace PresetShare.Api.Extensions
 
             app.UseHttpsRedirection();
 
+            app.UseApiCors();
+
             app.UseAuthentication();
 
             app.UseAuthorization();
