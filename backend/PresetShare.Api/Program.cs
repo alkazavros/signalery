@@ -8,6 +8,7 @@ builder.Services
     .AddApiServices()
     .AddApplicationServices()
     .AddInfrastructure()
+    .AddApiCors()
     .AddApiAuthentication()
     .AddApiAuthorization()
     .AddSwaggerDocumentation();
