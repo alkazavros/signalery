@@ -15,12 +15,16 @@ namespace PresetShare.Api.Extensions
 {
     public static class InfrastructureServicesExtensions
     {
-        public static IServiceCollection AddInfrastructure(this IServiceCollection services)
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IHostEnvironment environment)
         {
             services.AddMongoInfrastructure();
             services.AddPostgresInfrastructure();
             services.AddRepositories();
-            services.AddSeeders();
+
+            if (environment.IsDevelopment())
+            {
+                services.AddSeeders();
+            }
 
             return services;
         }
