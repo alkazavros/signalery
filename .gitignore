@@ -710,4 +710,12 @@ TestResults/
 # Docker local overrides
 docker-compose.override.yml
 
+# Vite / Frontend additions
+dist-ssr/
+*-debug.log*
+yarn-error.log*
+*.local
+*.sw?
+*.iml
+
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio,visualstudiocode,aspnetcore,react,webstorm,windows
