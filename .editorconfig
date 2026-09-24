@@ -75,3 +75,13 @@ csharp_style_pattern_matching_over_as_with_null_check = true:suggestion
 # Exclude auto-generated code
 [**/Migrations/**]
 generated_code = true
+
+# TypeScript, React, styles and configs
+[*.{js,jsx,ts,tsx,json,css,scss,html,svg}]
+indent_style = space
+indent_size = 2
+
+# Markup files
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
