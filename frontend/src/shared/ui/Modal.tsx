@@ -20,7 +20,7 @@ export function Modal({
     const el = ref.current;
     el?.showModal();
 
-    return () => el?.close(); //Will Unmount
+    return () => el?.close();
   }, []);
 
   return (
