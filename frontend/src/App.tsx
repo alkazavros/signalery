@@ -1,8 +1,9 @@
 import {useAuth} from "@/features/auth/useAuth.ts";
 import {useEffect, useState} from "react";
 import {ArrowUpRight, AudioLines, Plus} from "lucide-react";
-import {Link, NavLink, useLocation} from "react-router";
+import {Link, NavLink, Route, Routes, useLocation} from "react-router";
 import {AuthDialog} from "@/features/auth/AuthDialog.tsx";
+import Browse from "@/features/presets/components/Browse.tsx";
 
 export function App(){
   const location = useLocation();
@@ -48,6 +49,9 @@ export function App(){
           </div>
         </div>
       </header>
+      <Routes>
+        <Route path="/" element={<Browse />} />
+      </Routes>
       {authOpen && <AuthDialog onClose={() => setAuthOpen(false)} />}
     </>
   );

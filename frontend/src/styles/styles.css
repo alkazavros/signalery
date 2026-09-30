@@ -316,14 +316,18 @@ h1 > span {
   position: absolute;
   height: 1px;
   background: #b8bfb1;
-  left: 16px;
-  right: 16px;
+  left: 13px;
+  right: 13px;
   top: 50%;
 }
 .signal-terminal {
   position: absolute;
   left: 11px;
   width: 5px;
+
+  top: 50%;
+  transform: translateY(-50%);
+
   height: 5px;
   border: 1px solid #8f9987;
   background: #f0f2eb;
@@ -332,7 +336,12 @@ h1 > span {
 }
 .signal-end {
   position: absolute;
-  right: 10px;
+  right: 8px;
+
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+
   color: #8f9987;
 }
 .signal-item {
