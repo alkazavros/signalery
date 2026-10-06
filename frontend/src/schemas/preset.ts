@@ -33,6 +33,7 @@ export const presetResponseSchema = presetSaveSchema.extend({
 });
 
 export type ParameterValue = z.infer<typeof parameterValueSchema>;
+export type PresetDeviceSave = z.infer<typeof presetDeviceSaveSchema>;
 
 export type PresetResponse = z.infer<typeof presetResponseSchema>;
 export type PresetSaveRequest = z.infer<typeof presetSaveSchema>;
