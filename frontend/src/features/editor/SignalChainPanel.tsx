@@ -1,5 +1,5 @@
 import type {DeviceResponse} from "@/schemas/device.ts";
-import {ArrowRight, Plus} from "lucide-react";
+import {Plus} from "lucide-react";
 import {DeviceBlock} from "@/features/devices/components/DeviceBlock.tsx";
 
 type SignalChainDevice = {
@@ -65,7 +65,6 @@ export function SignalChainPanel({
                   {device.queryDevice?.type || "Device"}
                 </span>
               </button>
-              <ArrowRight className="chain-arrow" size={18} />
             </div>
           ))}
           {!readOnly && (

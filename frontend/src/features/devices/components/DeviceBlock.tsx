@@ -33,8 +33,8 @@ export function DeviceBlock({
         <DeviceIcon type={device.type} size={mini ? 17 : 25} />
       </div>
       <div className="device-bottom">
-        <span>{device.brand}</span>
-        <strong>{device.model}</strong>
+        <span title={device.brand}>{device.brand}</span>
+        <strong title={device.model}>{device.model}</strong>
       </div>
       <div className="device-screw" />
     </div>
