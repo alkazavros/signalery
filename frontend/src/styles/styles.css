@@ -934,12 +934,16 @@ footer {
     gap: 0;
   }
   .header-actions > .primary {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
     font-size: 0;
-    padding: 10px;
-    min-height: 34px;
+    gap: 0;
   }
   .header-actions > .primary svg {
-    width: 17px;
+    width: 18px;
+    height: 18px;
   }
   .account-button {
     display: none;
