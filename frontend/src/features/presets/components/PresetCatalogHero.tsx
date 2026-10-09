@@ -95,11 +95,12 @@ export function PresetCatalogHero({updateSearchParameters}: PresetCatalogHeroPro
         <h2>
           Small chain.
           <br />
-          Endless possibilities.
+          {" "}
+          <span>Endless possibilities.</span>
         </h2>
         <p>
           A few carefully chosen devices.
-          <br />A whole new direction for your sound.
+          <br />{" "}A whole new direction for your sound.
         </p>
         <button
           className="text-link"
