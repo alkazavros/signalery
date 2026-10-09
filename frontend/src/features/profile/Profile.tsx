@@ -17,6 +17,7 @@ import { Loading } from "@/shared/ui/Loading";
 import { Pagination } from "@/shared/ui/Pagination";
 import { Modal } from "@/shared/ui/Modal";
 import { MyPresetRow } from "./MyPresetRow";
+import {isAdmin} from "@/features/auth/permissions.ts";
 
 export function Profile() {
   const auth = useAuth();
@@ -128,6 +129,18 @@ export function Profile() {
           <LogOut size={15} /> Sign out
         </button>
       </div>
+      {isAdmin(auth) && (
+        <div className="panel-heading admin-tools">
+          <div>
+            <h2>Administrator tools</h2>
+            <span>Manage the shared device catalog</span>
+          </div>
+
+          <Link className="secondary" to="/admin">
+            Administration
+          </Link>
+        </div>
+      )}
       <div className="section-title">
         <h2>My presets</h2>
         <Link to="/presets/new" className="primary">
