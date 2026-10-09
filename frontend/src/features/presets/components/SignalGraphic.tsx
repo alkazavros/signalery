@@ -13,8 +13,8 @@ export function SignalGraphic({
     <div className={`signal-graphic ${large ? "large" : ""}`}>
       <span className="signal-terminal" />
       <span className="signal-wire" />
-      {devices.slice(0, 4).map((d, i) => (
-        <div className="signal-item" key={`${d.id}-${i}`}>
+      {devices.slice(0, 3).map((d, i) => (
+        <div className={`signal-item signal-item-${i+1}`} key={`${d.id}-${i}`}>
           <DeviceBlock device={d} mini={!large} />
         </div>
       ))}

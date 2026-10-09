@@ -1,7 +1,4 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap");
-/* @tailwind base;
-@tailwind components;
-@tailwind utilities; */
 :root {
   font-family: "DM Sans", sans-serif;
   color: #252725;
@@ -603,6 +600,19 @@ h1 > span {
   background: #f1f3ed;
   border-bottom: 1px solid var(--line);
 }
+.card-art {
+  container-type: inline-size;
+}
+@container (max-width: 350px) {
+  .card-art .signal-item-3 {
+    display: none;
+  }
+}
+@container (max-width: 235px) {
+  .card-art .signal-item-2 {
+    display: none;
+  }
+}
 .chain-label {
   font-family: monospace;
   font-size: 8px;
@@ -791,19 +801,6 @@ footer {
 .list-view {
   grid-template-columns: 1fr;
 }
-.list-card {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-}
-.list-card .card-art {
-  height: 100%;
-  min-height: 155px;
-  border-bottom: 0;
-  border-right: 1px solid var(--line);
-}
-.list-card .card-content > p {
-  min-height: 0;
-}
 .concept-chain {
   display: flex;
   gap: 20px;
@@ -848,6 +845,21 @@ footer {
   font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.5px;
+}
+@media (min-width: 761px) {
+  .list-card {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+  }
+  .list-card .card-art {
+    height: 100%;
+    min-height: 155px;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .list-card .card-content > p {
+    min-height: 0;
+  }
 }
 @media (min-width: 1500px) {
   .header-inner,
@@ -1080,6 +1092,9 @@ footer {
   .device-block.mini {
     width: 79px;
     height: 83px;
+  }
+  .view-toggle {
+    display: none;
   }
   .card-art .signal-graphic {
     gap: 24px;
