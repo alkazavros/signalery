@@ -86,14 +86,13 @@ namespace PresetShare.Api.Extensions
         {
             services.AddScoped<MongoDeviceSeeder>();
 
+            services.AddScoped<MongoDeviceCatalogSeeder>();
+
             services.AddScoped<MongoPresetSeeder>();
 
-            services.AddScoped<AuthDbUserSeeder>();
+            services.AddScoped<AuthDbAdminSeeder>();
 
-            services.AddOptions<AuthDbAdminSeederOptions>()
-                .BindConfiguration(AuthDbAdminSeederOptions.SectionName)
-                .ValidateDataAnnotations()
-                .ValidateOnStart();
+            services.AddScoped<AuthDbUserSeeder>();
 
             return services;
         }

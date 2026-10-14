@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using PresetShare.Api.Domain.Users;
 
 namespace PresetShare.Api.Infrastructure.Persistence.Sql.Seed
@@ -9,28 +8,23 @@ namespace PresetShare.Api.Infrastructure.Persistence.Sql.Seed
     {
         private readonly AuthDbContext _context;
         private readonly IPasswordHasher<User> _passwordHasher;
-        private readonly AuthDbAdminSeederOptions _adminSeederOptions;
 
         public const string SeedUserId = "11111111-1111-1111-1111-111111111111";
         private const string SeedPassword = "SuperSecretPassword12345";
 
-        public const string SeedAdminId = "0c93531c-5bfc-409f-b285-22e230fde151";
 
         public AuthDbUserSeeder(
             AuthDbContext context,
-            IPasswordHasher<User> passwordHasher,
-            IOptions<AuthDbAdminSeederOptions> adminSeederOptions
+            IPasswordHasher<User> passwordHasher
             )
         {
             _context = context;
             _passwordHasher = passwordHasher;
-            _adminSeederOptions = adminSeederOptions.Value;
         }
 
         public async Task SeedAsync(CancellationToken cancellationToken = default)
         {
             var ifSeedUserExists = await _context.Users.AnyAsync(u => u.Id == Guid.Parse(SeedUserId), cancellationToken);
-            var ifSeedAdminExists = await _context.Users.AnyAsync(u => u.Id == Guid.Parse(SeedAdminId), cancellationToken);
             var hasChanges = false;
 
             if (!ifSeedUserExists)
@@ -45,21 +39,6 @@ namespace PresetShare.Api.Infrastructure.Persistence.Sql.Seed
                 );
 
                 await _context.AddAsync(user, cancellationToken);
-                hasChanges = true;
-            }
-
-            if (!ifSeedAdminExists)
-            {
-                var admin = CreateUser
-                (
-                    id: Guid.Parse(SeedAdminId),
-                    email: _adminSeederOptions.Email,
-                    userName: _adminSeederOptions.UserName,
-                    role: UserRoles.Admin,
-                    password: _adminSeederOptions.Password
-                );
-
-                await _context.AddAsync(admin, cancellationToken);
                 hasChanges = true;
             }
 
