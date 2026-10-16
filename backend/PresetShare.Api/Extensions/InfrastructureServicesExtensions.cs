@@ -20,10 +20,11 @@ namespace PresetShare.Api.Extensions
             services.AddMongoInfrastructure();
             services.AddPostgresInfrastructure();
             services.AddRepositories();
+            services.AddBootstrapSeeders();
 
             if (environment.IsDevelopment())
             {
-                services.AddSeeders();
+                services.AddDevelopmentSeeders();
             }
 
             return services;
@@ -82,17 +83,22 @@ namespace PresetShare.Api.Extensions
             return services;
         }
 
-        private static IServiceCollection AddSeeders(this IServiceCollection services)
+        private static IServiceCollection AddDevelopmentSeeders(this IServiceCollection services)
         {
             services.AddScoped<MongoDeviceSeeder>();
 
-            services.AddScoped<MongoDeviceCatalogSeeder>();
-
             services.AddScoped<MongoPresetSeeder>();
 
-            services.AddScoped<AuthDbAdminSeeder>();
-
             services.AddScoped<AuthDbUserSeeder>();
+
+            return services;
+        }
+
+        private static IServiceCollection AddBootstrapSeeders(this IServiceCollection services)
+        {
+            services.AddScoped<MongoDeviceCatalogSeeder>();
+
+            services.AddScoped<AuthDbAdminSeeder>();
 
             return services;
         }
