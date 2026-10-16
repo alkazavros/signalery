@@ -1,0 +1,41 @@
+# .NET
+**/bin/
+**/obj/
+**/out/
+**/TestResults/
+
+# Frontend
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+**/npm-debug.log*
+**/yarn-error.log*
+
+# Source control / Docker
+**/.git/
+**/.gitignore
+**/.dockerignore
+**/Dockerfile*
+**/docker-compose*
+**/compose.y*ml
+
+# IDE
+**/.vs/
+**/.vscode/
+**/.idea/
+**/*.user
+**/*.suo
+**/*.*proj.user
+
+# Environment / secrets
+**/.env
+**/.env.*
+**/secrets.dev.yaml
+**/values.dev.yaml
+**/*.db
+**/*.sqlite
+
+# Docs
+README.md
+LICENSE
