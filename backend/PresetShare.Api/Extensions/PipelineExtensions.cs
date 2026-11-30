@@ -12,6 +12,8 @@ namespace PresetShare.Api.Extensions
                 app.UseSwaggerUI();
             }
 
+            app.UseForwardedHeaders();
+
             app.UseHttpsRedirection();
 
             app.UseApiCors();

@@ -15,12 +15,12 @@ builder.Services
 
 var app = builder.Build();
 
+await app.InitializeApplicationAsync();
+
 if (await app.ExecuteCliCommandsAsync(args))
 {
     return;
 }
-
-await app.InitializeApplicationAsync();
 
 app.UseApiPipeline();
 

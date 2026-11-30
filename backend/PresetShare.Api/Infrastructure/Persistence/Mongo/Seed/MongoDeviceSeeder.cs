@@ -15,8 +15,10 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Seed
 
         public async Task SeedAsync(CancellationToken cancellationToken = default)
         {
+            var filter = Builders<Device>.Filter.Eq(device => device.Id, SeedingDeviceId);
+
             var existingCount = await _devices.CountDocumentsAsync(
-                FilterDefinition<Device>.Empty,
+                filter,
                 cancellationToken: cancellationToken);
 
             if (existingCount > 0) return;
