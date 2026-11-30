@@ -18,8 +18,8 @@ services:
     container_name: presetshare-seeder
     entrypoint: ["/bin/sh", "-c"]
     command: >
-      "dotnet PresetShare.Api.dll --seed-device-catalog &&
-      dotnet PresetShare.Api.dll --seed-admin"
+      "dotnet Signalery.Api.dll --seed-device-catalog &&
+      dotnet Signalery.Api.dll --seed-admin"
     restart: "no"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
