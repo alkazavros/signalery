@@ -3,7 +3,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: presetshare-frontend
+    container_name: signalery-frontend
     ports:
       - "80:80"
     depends_on:
@@ -15,7 +15,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: presetshare-seeder
+    container_name: signalery-seeder
     entrypoint: ["/bin/sh", "-c"]
     command: >
       "dotnet Signalery.Api.dll --seed-device-catalog &&
@@ -46,7 +46,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: presetshare-api
+    container_name: signalery-api
     ports:
       - "8080:8080"
     environment:
@@ -71,7 +71,7 @@ services:
 
   postgres:
     image: postgres:16-alpine
-    container_name: presetshare-postgres
+    container_name: signalery-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
@@ -90,7 +90,7 @@ services:
 
   mongo:
     image: mongo:7.0
-    container_name: presetshare-mongo
+    container_name: signalery-mongo
     ports:
       - "27017:27017"
     volumes:
