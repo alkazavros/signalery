@@ -688,7 +688,7 @@ FodyWeavers.xsd
 ### VisualStudio Patch ###
 # Additional files built by Visual Studio
 
-### PresetShare project additions ###
+### Signalery project additions ###
 
 # Environment variables / secrets
 .env

@@ -1,0 +1,73 @@
+using FluentValidation;
+using Signalery.Api.Application.Devices.DTO;
+using Signalery.Api.Domain.Devices;
+
+namespace Signalery.Api.Application.Devices.Validation.SaveRequestValidation
+{
+    public sealed class DeviceSaveRequestValidator : AbstractValidator<DeviceSaveRequest>
+    {
+        public DeviceSaveRequestValidator()
+        {
+            RuleFor(request => request.Brand)
+                .NotEmpty()
+                .MaximumLength(100);
+
+            RuleFor(request => request.Model)
+                .NotEmpty()
+                .MaximumLength(150);
+
+            RuleFor(request => request.Description)
+                .MaximumLength(1000);
+
+            RuleFor(request => request.Type)
+                .NotEmpty()
+                .IsEnumName(typeof(DeviceType), caseSensitive: false);
+
+            RuleFor(request => request.FormFactor)
+                .NotEmpty()
+                .IsEnumName(typeof(DeviceFormFactor), caseSensitive: false);
+
+            RuleFor(request => request.Parameters)
+                .NotNull()
+                .WithMessage("'{PropertyName}' must not be null.")
+                .NotEmpty()
+                .WithMessage("'{PropertyName}' must not be empty.");
+
+            RuleFor(request => request.Parameters)
+                .Must((r, parameters, context) =>
+                {
+                    context.MessageFormatter.AppendArgument("KeyProperty", "Keys");
+                    return ContainsDistinctKeys(parameters);
+                })
+                .WithMessage("'{PropertyName}' must contain distinct '{KeyProperty}'.")
+                .When(request => request.Parameters is not null);
+
+            RuleForEach(request => request.Parameters)
+                .NotNull()
+                .WithMessage("Parameter element must not be null.");
+
+            RuleForEach(request => request.Parameters)
+                .Where(parameter => parameter is not null)
+                .SetInheritanceValidator(v =>
+                {
+                    v.Add(new NumberParameterSaveRequestValidator());
+                    v.Add(new BoolParameterSaveRequestValidator());
+                    v.Add(new EnumParameterSaveRequestValidator());
+                });
+        }
+
+        private static bool ContainsDistinctKeys(IReadOnlyCollection<DeviceParameterSaveRequest> parameters)
+        {
+            if (parameters is null) return true;
+
+            var keys = parameters
+                .Where(parameter => parameter is not null)
+                .Select(p => p.Key)
+                .Where(key => !string.IsNullOrWhiteSpace(key))
+                .ToList();
+
+            return keys.Distinct(StringComparer.OrdinalIgnoreCase).ToList().Count
+                == keys.Count;
+        }
+    }
+}

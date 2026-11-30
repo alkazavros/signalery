@@ -3,7 +3,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: presetshare-frontend
+    container_name: signalery-frontend
     restart: unless-stopped
     ports:
       - "80:80"
@@ -20,17 +20,17 @@ services:
     depends_on:
       - backend
     networks:
-      - presetshare-net
+      - signalery-net
 
   backend-seeder:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: presetshare-seeder
+    container_name: signalery-seeder
     entrypoint: [ "/bin/sh", "-c" ]
     command: >
-      "dotnet PresetShare.Api.dll --seed-device-catalog &&
-      dotnet PresetShare.Api.dll --seed-admin"
+      "dotnet Signalery.Api.dll --seed-device-catalog &&
+      dotnet Signalery.Api.dll --seed-admin"
     restart: "no"
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
@@ -51,13 +51,13 @@ services:
       mongo:
         condition: service_healthy
     networks:
-      - presetshare-net
+      - signalery-net
 
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: presetshare-api
+    container_name: signalery-api
     restart: unless-stopped
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
@@ -77,11 +77,11 @@ services:
       backend-seeder:
         condition: service_completed_successfully
     networks:
-      - presetshare-net
+      - signalery-net
 
   postgres:
     image: postgres:16-alpine
-    container_name: presetshare-postgres
+    container_name: signalery-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -95,11 +95,11 @@ services:
       timeout: 3s
       retries: 5
     networks:
-      - presetshare-net
+      - signalery-net
 
   mongo:
     image: mongo:7.0
-    container_name: presetshare-mongo
+    container_name: signalery-mongo
     restart: unless-stopped
     volumes:
       - mongo_data:/data/db
@@ -109,7 +109,7 @@ services:
       timeout: 3s
       retries: 10
     networks:
-      - presetshare-net
+      - signalery-net
 
   certbot:
     image: certbot/certbot
@@ -124,5 +124,5 @@ volumes:
   mongo_data:
 
 networks:
-  presetshare-net:
+  signalery-net:
     driver: bridge

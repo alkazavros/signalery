@@ -2,7 +2,7 @@
 
 ## Idea
 
-PresetShare is a web application for musicians, guitarists, producers, and audio engineers who want to store, manage, and share settings for audio equipment.
+Signalery is a web application for musicians, guitarists, producers, and audio engineers who want to store, manage, and share settings for audio equipment.
 
 The application focuses on structured presets for devices such as guitar pedals, amplifiers, studio processors, multi-effects units, and software plugins.
 
@@ -14,7 +14,7 @@ Different devices also have different parameter sets, so a rigid one-size-fits-a
 
 ## Solution
 
-PresetShare provides structured preset storage based on a shared device catalog.
+Signalery provides structured preset storage based on a shared device catalog.
 
 Users can create presets, assign device parameter values, keep presets private, or publish them for public browsing. The API also supports search, filtering, sorting, and pagination for device and preset catalog screens.
 
@@ -72,7 +72,7 @@ The backend uses a pragmatic layered structure inside a single ASP.NET Core Web 
 Main folders:
 
 ```text
-PresetShare.Api
+Signalery.Api
 ├── Application
 │   ├── Auth
 │   ├── Devices

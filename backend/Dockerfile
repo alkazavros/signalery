@@ -1,14 +1,14 @@
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
 
-COPY ["PresetShare.Api/PresetShare.Api.csproj", "PresetShare.Api/"]
+COPY ["Signalery.Api/Signalery.Api.csproj", "Signalery.Api/"]
 
-RUN dotnet restore "PresetShare.Api/PresetShare.Api.csproj"
+RUN dotnet restore "Signalery.Api/Signalery.Api.csproj"
 
 COPY . .
 
-WORKDIR "/src/PresetShare.Api"
-RUN dotnet publish "PresetShare.Api.csproj" \
+WORKDIR "/src/Signalery.Api"
+RUN dotnet publish "Signalery.Api.csproj" \
     -c Release \
     -o /app/publish \
     --no-restore \
@@ -21,4 +21,4 @@ EXPOSE 8080
 
 COPY --from=build /app/publish .
 
-ENTRYPOINT ["dotnet", "PresetShare.Api.dll"]
+ENTRYPOINT ["dotnet", "Signalery.Api.dll"]

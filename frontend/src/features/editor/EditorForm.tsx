@@ -468,7 +468,7 @@ export function EditorForm({ preset }: { preset?: PresetResponse }) {
       {catalog && <DeviceCatalogDialog onClose={() => setCatalog(false)} onAdd={add} />}{" "}
       {authOpen && <AuthDialog onClose={() => setAuthOpen(false)} />}
       <footer>
-        <span>PresetShare / Every device has a place.</span>
+        <span>Signalery / Every device has a place.</span>
         <span>Preset settings only. No audio processing.</span>
       </footer>
     </main>

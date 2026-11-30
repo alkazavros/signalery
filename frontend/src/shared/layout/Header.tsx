@@ -16,7 +16,7 @@ export function Header() {
             <span className="brand-icon">
               <AudioLines size={24} />
             </span>
-            PresetShare<span className="beta">BETA</span>
+            Signalery<span className="beta">BETA</span>
           </Link>
           <nav>
             <NavLink to="/" end>

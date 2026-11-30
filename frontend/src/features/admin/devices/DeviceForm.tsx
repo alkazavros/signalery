@@ -296,7 +296,7 @@ export function DeviceForm({ device }: { device?: DeviceResponse }) {
         </div>
       </form>
       <footer>
-        <span>PresetShare / Every device has a place.</span>
+        <span>Signalery / Every device has a place.</span>
         <span>Preset settings only. No audio processing.</span>
       </footer>
     </main>

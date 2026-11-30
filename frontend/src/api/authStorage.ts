@@ -1,6 +1,6 @@
 import {type AuthResponse, authResponseSchema} from "../schemas/auth.ts";
 
-const authKey = "presetshare-auth";
+const authKey = "signalery-auth";
 
 export function getAuth(): AuthResponse | null {
   const storedAuth = localStorage.getItem(authKey);
