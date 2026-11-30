@@ -1,0 +1,112 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: presetshare-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - local-net
+
+  backend-seeder:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: presetshare-seeder
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "dotnet PresetShare.Api.dll --seed-device-catalog &&
+      dotnet PresetShare.Api.dll --seed-admin"
+    restart: "no"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - MongoDb__ConnectionString=${MONGO_CONNECTIONSTRING}
+      - MongoDb__DbName=${MONGO_DBNAME}
+      - Postgres__Host=${POSTGRES_HOST}
+      - Postgres__Port=${POSTGRES_PORT}
+      - Postgres__Database=${POSTGRES_DB}
+      - Postgres__Username=${POSTGRES_USER}
+      - Postgres__Password=${POSTGRES_PASSWORD}
+      - Jwt__SecretKey=${SECRET_KEY}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_USERNAME=${ADMIN_USERNAME}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    networks:
+      - local-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: presetshare-api
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - MongoDb__ConnectionString=${MONGO_CONNECTIONSTRING}
+      - MongoDb__DbName=${MONGO_DBNAME}
+      - Postgres__Host=${POSTGRES_HOST}
+      - Postgres__Port=${POSTGRES_PORT}
+      - Postgres__Database=${POSTGRES_DB}
+      - Postgres__Username=${POSTGRES_USER}
+      - Postgres__Password=${POSTGRES_PASSWORD}
+      - Jwt__SecretKey=${SECRET_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      backend-seeder:
+        condition: service_completed_successfully
+    networks:
+      - local-net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: presetshare-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_local_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+    networks:
+      - local-net
+
+  mongo:
+    image: mongo:7.0
+    container_name: presetshare-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_local_data:/data/db
+    healthcheck:
+      test: [ "CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok" ]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    networks:
+      - local-net
+
+volumes:
+  postgres_local_data:
+  mongo_local_data:
+
+networks:
+  local-net:
+    driver: bridge

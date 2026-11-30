@@ -16,8 +16,10 @@ namespace PresetShare.Api.Infrastructure.Persistence.Mongo.Seed
 
         public async Task SeedAsync(CancellationToken cancellationToken = default)
         {
+            var filter = Builders<Preset>.Filter.Eq(preset => preset.Id, SeedingPresetId);
+
             var existingCount = await _presets.CountDocumentsAsync(
-                FilterDefinition<Preset>.Empty,
+                filter,
                 cancellationToken: cancellationToken);
 
             if (existingCount > 0) return;
