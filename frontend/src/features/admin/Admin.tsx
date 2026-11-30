@@ -29,7 +29,7 @@ export default function Admin() {
         </p>
       </section>
       <footer>
-        <span>PresetShare / Your sound, thoughtfully arranged.</span>
+        <span>Signalery / Your sound, thoughtfully arranged.</span>
       </footer>
     </main>
   );

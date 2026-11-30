@@ -216,7 +216,7 @@ export function AdminDevices() {
         </Modal>
       )}
       <footer>
-        <span>PresetShare / Your sound, thoughtfully arranged.</span>
+        <span>Signalery / Your sound, thoughtfully arranged.</span>
       </footer>
     </main>
   )

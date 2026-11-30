@@ -283,7 +283,7 @@ export default function Browse() {
       </section>
       <footer>
         <span className="footer-brand">
-          PresetShare <span> / </span> Made for the signal.
+          Signalery <span> / </span> Made for the signal.
         </span>
         <span>Explore. Experiment. Make it yours.</span>
       </footer>
