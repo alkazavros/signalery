@@ -25,9 +25,9 @@ const enabled = {
 const featuredDevices: DeviceResponse[] = [
   {
     id: "d1",
-    brand: "BOSS",
-    model: "CS-3",
-    description: "Smooth sustain and balanced dynamics.",
+    brand: "MXR",
+    model: "M102 Dyna Comp",
+    description: "Classic guitar compressor pedal creating sustained, percussive clean lines and country twang.",
     type: "Compressor",
     formFactor: "Stompbox",
     parameters: [
@@ -41,8 +41,8 @@ const featuredDevices: DeviceResponse[] = [
   {
     id: "d3",
     brand: "Strymon",
-    model: "El Capistan",
-    description: "Tape-style echoes with a little movement and character.",
+    model: "TimeLine",
+    description: "Flagship studio-grade stereo delay workstation featuring 12 individual delay machines.",
     type: "Delay",
     formFactor: "Stompbox",
     parameters: [
@@ -54,9 +54,9 @@ const featuredDevices: DeviceResponse[] = [
   },
   {
     id: "d4",
-    brand: "BOSS",
-    model: "RV-6",
-    description: "Expansive spaces, from small rooms to shimmering trails.",
+    brand: "Strymon",
+    model: "BigSky",
+    description: "Premium multi-algorithm studio reverberator engineered for expansive ambient textures and lush spaces.",
     type: "Reverb",
     formFactor: "Stompbox",
     parameters: [
