@@ -1,401 +1,145 @@
 # Signalery
 
-Signalery is a web application for storing, managing and sharing audio gear presets.
+Signalery is a full-stack application for musicians, guitarists, producers, and audio
+engineers to store and share audio-equipment settings. It replaces scattered photos
+and notes with searchable presets built from a shared device catalog.
 
-The project focuses on presets for guitar pedals, amplifiers, studio processors and similar music equipment. A preset describes a set of device settings and can be saved privately or published for other users.
-
-This repository currently contains the backend API. The React frontend is planned as the next development stage.
+A preset combines an ordered chain of devices with their parameter values. Signalery
+records settings; it does not process audio or control connected hardware.
 
 ## Current status
 
-Backend MVP is implemented and ready for frontend integration.
+The full-stack MVP is implemented, including the React interface, backend API, Docker
+environments, and CI checks. Production VPS deployment and automated CD are not yet
+complete. Production configuration is present but awaits deployment verification.
 
-Implemented backend features:
+## Main features
 
-* device catalog API;
-* preset management API;
-* public and private presets;
-* user registration and login;
-* JWT authentication;
-* role-based authorization;
-* admin-only device catalog management;
-* search, filtering, sorting and pagination;
-* MongoDB persistence for device and preset documents;
-* PostgreSQL + EF Core persistence for users/auth data;
-* FluentValidation-based request validation;
-* global error handling with `ProblemDetails`;
-* CORS configuration for frontend integration;
-* GitHub Actions CI pipeline;
-* unit tests for core application behavior.
+- Explore published presets with search, tags, device filters, sorting, and pagination.
+- Inspect another creator's preset and device settings in a read-only view.
+- Register and sign in to save, edit, delete, publish, and unpublish personal presets.
+- Build linear signal chains: add devices, reorder them with buttons, and edit numeric,
+  boolean, and enum parameters.
+- Manage the shared device catalog and parameter definitions through administrator tools.
+- Keep unpublished presets visible only to their owner and administrators.
 
 ## Tech stack
 
-Backend:
-
-* C# / .NET
-* ASP.NET Core Web API
-* MongoDB
-* PostgreSQL
-* Entity Framework Core
-* FluentValidation
-* JWT Bearer Authentication
-* Swagger / OpenAPI
-* xUnit / unit tests
-* GitHub Actions CI
-
-Planned frontend:
-
-* React
-* TypeScript
-* Vite or similar frontend tooling
-
-## Project idea
-
-Signalery helps musicians save and share sound settings for different audio devices.
-
-The main entities are:
-
-* **Device** — shared catalog item that describes a piece of gear and its available parameters.
-* **Preset** — user-created sound setting built from one or more devices and parameter values.
-* **User** — application user who can create and manage their own presets.
-* **Admin** — user role that can manage the shared device catalog and review presets.
+| Area | Technologies |
+| --- | --- |
+| Backend | C#, .NET 8, ASP.NET Core Web API, FluentValidation, JWT bearer authentication, Swagger |
+| Frontend | React, TypeScript, Vite, React Router, TanStack Query, Axios, React Hook Form, Zod |
+| Persistence | PostgreSQL 16 with Entity Framework Core; MongoDB 7 |
+| Infrastructure | Docker Compose, multi-stage Dockerfiles, Nginx; production HTTPS/Certbot configuration |
+| Quality | xUnit, Moq, ESLint, TypeScript build checks, GitHub Actions |
 
 ## Architecture overview
 
-The backend uses a pragmatic layered structure inside the ASP.NET Core Web API project.
-
-Main areas:
-
-```text
-Signalery.Api
-├── Application
-│   ├── Auth
-│   ├── Devices
-│   ├── Presets
-│   ├── Users
-│   └── Common
-├── Domain
-│   ├── Devices
-│   ├── Presets
-│   └── Users
-├── Infrastructure
-│   ├── Auth
-│   └── Persistence
-│       ├── Mongo
-│       └── Sql
-├── Controllers
-├── ErrorHandling
-└── Extensions
-```
-
-Typical request flow:
+The React SPA calls relative `/api` endpoints through a development proxy or Nginx.
+The ASP.NET Core API uses application services, validators, and repositories inside
+one project. PostgreSQL stores users and roles; MongoDB stores shared device definitions
+and nested preset documents.
 
 ```text
-Controller → Service → Validator / Consistency Validator → Repository → Database
+frontend/                    React application, organized by feature
+backend/Signalery.Api/        API, application, domain, and infrastructure folders
+backend/Signalery.Api.Tests/  Backend unit tests
+backend/Signalery.sln         Backend solution
 ```
 
-The API keeps business/application logic in services, persistence details in repositories, and HTTP-specific behavior in controllers and exception handlers.
-
-## Persistence model
-
-The project uses two databases because different data types have different storage needs.
-
-### MongoDB
-
-MongoDB is used for:
-
-* devices;
-* presets.
-
-Reason: device and preset structures are document-oriented and can contain flexible nested data such as device parameters, preset devices, tags and parameter values.
-
-### PostgreSQL
-
-PostgreSQL is used for:
-
-* users;
-* authentication-related data.
-
-Reason: user accounts and authentication data fit a relational model well and are handled through Entity Framework Core.
-
-## Authentication and authorization
-
-The API uses JWT Bearer Authentication.
-
-Supported access model:
-
-* anonymous users can read public data;
-* authenticated users can create and manage their own presets;
-* admin users can manage shared device catalog data;
-* admin-only endpoints are protected by role-based authorization.
-
-Device write operations are admin-only because devices are shared catalog data. Regular users work with presets, not with the global device catalog.
-
-## API overview
-
-### Auth
-
-```http
-POST /api/auth/register
-POST /api/auth/login
-```
-
-### Devices
-
-```http
-GET    /api/devices
-GET    /api/devices/{id}
-POST   /api/devices
-PUT    /api/devices/{id}
-DELETE /api/devices/{id}
-```
-
-Notes:
-
-* `GET` endpoints are public.
-* `POST`, `PUT` and `DELETE` are admin-only.
-* Device list endpoint supports search, filtering, sorting and pagination.
-
-Example query:
-
-```http
-GET /api/devices?search=boss&type=Delay&formFactor=Stompbox&pageNumber=1&pageSize=20
-```
-
-### Presets
-
-```http
-GET    /api/presets
-GET    /api/presets/my
-GET    /api/presets/admin
-GET    /api/presets/{id}
-POST   /api/presets
-PUT    /api/presets/{id}
-DELETE /api/presets/{id}
-POST   /api/presets/{id}/publish
-POST   /api/presets/{id}/unpublish
-```
-
-Notes:
-
-* `GET /api/presets` returns public published presets.
-* `GET /api/presets/my` returns presets of the current authenticated user.
-* `GET /api/presets/admin` is admin-only.
-* Preset list endpoints support search, filtering, sorting and pagination.
-* Private presets are visible only to their owner or admin.
-* Unauthorized access to private presets is handled without exposing private resource details.
-
-Example query:
-
-```http
-GET /api/presets?search=ambient&tag=reverb&pageNumber=1&pageSize=20
-```
-
-## Error handling
-
-The API uses centralized exception handling and returns consistent `ProblemDetails` responses.
-
-Handled cases include:
-
-* validation errors;
-* unauthorized access;
-* forbidden access;
-* not found resources;
-* business conflicts;
-* MongoDB-related errors;
-* PostgreSQL-related errors;
-* unexpected server errors.
-
-Error responses include standard fields such as:
-
-```json
-{
-  "status": 400,
-  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
-  "title": "Validation Failed",
-  "detail": "One or more validation errors occurred.",
-  "instance": "/api/devices",
-  "traceId": "...",
-  "method": "POST"
-}
-```
-
-## Validation
-
-The project uses FluentValidation for input validation.
-
-Validation covers:
-
-* create/update request shape;
-* query parameters;
-* pagination limits;
-* allowed sorting fields;
-* enum values;
-* required fields;
-* string length limits;
-* nested device and preset structures.
-
-Preset consistency validation is separated from basic request validation. It checks whether preset values match the referenced device definitions.
-
-## Configuration
-
-Configuration is split between:
-
-* `appsettings.json`
-* `appsettings.Development.json`
-* user secrets / environment variables for sensitive values
-
-Important configuration sections:
-
-```json
-{
-  "MongoDb": {
-    "ConnectionString": "",
-    "DbName": ""
-  },
-  "Postgres": {
-    "Host": "",
-    "Port": 5432,
-    "Database": "",
-    "Username": "",
-    "Password": ""
-  },
-  "Jwt": {
-    "SecretKey": "",
-    "Issuer": "Signalery.Api",
-    "Audience": "Signalery.Client",
-    "AccessTokenExpirationMinutes": 15
-  },
-  "Cors": {
-    "AllowedOrigins": []
-  }
-}
-```
-
-Sensitive values such as database passwords, JWT secret keys and admin seed credentials should not be committed to the repository.
+See the [project overview](docs/project-overview.md) for workflows, routes, access rules,
+and infrastructure, and [technical decisions](docs/decisions.md) for design rationale.
 
 ## Running locally
 
-### Prerequisites
+### Prerequisites and configuration
 
-Install:
+Install Git and Docker with Docker Compose v2, and start the Docker engine. The local
+stack builds both applications and supplies PostgreSQL and MongoDB; host installations
+of .NET and Node.js are not required for this path.
 
-* .NET 8 SDK
-* MongoDB
-* PostgreSQL
-* Git
-
-### Backend setup
-
-Clone the repository:
+From the repository root, copy the tracked template to a new local file. Do not overwrite
+an existing environment file:
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>/backend
+cp .env.example .env.local
 ```
 
-Restore dependencies:
+In PowerShell, use `Copy-Item .env.example .env.local` instead. Edit your copy and set
+`POSTGRES_PASSWORD`, `SECRET_KEY`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`; keep
+`ADMIN_USERNAME=admin` or choose another username. Use your own local credentials and
+a randomly generated JWT secret of at least 32 characters. Do not commit the file.
+
+Keep the template's container addresses and database names for the Compose setup:
+
+```dotenv
+MONGO_CONNECTIONSTRING=mongodb://mongo:27017
+MONGO_DBNAME=signalery
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+POSTGRES_DB=signalery_auth
+POSTGRES_USER=postgres
+```
+
+Compose maps these values to the API's `MongoDb`, `Postgres`, and `Jwt` configuration
+sections. `SECRET_KEY` supplies `Jwt__SecretKey`; `ADMIN_*` values configure the seeder.
+
+### Start the local stack
+
+```bash
+docker compose --env-file .env.local -f docker-compose.yml up --build
+```
+
+Ports 80, 8080, 5432, and 27017 must be available. Open [the application](http://localhost/)
+and [Development Swagger UI](http://localhost:8080/swagger/index.html). Sign in with the
+administrator account configured above, or register a regular account.
+
+Startup waits for database health checks, runs the catalog/admin seeder, and then starts
+the API. API initialization applies PostgreSQL migrations and creates MongoDB indexes.
+The local API runs in Development and also seeds development data. Database contents
+persist in named volumes. See [startup details](docs/project-overview.md#initialization-and-seeding).
+
+To stop this local stack while retaining its database volumes:
+
+```bash
+docker compose --env-file .env.local -f docker-compose.yml down
+```
+
+For frontend development, Vite's `/api` proxy targets `https://localhost:7285`. Running
+outside Docker requires a configured local API, databases, and a trusted development
+HTTPS certificate; container hostnames such as `postgres` and `mongo` do not resolve
+as host-machine database addresses.
+
+## Tests and quality checks
+
+For host-based checks, install the .NET 8 SDK and Node.js/npm. Frontend CI uses Node 20;
+the frontend Docker build uses Node 22. The dependency manifests and lockfile define
+the project dependencies.
+
+From `backend/`:
 
 ```bash
 dotnet restore
+dotnet build --no-restore --configuration Release
+dotnet test --no-build --configuration Release --verbosity normal
+dotnet format --verify-no-changes --no-restore
 ```
 
-Apply or prepare PostgreSQL database configuration through local settings or user secrets.
-
-Run the API:
+From `frontend/`:
 
 ```bash
-dotnet run --project Signalery.Api
+npm ci
+npm run lint
+npm run build
 ```
 
-Swagger UI is available in Development environment.
+Backend unit tests exercise application services, validation, preset consistency, and
+exception handlers. Frontend verification consists of linting and a TypeScript/Vite
+production build; there is no frontend automated test suite. Separate GitHub Actions
+workflows run these checks for relevant pushes and pull requests to `develop` and `main`.
 
-The API also runs startup initialization:
+## Scope and next steps
 
-* MongoDB indexes are initialized;
-* development seed data is created in Development environment.
-
-## Tests
-
-Run tests from the `backend` folder:
-
-```bash
-dotnet test
-```
-
-The test suite covers core service behavior, validation, authentication-related logic and error handling.
-
-## CI
-
-The repository includes a GitHub Actions workflow for backend CI.
-
-The pipeline verifies:
-
-* dependency restore;
-* build;
-* tests;
-* formatting/style checks.
-
-## Development workflow
-
-Recommended branch flow:
-
-```text
-main
-└── develop
-    └── feature/*
-    └── refactor/*
-    └── chore/*
-    └── docs/*
-```
-
-Typical workflow:
-
-```bash
-git checkout develop
-git pull
-git checkout -b feature/some-feature
-```
-
-After implementation:
-
-```bash
-dotnet test
-```
-
-Then open a pull request into `develop`.
-
-## Roadmap
-
-Completed backend work:
-
-* device catalog;
-* preset CRUD and publication flow;
-* user registration/login;
-* JWT authentication;
-* role-based access;
-* search/filtering/pagination;
-* centralized error handling;
-* CORS configuration;
-* CI pipeline.
-
-Next planned stage:
-
-* React frontend;
-* login/register UI;
-* public preset browsing;
-* device catalog page;
-* current user preset management;
-* create/edit preset forms;
-* basic portfolio-ready UI.
-
-Possible future improvements:
-
-* refresh tokens;
-* email confirmation;
-* device versioning;
-* moderation workflow;
-* favorites/likes;
-* comments;
-* advanced search;
-* deployment and Docker-based environment.
+Advanced routing, drag-and-drop editing, audio processing, favorites, comments, device
+versioning, refresh tokens, and email confirmation are not implemented. The next
+operational milestone is a verified VPS deployment, followed by automated CD.
