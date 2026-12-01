@@ -104,7 +104,7 @@ namespace Signalery.Api.Tests.Application.Devices.Validation
                     Step: 0.1,
                     Unit: "None"),
 
-                    null,
+                    null!,
 
                     new NumberParameterSaveRequest(
                         Key: "tone",
@@ -139,7 +139,7 @@ namespace Signalery.Api.Tests.Application.Devices.Validation
                     Step: 0.1,
                     Unit: "None"),
 
-                    null,
+                    null!,
 
                     new NumberParameterSaveRequest(
                         Key: "tone",
