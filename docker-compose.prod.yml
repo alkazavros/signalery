@@ -14,7 +14,7 @@ services:
       - ./certbot/www:/var/www/certbot:ro
     command: >
       /bin/sh -c "while :; do
-        sleep 6d;
+        sleep 1d;
         nginx -s reload;
       done & nginx -g 'daemon off;'"
     depends_on:
