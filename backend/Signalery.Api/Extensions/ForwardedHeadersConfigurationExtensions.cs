@@ -12,6 +12,11 @@ namespace Signalery.Api.Extensions
                 options.ForwardedHeaders =
                     ForwardedHeaders.XForwardedFor |
                     ForwardedHeaders.XForwardedProto;
+
+                options.ForwardLimit = 1;
+
+                options.KnownNetworks.Clear();
+                options.KnownProxies.Clear();
             });
 
             return services;
