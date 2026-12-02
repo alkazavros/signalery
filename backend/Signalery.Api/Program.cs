@@ -9,6 +9,7 @@ builder.Services
     .AddApplicationServices()
     .AddInfrastructure(builder.Environment)
     .AddApiCors()
+    .AddForwardedHeadersConfiguration()
     .AddApiAuthentication()
     .AddApiAuthorization()
     .AddSwaggerDocumentation();
