@@ -1,0 +1,48 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+build/
+out/
+.tmp/
+.cache/
+
+# Vite, Webpack, & Framework Build Artifacts
+.vite/
+.vitepress/
+.npm/
+.eslintcache
+.tsbuildinfo
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+*.log
+
+# Testing Frameworks
+coverage/
+jest/
+cypress/
+.nyc_output/
+
+# IDEs & System Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Version Control
+.git/
+.gitignore
+.github/
+
+# Docker Files (prevents copying the config into itself)
+Dockerfile
+Dockerfile*
+.dockerignore
+docker-compose*

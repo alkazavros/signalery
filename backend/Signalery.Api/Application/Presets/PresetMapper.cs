@@ -1,0 +1,107 @@
+using Signalery.Api.Application.Presets.DTO;
+using Signalery.Api.Domain.Presets;
+
+namespace Signalery.Api.Application.Presets
+{
+    public static class PresetMapper
+    {
+        public static PresetResponse ToPresetResponseDto(this Preset preset)
+        {
+            return new PresetResponse(
+                Id: preset.Id,
+                UserId: preset.UserId,
+                Name: preset.Name,
+                Description: preset.Description,
+                IsPublished: preset.IsPublished,
+                Devices: preset.Devices.Select(ToPresetDeviceResponseDto).ToList(),
+                CreatedAt: preset.CreatedAt,
+                LastUpdatedAt: preset.LastUpdatedAt,
+                Tags: preset.Tags.ToList()
+            );
+        }
+
+        public static PresetDeviceResponse ToPresetDeviceResponseDto(this PresetDevice presetDevice)
+        {
+            return new PresetDeviceResponse(
+                Id: presetDevice.Id,
+                DeviceId: presetDevice.DeviceId,
+                Position: presetDevice.Position,
+                Values: presetDevice.Values.Select(ToParameterValueResponseDto).ToList()
+            );
+        }
+
+        public static ParameterValueResponse ToParameterValueResponseDto(this ParameterValue parameterValue)
+        {
+            return parameterValue switch
+            {
+                NumberParameterValue numberParameter => new NumberParameterValueResponse
+                (
+                    Key: numberParameter.Key,
+                    Value: numberParameter.Value
+                ),
+
+                EnumParameterValue enumParameter => new EnumParameterValueResponse
+                (
+                    Key: enumParameter.Key,
+                    Value: enumParameter.Value
+                ),
+
+                BoolParameterValue boolParameter => new BoolParameterValueResponse
+                (
+                    Key: boolParameter.Key,
+                    Value: boolParameter.Value
+                ),
+
+                _ => throw new InvalidOperationException($"Unsupported parameter type: {parameterValue.GetType().Name}")
+            };
+        }
+
+        public static Preset ToPreset(this PresetSaveRequest presetCreateRequest)
+        {
+            return new Preset
+            {
+                Name = presetCreateRequest.Name,
+                Description = presetCreateRequest.Description,
+                IsPublished = presetCreateRequest.IsPublished,
+                Devices = presetCreateRequest.Devices.Select(ToPresetDevice).ToList(),
+                Tags = presetCreateRequest.Tags.ToList()
+            };
+        }
+
+        public static PresetDevice ToPresetDevice(this PresetDeviceSaveRequest presetDeviceCreateRequest)
+        {
+            return new PresetDevice
+            {
+                DeviceId = presetDeviceCreateRequest.DeviceId,
+                Position = presetDeviceCreateRequest.Position,
+                Values = presetDeviceCreateRequest.Values.Select(ToParameterValue).ToList()
+            };
+        }
+
+        public static ParameterValue ToParameterValue(this ParameterValueSaveRequest parameterValueCreateRequest)
+        {
+            return parameterValueCreateRequest switch
+            {
+                NumberParameterValueSaveRequest numberParameter => new NumberParameterValue
+                {
+                    Key = numberParameter.Key,
+                    Value = numberParameter.Value
+                },
+
+                EnumParameterValueSaveRequest enumParameter => new EnumParameterValue
+                {
+                    Key = enumParameter.Key,
+                    Value = enumParameter.Value
+                },
+
+                BoolParameterValueSaveRequest boolParameter => new BoolParameterValue
+                {
+                    Key = boolParameter.Key,
+                    Value = boolParameter.Value
+                },
+
+                _ => throw new InvalidOperationException($"Unsupported parameter type: {parameterValueCreateRequest.GetType().Name}")
+            };
+        }
+    }
+}

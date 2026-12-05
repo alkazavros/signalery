@@ -1,0 +1,128 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: signalery-frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./frontend/nginx.prod.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+    command: >
+      /bin/sh -c "while :; do
+        sleep 1d;
+        nginx -s reload;
+      done & nginx -g 'daemon off;'"
+    depends_on:
+      - backend
+    networks:
+      - signalery-net
+
+  backend-seeder:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: signalery-seeder
+    entrypoint: [ "/bin/sh", "-c" ]
+    command: >
+      "dotnet Signalery.Api.dll --seed-device-catalog &&
+      dotnet Signalery.Api.dll --seed-admin"
+    restart: "no"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - MongoDb__ConnectionString=${MONGO_CONNECTIONSTRING}
+      - MongoDb__DbName=${MONGO_DBNAME}
+      - Postgres__Host=${POSTGRES_HOST}
+      - Postgres__Port=${POSTGRES_PORT}
+      - Postgres__Database=${POSTGRES_DB}
+      - Postgres__Username=${POSTGRES_USER}
+      - Postgres__Password=${POSTGRES_PASSWORD}
+      - Jwt__SecretKey=${SECRET_KEY}
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_USERNAME=${ADMIN_USERNAME}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    networks:
+      - signalery-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: signalery-api
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - MongoDb__ConnectionString=${MONGO_CONNECTIONSTRING}
+      - MongoDb__DbName=${MONGO_DBNAME}
+      - Postgres__Host=${POSTGRES_HOST}
+      - Postgres__Port=${POSTGRES_PORT}
+      - Postgres__Database=${POSTGRES_DB}
+      - Postgres__Username=${POSTGRES_USER}
+      - Postgres__Password=${POSTGRES_PASSWORD}
+      - Jwt__SecretKey=${SECRET_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+      backend-seeder:
+        condition: service_completed_successfully
+    networks:
+      - signalery-net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: signalery-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+    networks:
+      - signalery-net
+
+  mongo:
+    image: mongo:7.0
+    container_name: signalery-mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: [ "CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok" ]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    networks:
+      - signalery-net
+
+  certbot:
+    image: certbot/certbot
+    restart: unless-stopped
+    volumes:
+      - ./certbot/conf:/etc/letsencrypt
+      - ./certbot/www:/var/www/certbot
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot; sleep 12h & wait $${!}; done;'"
+
+volumes:
+  postgres_data:
+  mongo_data:
+
+networks:
+  signalery-net:
+    driver: bridge

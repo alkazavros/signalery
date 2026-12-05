@@ -688,7 +688,7 @@ FodyWeavers.xsd
 ### VisualStudio Patch ###
 # Additional files built by Visual Studio
 
-### PresetShare project additions ###
+### Signalery project additions ###
 
 # Environment variables / secrets
 .env
@@ -709,5 +709,13 @@ TestResults/
 
 # Docker local overrides
 docker-compose.override.yml
+
+# Vite / Frontend additions
+dist-ssr/
+*-debug.log*
+yarn-error.log*
+*.local
+*.sw?
+*.iml
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudio,visualstudiocode,aspnetcore,react,webstorm,windows

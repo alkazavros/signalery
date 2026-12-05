@@ -1,0 +1,950 @@
+[
+  {
+    "id": "000000000000000000000001",
+    "brand": "Ibanez",
+    "model": "TS9 Tube Screamer",
+    "description": "Legendary overdrive pedal renowned for its iconic mid-frequency boost and warm tube-like clipping.",
+    "type": "Overdrive",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "drive",
+        "name": "Drive",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "tone",
+        "name": "Tone",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "level",
+        "name": "Level",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000002",
+    "brand": "BOSS",
+    "model": "DS-1 Distortion",
+    "description": "Definitive hard rock and grunge distortion stompbox delivering crisp attack and sustained aggression.",
+    "type": "Distortion",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "dist",
+        "name": "Distortion",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 6.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "tone",
+        "name": "Tone",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 4.5,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "level",
+        "name": "Level",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000003",
+    "brand": "Electro-Harmonix",
+    "model": "Big Muff Pi",
+    "description": "Iconic harmonic fuzz-distortion pedal delivering massive low-end and sustained violin-like lead tones.",
+    "type": "Fuzz",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "sustain",
+        "name": "Sustain",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 7.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "tone",
+        "name": "Tone",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "volume",
+        "name": "Volume",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000004",
+    "brand": "ProCo",
+    "model": "Rat 2",
+    "description": "Versatile LM308-based distortion/fuzz with a reverse high-frequency attenuation filter.",
+    "type": "Distortion",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "distortion",
+        "name": "Distortion",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 4.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "filter",
+        "name": "Filter",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 6.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "volume",
+        "name": "Volume",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000005",
+    "brand": "Klon",
+    "model": "Centaur",
+    "description": "Highly acclaimed transparent overdrive blending clean signal with germanium diode saturation.",
+    "type": "Overdrive",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "gain",
+        "name": "Gain",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 3.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "treble",
+        "name": "Treble",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "output",
+        "name": "Output",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 6.0,
+        "step": 0.1,
+        "unit": "None"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000006",
+    "brand": "Xotic Effects",
+    "model": "EP Booster",
+    "description": "Discrete FET preamp boost inspired by the legendary vintage Echoplex EP-3 tape echo circuit.",
+    "type": "Boost",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "gain",
+        "name": "Gain",
+        "minValue": 0.0,
+        "maxValue": 20.0,
+        "defaultValue": 3.0,
+        "step": 0.5,
+        "unit": "Decibel"
+      },
+      {
+        "type": "boolean",
+        "key": "bassBoost",
+        "name": "Bass Boost",
+        "trueLabel": "+3dB",
+        "falseLabel": "Flat",
+        "defaultValue": true
+      },
+      {
+        "type": "boolean",
+        "key": "bright",
+        "name": "Bright",
+        "trueLabel": "+3dB",
+        "falseLabel": "Flat",
+        "defaultValue": false
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000007",
+    "brand": "MXR",
+    "model": "M102 Dyna Comp",
+    "description": "Classic guitar compressor pedal creating sustained, percussive clean lines and country twang.",
+    "type": "Compressor",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "output",
+        "name": "Output",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.5,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "sensitivity",
+        "name": "Sensitivity",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 4.0,
+        "step": 0.1,
+        "unit": "None"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000008",
+    "brand": "Fender",
+    "model": "'65 Twin Reverb",
+    "description": "Benchmark 85-watt all-tube combo amplifier delivering pristine cleans, spring reverb, and signature chime.",
+    "type": "Saturation",
+    "formFactor": "ComboAmplifier",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "volume",
+        "name": "Volume",
+        "minValue": 1.0,
+        "maxValue": 10.0,
+        "defaultValue": 4.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "treble",
+        "name": "Treble",
+        "minValue": 1.0,
+        "maxValue": 10.0,
+        "defaultValue": 6.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "middle",
+        "name": "Middle",
+        "minValue": 1.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "bass",
+        "name": "Bass",
+        "minValue": 1.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "reverb",
+        "name": "Reverb",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 3.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "boolean",
+        "key": "brightSwitch",
+        "name": "Bright Switch",
+        "trueLabel": "On",
+        "falseLabel": "Off",
+        "defaultValue": false
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000009",
+    "brand": "Marshall",
+    "model": "JCM800 2203",
+    "description": "Iconic 100-watt master volume tube head that defined the sound of 1980s hard rock and heavy metal.",
+    "type": "Overdrive",
+    "formFactor": "AmplifierHead",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "preAmpGain",
+        "name": "Pre-Amp Gain",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 7.5,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "masterVolume",
+        "name": "Master Volume",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 4.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "presence",
+        "name": "Presence",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "bass",
+        "name": "Bass",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 6.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "middle",
+        "name": "Middle",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "treble",
+        "name": "Treble",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 6.5,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "enum",
+        "key": "inputJack",
+        "name": "Input Sensitivity",
+        "options": [ "High", "Low" ],
+        "defaultValue": "High"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000010",
+    "brand": "Mesa/Boogie",
+    "model": "Dual Rectifier",
+    "description": "High-gain modern rock and metal tube amplifier renowned for aggressive mid-range voicing and crushing low-end.",
+    "type": "Distortion",
+    "formFactor": "AmplifierHead",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "gain",
+        "name": "Gain",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 7.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "bass",
+        "name": "Bass",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "mid",
+        "name": "Mid",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 4.5,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "treble",
+        "name": "Treble",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 6.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "presence",
+        "name": "Presence",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "enum",
+        "key": "channelMode",
+        "name": "Channel Mode",
+        "options": [ "Clean", "Raw", "Vintage", "Modern" ],
+        "defaultValue": "Modern"
+      },
+      {
+        "type": "enum",
+        "key": "rectifierSelect",
+        "name": "Rectifier Type",
+        "options": [ "Silicon Diodes", "Vacuum Tubes" ],
+        "defaultValue": "Silicon Diodes"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000011",
+    "brand": "Universal Audio",
+    "model": "1176LN Classic Limiting Amplifier",
+    "description": "Ultra-fast studio FET peak limiter delivering colorful solid-state character and instant transient control.",
+    "type": "Compressor",
+    "formFactor": "RackUnit",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "input",
+        "name": "Input",
+        "minValue": 0.0,
+        "maxValue": 40.0,
+        "defaultValue": 30.0,
+        "step": 0.5,
+        "unit": "Decibel"
+      },
+      {
+        "type": "number",
+        "key": "output",
+        "name": "Output",
+        "minValue": 0.0,
+        "maxValue": 40.0,
+        "defaultValue": 18.0,
+        "step": 0.5,
+        "unit": "Decibel"
+      },
+      {
+        "type": "number",
+        "key": "attackTime",
+        "name": "Attack Time",
+        "minValue": 0.02,
+        "maxValue": 0.8,
+        "defaultValue": 0.4,
+        "step": 0.01,
+        "unit": "Millisecond"
+      },
+      {
+        "type": "number",
+        "key": "releaseTime",
+        "name": "Release Time",
+        "minValue": 50.0,
+        "maxValue": 1100.0,
+        "defaultValue": 200.0,
+        "step": 10.0,
+        "unit": "Millisecond"
+      },
+      {
+        "type": "enum",
+        "key": "ratio",
+        "name": "Ratio",
+        "options": [ "4:1", "8:1", "12:1", "20:1", "All-Buttons" ],
+        "defaultValue": "4:1"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000012",
+    "brand": "Teletronix",
+    "model": "LA-2A Leveling Amplifier",
+    "description": "Legendary optical tube compressor featuring two-stage T4B photo-cell program-dependent release smoothing.",
+    "type": "Compressor",
+    "formFactor": "RackUnit",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "peakReduction",
+        "name": "Peak Reduction",
+        "minValue": 0.0,
+        "maxValue": 100.0,
+        "defaultValue": 40.0,
+        "step": 1.0,
+        "unit": "Percent"
+      },
+      {
+        "type": "number",
+        "key": "gain",
+        "name": "Gain",
+        "minValue": 0.0,
+        "maxValue": 100.0,
+        "defaultValue": 45.0,
+        "step": 1.0,
+        "unit": "Percent"
+      },
+      {
+        "type": "enum",
+        "key": "mode",
+        "name": "Mode",
+        "options": [ "Compress", "Limit" ],
+        "defaultValue": "Compress"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000013",
+    "brand": "Pulse Techniques",
+    "model": "Pultec EQP-1A",
+    "description": "Classic passive tube program equalizer capable of simultaneous low-end boost and attenuation trick.",
+    "type": "Equalizer",
+    "formFactor": "RackUnit",
+    "parameters": [
+      {
+        "type": "enum",
+        "key": "lowFrequency",
+        "name": "Low Frequency",
+        "options": [ "20Hz", "30Hz", "60Hz", "100Hz" ],
+        "defaultValue": "60Hz"
+      },
+      {
+        "type": "number",
+        "key": "lowBoost",
+        "name": "Low Boost",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 4.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "lowAtten",
+        "name": "Low Attenuation",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 2.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "enum",
+        "key": "highFrequency",
+        "name": "High Frequency",
+        "options": [ "3kHz", "4kHz", "5kHz", "8kHz", "10kHz", "12kHz", "16kHz" ],
+        "defaultValue": "10kHz"
+      },
+      {
+        "type": "number",
+        "key": "highBoost",
+        "name": "High Boost",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 3.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "highBandwidth",
+        "name": "High Bandwidth (Q)",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000014",
+    "brand": "Strymon",
+    "model": "TimeLine",
+    "description": "Flagship studio-grade stereo delay workstation featuring 12 individual delay machines.",
+    "type": "Delay",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "time",
+        "name": "Time",
+        "minValue": 20.0,
+        "maxValue": 2500.0,
+        "defaultValue": 450.0,
+        "step": 1.0,
+        "unit": "Millisecond"
+      },
+      {
+        "type": "number",
+        "key": "repeats",
+        "name": "Repeats (Feedback)",
+        "minValue": 0.0,
+        "maxValue": 100.0,
+        "defaultValue": 40.0,
+        "step": 1.0,
+        "unit": "Percent"
+      },
+      {
+        "type": "number",
+        "key": "mix",
+        "name": "Mix",
+        "minValue": 0.0,
+        "maxValue": 100.0,
+        "defaultValue": 35.0,
+        "step": 1.0,
+        "unit": "Percent"
+      },
+      {
+        "type": "enum",
+        "key": "mode",
+        "name": "Delay Machine",
+        "options": [ "Digital", "Dual", "Pattern", "Reverse", "Ice", "Duck", "Swell", "Trem", "Filter", "Fugue", "dTape", "dBucket" ],
+        "defaultValue": "dTape"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000015",
+    "brand": "Strymon",
+    "model": "BigSky",
+    "description": "Premium multi-algorithm studio reverberator engineered for expansive ambient textures and lush spaces.",
+    "type": "Reverb",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "decay",
+        "name": "Decay",
+        "minValue": 0.5,
+        "maxValue": 20.0,
+        "defaultValue": 3.5,
+        "step": 0.1,
+        "unit": "Second"
+      },
+      {
+        "type": "number",
+        "key": "preDelay",
+        "name": "Pre-Delay",
+        "minValue": 0.0,
+        "maxValue": 150.0,
+        "defaultValue": 25.0,
+        "step": 1.0,
+        "unit": "Millisecond"
+      },
+      {
+        "type": "number",
+        "key": "mix",
+        "name": "Mix",
+        "minValue": 0.0,
+        "maxValue": 100.0,
+        "defaultValue": 30.0,
+        "step": 1.0,
+        "unit": "Percent"
+      },
+      {
+        "type": "number",
+        "key": "tone",
+        "name": "Tone",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 5.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "enum",
+        "key": "type",
+        "name": "Reverb Machine",
+        "options": [ "Room", "Hall", "Plate", "Spring", "Swell", "Bloom", "Cloud", "Chorale", "Shimmer", "Magneto", "Nonlinear" ],
+        "defaultValue": "Cloud"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000016",
+    "brand": "BOSS",
+    "model": "CE-2W Waza Craft",
+    "description": "All-analog bucket-brigade (BBD) chorus stompbox faithfully recreating the vintage CE-2 and CE-1 sounds.",
+    "type": "Modulation",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "rate",
+        "name": "Rate",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 4.5,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "depth",
+        "name": "Depth",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 6.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "enum",
+        "key": "mode",
+        "name": "Chorus Mode",
+        "options": [ "Standard (CE-2)", "CE-1 Chorus", "CE-1 Vibrato" ],
+        "defaultValue": "Standard (CE-2)"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000017",
+    "brand": "Dunlop",
+    "model": "Cry Baby GCB95",
+    "description": "Classic guitar wah-wah pedal featuring the original red Fasel inductor frequency sweep.",
+    "type": "Filter",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "pedalPosition",
+        "name": "Pedal Sweep",
+        "minValue": 0.0,
+        "maxValue": 100.0,
+        "defaultValue": 50.0,
+        "step": 1.0,
+        "unit": "Percent"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000018",
+    "brand": "TC Electronic",
+    "model": "PolyTune 3",
+    "description": "High-accuracy polyphonic guitar tuner pedal equipped with a built-in analog BonaFide buffer.",
+    "type": "Utility",
+    "formFactor": "Stompbox",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "referencePitch",
+        "name": "Reference A4",
+        "minValue": 432.0,
+        "maxValue": 445.0,
+        "defaultValue": 440.0,
+        "step": 1.0,
+        "unit": "Hertz"
+      },
+      {
+        "type": "enum",
+        "key": "displayMode",
+        "name": "Display Mode",
+        "options": [ "Needle", "Strobe" ],
+        "defaultValue": "Strobe"
+      },
+      {
+        "type": "enum",
+        "key": "bufferMode",
+        "name": "Bypass Mode",
+        "options": [ "True Bypass", "Buffered Bypass", "Buffer Always On" ],
+        "defaultValue": "Buffered Bypass"
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000019",
+    "brand": "Soundtoys",
+    "model": "Decapitator",
+    "description": "Analog saturation and drive plugin modeling five distinct vacuum tube and solid-state preamplifiers.",
+    "type": "Saturation",
+    "formFactor": "SoftwarePlugin",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "drive",
+        "name": "Drive",
+        "minValue": 0.0,
+        "maxValue": 10.0,
+        "defaultValue": 3.5,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "tone",
+        "name": "Tone",
+        "minValue": -5.0,
+        "maxValue": 5.0,
+        "defaultValue": 0.0,
+        "step": 0.1,
+        "unit": "None"
+      },
+      {
+        "type": "number",
+        "key": "output",
+        "name": "Output",
+        "minValue": -30.0,
+        "maxValue": 12.0,
+        "defaultValue": -3.0,
+        "step": 0.5,
+        "unit": "Decibel"
+      },
+      {
+        "type": "number",
+        "key": "mix",
+        "name": "Mix",
+        "minValue": 0.0,
+        "maxValue": 100.0,
+        "defaultValue": 100.0,
+        "step": 1.0,
+        "unit": "Percent"
+      },
+      {
+        "type": "enum",
+        "key": "style",
+        "name": "Style Model",
+        "options": [ "A (Ampex 350)", "E (EMI TG)", "N (Neve 1057)", "T (Thermionic Culture Triode)", "P (Pentode)" ],
+        "defaultValue": "A (Ampex 350)"
+      },
+      {
+        "type": "boolean",
+        "key": "punish",
+        "name": "Punish (+20dB)",
+        "trueLabel": "Engaged",
+        "falseLabel": "Disengaged",
+        "defaultValue": false
+      }
+    ]
+  },
+  {
+    "id": "000000000000000000000020",
+    "brand": "FabFilter",
+    "model": "Pro-Q 3",
+    "description": "Industry-standard dynamic surgical parametric equalizer with flexible filter slopes and stereo placement.",
+    "type": "Equalizer",
+    "formFactor": "SoftwarePlugin",
+    "parameters": [
+      {
+        "type": "number",
+        "key": "outputGain",
+        "name": "Output Gain",
+        "minValue": -30.0,
+        "maxValue": 30.0,
+        "defaultValue": 0.0,
+        "step": 0.1,
+        "unit": "Decibel"
+      },
+      {
+        "type": "number",
+        "key": "outputPan",
+        "name": "Output Pan",
+        "minValue": -100.0,
+        "maxValue": 100.0,
+        "defaultValue": 0.0,
+        "step": 1.0,
+        "unit": "Percent"
+      },
+      {
+        "type": "enum",
+        "key": "phaseMode",
+        "name": "Processing Mode",
+        "options": [ "Zero Latency", "Natural Phase", "Linear Phase" ],
+        "defaultValue": "Zero Latency"
+      },
+      {
+        "type": "boolean",
+        "key": "bypass",
+        "name": "Global Bypass",
+        "trueLabel": "Bypassed",
+        "falseLabel": "Active",
+        "defaultValue": false
+      }
+    ]
+  }
+]
